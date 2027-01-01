@@ -1,0 +1,12 @@
+{
+  "note": "Recorded answers for sample apps. store/fixture-state.json in the app folder is merged over these.",
+  "appleRecord": true,
+  "playRecord": true,
+  "playPaid": true,
+  "appleSignIn": true,
+  "playSignIn": true,
+  "hosts": {
+    "example.com": "ok",
+    "example.invalid": "dead"
+  }
+}
