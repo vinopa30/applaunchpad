@@ -2,13 +2,17 @@
 // HTTP interface, as a session would drive it. The canned inputs below stand for what a session, the
 // reviewer agents and the owner write; no file a script owns is edited here.
 import assert from 'node:assert/strict';
-import { spawn, spawnSync } from 'node:child_process';
+import { execFile, spawn, spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:net';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { openSession } from '../lib/browser-window.mjs';
+import { BROWSER_PORT } from '../lib/browser.mjs';
 import { PINNED } from '../lib/push.mjs';
+import { servePages } from './fixtures/pages/serve.mjs';
 import { tmpDir } from './helpers.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -32,6 +36,120 @@ const ENV = {
 };
 
 const script = (name) => path.join(ROOT, 'bin', `sl-${name}.mjs`);
+
+// A stopped test run must not leave a browser window behind: only the keepers these folders recorded.
+const windows = new Set();
+process.on('SIGTERM', () => process.exit(1));
+process.on('exit', () => {
+  for (const dir of windows) {
+    const open = openSession(dir);
+    if (open) process.kill(open.pid, 'SIGTERM');
+  }
+});
+
+const freePort = () => new Promise((resolve) => {
+  const server = createServer().listen(0, '127.0.0.1', () => {
+    const { port } = server.address();
+    server.close(() => resolve(port));
+  });
+});
+
+// Not spawnSync: the stand-in pages are served by this process, which has to stay free to answer.
+const browserCli = (args) => new Promise((resolve) => {
+  execFile(process.execPath, [script('browser'), ...args], { env: ENV, timeout: 60000 }, (err, stdout, stderr) => {
+    resolve({ status: err ? err.code : 0, stdout, stderr });
+  });
+});
+
+// The store forms, one command at a time as an agent works: one saved, one stopped by a changed page.
+async function browserStage(s, runDir) {
+  const profileDir = path.join(s.home, 'chrome');
+  windows.add(profileDir);
+  const port = await freePort();
+  assert.notEqual(port, BROWSER_PORT);
+  const pages = await servePages();
+  const changed = await servePages({ changed: true });
+  const answers = readJson(path.join(runDir, 'forms', 'answers.json'));
+  const inBrowser = path.join(runDir, 'browser');
+
+  const sl = async (store, form, command, ...args) => {
+    const done = await browserCli([command, ...args, '--dir', s.dir, '--store', store, '--form', form,
+      '--port', String(port), '--profile-dir', profileDir]);
+    const said = `sl-browser ${command} ${store} ${form} ${args.join(' ')}\n${done.stdout}\n${done.stderr}`;
+    return { ...done, said, result: done.stdout.trim() === '' ? null : JSON.parse(done.stdout) };
+  };
+  const ok = async (...call) => {
+    const done = await sl(...call);
+    assert.equal(done.status, 0, done.said);
+    return done.result;
+  };
+  const no = async (kind, why, ...call) => {
+    const done = await sl(...call);
+    assert.equal(done.status, 1, done.said);
+    assert.match(done.result?.[kind] ?? '', why, done.said);
+    return done.result;
+  };
+  const openAt = (server) => ['open', '--at', server.origin, '--headless'];
+  const out = {};
+
+  try {
+    // Play was skipped: its answers were drafted and approved, and still nothing opens
+    assert.ok(answers.play.price.length > 0);
+    await no('refused', /play is skipped: /, 'play', 'price', ...openAt(pages));
+    assert.equal(openSession(profileDir), null, 'no window was opened, so nothing was typed');
+
+    // nothing of the category form is drafted, and an answer made up after the approval would not be approved
+    assert.equal(answers.apple.category, undefined);
+    await no('refused', /no approved answers for form\/apple\/category/, 'apple', 'category', ...openAt(pages));
+
+    const privacy = (...call) => ok('apple', 'privacy', ...call);
+    const approved = Object.fromEntries(answers.apple.privacy.map((r) => [r.field, r.answer]));
+    assert.deepEqual(Object.keys(approved).sort(), ['dataCollected', 'privacyPolicyUrl']);
+    await privacy(...openAt(pages));
+    await privacy('goto', '--url', `${pages.origin}/apple-privacy.html`);
+    assert.match(JSON.stringify((await privacy('snapshot')).outline), /App Privacy/);
+    await privacy('click', '--on', 'Get Started');
+    await privacy('select', '--field', 'dataCollected', '--value', String(approved.dataCollected));
+    await no('refused', /never list/, 'apple', 'privacy', 'click', '--on', 'Submit for review');
+    const first = await privacy('click', '--on', 'Save');
+    assert.equal(first.saved, 'questions');
+    assert.deepEqual(first.pagesToSave, ['policy']);
+    assert.match(first.ownerNext, /press Publish/);
+    out.ownerNext = first.ownerNext;
+    await privacy('goto', '--url', `${pages.origin}/apple-privacy-policy.html`);
+    await privacy('fill', '--field', 'privacyPolicyUrl', '--value', approved.privacyPolicyUrl);
+    const second = await privacy('click', '--on', 'Save');
+    assert.equal(second.saved, 'policy');
+    assert.deepEqual(second.pagesToSave, []);
+    // what the console stored is what the owner approved, and the field with no answer stayed empty
+    assert.deepEqual(pages.saved.map((x) => [x.page, x.values]), [
+      ['/apple-privacy.html', { dataCollected: String(approved.dataCollected) }],
+      ['/apple-privacy-policy.html', { privacyPolicyUrl: approved.privacyPolicyUrl, privacyChoicesUrl: '' }],
+    ]);
+    for (const name of ['questions', 'policy']) {
+      assert.ok(existsSync(path.join(inBrowser, `apple-privacy-${name}-filled.png`)), `${name}: no picture of the filled page`);
+    }
+
+    // the age rating page has changed: the form ends there
+    await ok('apple', 'age-rating', ...openAt(changed));
+    const stop = await no('stopped', /a warning: /, 'apple', 'age-rating', 'goto', '--url', `${changed.origin}/apple-age-rating.html`);
+    assert.deepEqual(stop.answers, answers.apple['age-rating']);
+    await no('refused', /hand step now/, 'apple', 'age-rating', 'select', '--field', 'madeForKids', '--value', 'false');
+    const stops = readFileSync(path.join(inBrowser, 'stops.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+    assert.deepEqual(stops.map((x) => [x.store, x.form]), [['apple', 'age-rating']]);
+    assert.ok(existsSync(stops[0].picture));
+    out.stop = stops[0];
+    assert.deepEqual(changed.saved, [], 'nothing of the stopped form was saved');
+    assert.deepEqual([...pages.never, ...changed.never], []);
+  } finally {
+    const closed = await browserCli(['close', '--profile-dir', profileDir]);
+    await pages.close();
+    await changed.close();
+    assert.equal(closed.status, 0, closed.stderr);
+  }
+  assert.equal(openSession(profileDir), null);
+  return out;
+}
 
 // One session: its app folder, its scratch folder for the canned inputs, and the scripts.
 function session(kind) {
@@ -447,7 +565,10 @@ async function storeRun(t, { kind, stopAndResume = false, redoAlone = false }) {
     assert.ok(!existsSync(called), `started in a rehearsal: ${existsSync(called) ? readFileSync(called, 'utf8') : ''}`);
   });
 
-  t.test('browser rehearsal from the approved run', { todo: 'filled in when sl-browser is built' });
+  let browsed;
+  await stage('browser rehearsal from the approved run', async () => {
+    browsed = await browserStage(s, runDir);
+  });
 
   await stage('summary, and the run is done', () => {
     phase(s, id, 'summary');
@@ -458,6 +579,9 @@ async function storeRun(t, { kind, stopAndResume = false, redoAlone = false }) {
     assert.match(text, /Would be pushed: the App Store\./);
     assert.match(text, /Google Play was skipped/);
     assert.doesNotMatch(text, /price is not decided/i);
+    assert.ok(text.includes('Fill the age-rating form in App Store Connect by hand.'), text);
+    assert.ok(text.includes(browsed.stop.reason) && text.includes('madeForKids: no'), text);
+    assert.ok(text.includes(`- App Store, privacy: ${browsed.ownerNext}`), text);
     s.sl('run', 'phase', id, 'done');
     assert.equal(s.sl('run', 'latest'), null);
     assert.equal(s.sl('run', 'show', id).phase, 'done');

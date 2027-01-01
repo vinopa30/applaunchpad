@@ -290,3 +290,32 @@ test('lines are grouped by what the owner does, and an unknown id is never dropp
     ['Submit for review.', []],
   ]);
 });
+
+test('what only the owner may press after a saved form is listed once, before the steps that are always theirs', () => {
+  const a = app();
+  const line = (store, form, result, decision = 'allowed') => ({
+    at: '2027-01-01T10:00:00Z', store, form, action: 'click', asked: { target: 'Save' }, decision, result,
+  });
+  const publish = 'Open App Privacy and press Publish.';
+  const submit = 'Read the rating and press Submit.';
+  const log = path.join(a.run.browser, 'log.jsonl');
+  mkdirSync(a.run.browser, { recursive: true });
+  for (const entry of [
+    line('apple', 'privacy', { saved: 'questions', ownerNext: publish }),
+    // saved a second time: still one thing to do
+    line('apple', 'privacy', { saved: 'questions', ownerNext: publish }),
+    line('apple', 'age-rating', { saved: 'rating' }),
+    line('play', 'content-rating', { saved: 'rating', ownerNext: submit }),
+  ]) appendJsonl(log, entry);
+  const { needsYou, text, status } = buildSummary(a.dir, a.id);
+  const items = needsYou.filter((n) => (n.points ?? []).some((p) => /press/.test(p.text)));
+  assert.equal(items.length, 1);
+  assert.deepEqual(items[0].points.map((p) => p.text), [`App Store, privacy: ${publish}`, `Google Play, content-rating: ${submit}`]);
+  assert.deepEqual(items[0].links.map((c) => c.url), [APPLE, PLAY]);
+  assert.equal(needsYou.indexOf(items[0]), needsYou.length - 6);
+  assert.ok(text.includes(`- App Store, privacy: ${publish}`), text);
+  assert.ok(!status.some((l) => /log could not be read/.test(l)));
+
+  writeFileSync(log, `${readFileSync(log, 'utf8')}{broken\n`);
+  assert.ok(buildSummary(a.dir, a.id).status.some((l) => l.includes('browser log could not be read') && l.includes(log)));
+});
