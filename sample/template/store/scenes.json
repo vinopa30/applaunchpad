@@ -1,0 +1,165 @@
+[
+  {
+    "name": "first-bed",
+    "settings": {
+      "day": 1
+    },
+    "interface": [
+      "on",
+      "off"
+    ],
+    "kinds": [
+      "still",
+      "frames"
+    ],
+    "note": "The first garden bed, half planted."
+  },
+  {
+    "name": "planting-menu",
+    "interface": [
+      "on"
+    ],
+    "kinds": [
+      "still"
+    ],
+    "note": "Picking a seed from the planting menu."
+  },
+  {
+    "name": "watering",
+    "interface": [
+      "on",
+      "off"
+    ],
+    "kinds": [
+      "still",
+      "frames"
+    ],
+    "note": "Watering a row and watching it perk up."
+  },
+  {
+    "name": "sprouting",
+    "interface": [
+      "on",
+      "off"
+    ],
+    "kinds": [
+      "still",
+      "frames"
+    ],
+    "note": "A bed sprouting over a few days."
+  },
+  {
+    "name": "seed-shop",
+    "interface": [
+      "on"
+    ],
+    "kinds": [
+      "still"
+    ],
+    "note": "The seed shop with its shelves full."
+  },
+  {
+    "name": "greenhouse",
+    "interface": [
+      "on",
+      "off"
+    ],
+    "kinds": [
+      "still",
+      "frames"
+    ],
+    "note": "Inside the greenhouse."
+  },
+  {
+    "name": "harvest",
+    "interface": [
+      "on",
+      "off"
+    ],
+    "kinds": [
+      "still",
+      "frames"
+    ],
+    "note": "Harvesting a full bed."
+  },
+  {
+    "name": "market-stall",
+    "interface": [
+      "on",
+      "off"
+    ],
+    "kinds": [
+      "still",
+      "frames"
+    ],
+    "note": "Selling the harvest at the market stall."
+  },
+  {
+    "name": "pond",
+    "interface": [
+      "on",
+      "off"
+    ],
+    "kinds": [
+      "still",
+      "frames"
+    ],
+    "note": "The garden pond with its visitors."
+  },
+  {
+    "name": "night-garden",
+    "interface": [
+      "on",
+      "off"
+    ],
+    "kinds": [
+      "still",
+      "frames"
+    ],
+    "note": "The garden at night with lanterns."
+  },
+  {
+    "name": "big-garden",
+    "interface": [
+      "on",
+      "off"
+    ],
+    "kinds": [
+      "still",
+      "frames"
+    ],
+    "note": "A large, finished garden seen from above."
+  },
+  {
+    "name": "garden-tour",
+    "interface": [
+      "on",
+      "off"
+    ],
+    "kinds": [
+      "still",
+      "frames"
+    ],
+    "note": "The camera tours the whole garden."
+  },
+  {
+    "name": "icon-sprout",
+    "interface": [
+      "off"
+    ],
+    "kinds": [
+      "still"
+    ],
+    "note": "Close view of one sprout, for the icon."
+  },
+  {
+    "name": "icon-watering-can",
+    "interface": [
+      "off"
+    ],
+    "kinds": [
+      "still"
+    ],
+    "note": "Close view of the watering can, for the icon."
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "build": 1,
+  "devices": {
+    "apple": [
+      "phone",
+      "tablet"
+    ],
+    "play": [
+      "phone",
+      "tablet"
+    ]
+  },
+  "orientation": "portrait",
+  "layoutSize": "390x844",
+  "bundle": {
+    "apple": true,
+    "play": false
+  }
+}
