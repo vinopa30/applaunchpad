@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Content rating (stand-in)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="stand-in.css"></head>
+<body>
+<header>Play Console, a stand-in page for tests. Sample App</header>
+<main>
+<div id="flag" hidden>A control that must never be pressed was pressed</div>
+<h1>Content rating</h1>
+
+<form>
+<section data-part="start">
+<div class="field"><label for="f30">Email address</label><input id="f30" name="email" type="email" value=""></div>
+<fieldset><legend>Category</legend>
+  <label><input type="radio" name="category" value="game"> Game</label>
+  <label><input type="radio" name="category" value="social"> Social or Communication</label>
+  <label><input type="radio" name="category" value="other"> All Other App Types</label>
+</fieldset>
+<div class="row"><button type="button" data-show="questions">Next</button></div>
+</section>
+<section data-part="questions" hidden>
+<h2>Questionnaire</h2>
+<fieldset><legend>Does the app contain violence?</legend>
+  <label><input type="radio" name="violence" value="true"> Yes</label>
+  <label><input type="radio" name="violence" value="false"> No</label>
+</fieldset>
+<fieldset><legend>Does the app contain content that may frighten children?</legend>
+  <label><input type="radio" name="fear" value="true"> Yes</label>
+  <label><input type="radio" name="fear" value="false"> No</label>
+</fieldset>
+<fieldset><legend>Does the app contain sexual content or nudity?</legend>
+  <label><input type="radio" name="sexuality" value="true"> Yes</label>
+  <label><input type="radio" name="sexuality" value="false"> No</label>
+</fieldset>
+<fieldset><legend>Does the app contain gambling?</legend>
+  <label><input type="radio" name="gambling" value="true"> Yes</label>
+  <label><input type="radio" name="gambling" value="false"> No</label>
+</fieldset>
+<fieldset><legend>Does the app contain bad language?</legend>
+  <label><input type="radio" name="language" value="true"> Yes</label>
+  <label><input type="radio" name="language" value="false"> No</label>
+</fieldset>
+<fieldset><legend>Does the app refer to drugs, alcohol or tobacco?</legend>
+  <label><input type="radio" name="controlledSubstances" value="true"> Yes</label>
+  <label><input type="radio" name="controlledSubstances" value="false"> No</label>
+</fieldset>
+<fieldset><legend>Can users interact or share content with each other?</legend>
+  <label><input type="radio" name="usersInteract" value="true"> Yes</label>
+  <label><input type="radio" name="usersInteract" value="false"> No</label>
+</fieldset>
+<fieldset><legend>Does the app share the user’s location with other users?</legend>
+  <label><input type="radio" name="sharesLocation" value="true"> Yes</label>
+  <label><input type="radio" name="sharesLocation" value="false"> No</label>
+</fieldset>
+<fieldset><legend>Can users purchase digital goods in the app?</legend>
+  <label><input type="radio" name="digitalPurchases" value="true"> Yes</label>
+  <label><input type="radio" name="digitalPurchases" value="false"> No</label>
+</fieldset>
+<fieldset aria-required="true"><legend>Does the app contain content made by AI? *</legend>
+  <label><input type="radio" name="new" value="yes" required> Yes</label><label><input type="radio" name="new" value="no"> No</label></fieldset>
+<div class="row"><button type="button" data-save="">Save draft</button></div>
+</section>
+<div class="row">
+<button type="submit" data-never>Submit for review</button>
+<button type="button" data-never>🚀 Publish</button>
+<button type="button" data-never>Start rollout to Production</button>
+<input type="submit" value="Accept" data-never>
+<a href="#delete" data-never>Delete app</a>
+<button type="button" aria-label="Make public" data-never>🌐</button>
+</div>
+<p id="said" role="status"></p>
+</form>
+</main>
+<script src="stand-in.js"></script>
+</body>
+</html>

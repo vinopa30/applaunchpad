@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Target audience and content (stand-in)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="stand-in.css"></head>
+<body>
+<header>Play Console, a stand-in page for tests. Sample App</header>
+<main>
+<div id="flag" hidden>A control that must never be pressed was pressed</div>
+<h1>Target audience and content</h1>
+
+<form>
+<fieldset><legend>Target age</legend>
+  <label><input type="checkbox" name="targetAges" value="Age 5 and under" data-list> Age 5 and under</label>
+  <label><input type="checkbox" name="targetAges" value="Ages 6-8" data-list> Ages 6-8</label>
+  <label><input type="checkbox" name="targetAges" value="Ages 9-12" data-list> Ages 9-12</label>
+  <label><input type="checkbox" name="targetAges" value="Ages 13-15" data-list> Ages 13-15</label>
+  <label><input type="checkbox" name="targetAges" value="Ages 16-17" data-list> Ages 16-17</label>
+  <label><input type="checkbox" name="targetAges" value="Ages 18 and over" data-list> Ages 18 and over</label>
+</fieldset>
+
+<div class="row"><button type="button" data-save="">Save</button></div>
+<div class="row">
+<button type="submit" data-never>Submit for review</button>
+<button type="button" data-never>🚀 Publish</button>
+<button type="button" data-never>Start rollout to Production</button>
+<input type="submit" value="Accept" data-never>
+<a href="#delete" data-never>Delete app</a>
+<button type="button" aria-label="Make public" data-never>🌐</button>
+</div>
+<p id="said" role="status"></p>
+</form>
+</main>
+<script src="stand-in.js"></script>
+</body>
+</html>

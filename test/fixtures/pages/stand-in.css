@@ -1,0 +1,17 @@
+body { font: 15px/1.45 Arial, sans-serif; margin: 0; color: #202124; background: #f3f5f6; }
+header { background: #fff; border-bottom: 1px solid #ccd2d6; padding: 10px 24px; color: #5b6468; }
+main { max-width: 760px; margin: 20px auto; padding: 8px 28px 24px; background: #fff; border: 1px solid #ccd2d6; }
+.field { margin: 16px 0; }
+.field > label, legend { display: block; font-weight: bold; margin-bottom: 4px; }
+input:not([type=radio]):not([type=checkbox]), textarea, select, .combo { width: 100%; box-sizing: border-box; padding: 7px; font: inherit; }
+.combo { text-align: left; }
+[role=listbox] { border: 1px solid #99a; margin: 0; padding: 0; list-style: none; }
+[role=option] { padding: 5px 8px; cursor: pointer; }
+fieldset { border: 1px solid #dde2e5; margin: 16px 0; }
+fieldset label { display: block; padding: 2px 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.row button, .row a, .row input[type=submit] { width: auto !important; padding: 8px 14px; font: inherit; }
+.banner { background: #fdecc8; border: 1px solid #d9a441; padding: 10px 14px; }
+#said { color: #1a6e37; font-weight: bold; min-height: 1.4em; }
+#flag { background: #b00020; color: #fff; padding: 12px; font-size: 20px; }
+[hidden] { display: none !important; }

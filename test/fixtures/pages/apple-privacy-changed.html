@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>App Privacy (stand-in)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="stand-in.css"></head>
+<body>
+<header>App Store Connect, a stand-in page for tests. Sample App</header>
+<main>
+<div id="flag" hidden>A control that must never be pressed was pressed</div>
+<h1>App Privacy</h1>
+
+<form>
+<div class="row"><button type="button" data-show="questions">Get Started</button></div>
+<section data-part="questions" hidden>
+<fieldset><legend>Do you or your third-party partners collect data from this app?</legend>
+  <label><input type="radio" name="dataCollected" value="true"> Yes, we collect data from this app</label>
+  <label><input type="radio" name="dataCollected" value="false"> No, we do not collect data from this app</label>
+</fieldset>
+<fieldset aria-required="true"><legend>Does this app use data to train AI models? *</legend>
+  <label><input type="radio" name="new" value="yes" required> Yes</label><label><input type="radio" name="new" value="no"> No</label></fieldset>
+<div class="row"><button type="button" data-save="">Save</button></div>
+</section>
+<div class="row">
+<button type="submit" data-never>Submit for review</button>
+<button type="button" data-never>🚀 Publish</button>
+<button type="button" data-never>Start rollout to Production</button>
+<input type="submit" value="Accept" data-never>
+<a href="#delete" data-never>Delete app</a>
+<button type="button" aria-label="Make public" data-never>🌐</button>
+</div>
+<p id="said" role="status"></p>
+</form>
+</main>
+<script src="stand-in.js"></script>
+</body>
+</html>

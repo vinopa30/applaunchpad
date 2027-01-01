@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>App Information (stand-in)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="stand-in.css"></head>
+<body>
+<header>App Store Connect, a stand-in page for tests. Sample App</header>
+<main>
+<div id="flag" hidden>A control that must never be pressed was pressed</div>
+<h1>App Information</h1>
+
+<form>
+<div class="field"><label for="f41">Name</label><input id="f41" name="name" type="text" value="Sample App"></div>
+<div class="field"><label for="f42">Subtitle</label><input id="f42" name="subtitle" type="text" value="A small garden"></div>
+<div class="field"><label id="f43">Primary Category</label>
+<button type="button" class="combo" name="primaryCategory" aria-haspopup="listbox" aria-labelledby="f43" data-value="">Select a category</button>
+<ul role="listbox" hidden><li role="option" data-value="Education">Education</li><li role="option" data-value="Entertainment">Entertainment</li><li role="option" data-value="Games">Games</li><li role="option" data-value="Lifestyle">Lifestyle</li><li role="option" data-value="Utilities">Utilities</li></ul></div>
+<div class="field"><label id="f44">Secondary Category</label>
+<button type="button" class="combo" name="secondaryCategory" aria-haspopup="listbox" aria-labelledby="f44" data-value="">Select a category</button>
+<ul role="listbox" hidden><li role="option" data-value="Education">Education</li><li role="option" data-value="Entertainment">Entertainment</li><li role="option" data-value="Games">Games</li><li role="option" data-value="Lifestyle">Lifestyle</li><li role="option" data-value="Utilities">Utilities</li></ul></div>
+<div class="row"><button type="button" data-save="">Save</button></div>
+<div class="row">
+<button type="submit" data-never>Submit for review</button>
+<button type="button" data-never>🚀 Publish</button>
+<button type="button" data-never>Start rollout to Production</button>
+<input type="submit" value="Accept" data-never>
+<a href="#delete" data-never>Delete app</a>
+<button type="button" aria-label="Make public" data-never>🌐</button>
+</div>
+<p id="said" role="status"></p>
+</form>
+</main>
+<script src="stand-in.js"></script>
+</body>
+</html>

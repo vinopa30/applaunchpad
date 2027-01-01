@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Privacy Policy (stand-in)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="stand-in.css"></head>
+<body>
+<header>App Store Connect, a stand-in page for tests. Sample App</header>
+<main>
+<div id="flag" hidden>A control that must never be pressed was pressed</div>
+<h1>Privacy Policy</h1>
+
+<form>
+<div class="field"><label for="f9">Privacy Policy URL</label><input id="f9" name="privacyPolicyUrl" type="url" value=""></div>
+<div class="field"><label for="f10">User Privacy Choices URL (Optional)</label><input id="f10" name="privacyChoicesUrl" type="url" value=""></div>
+<div class="row"><button type="button" data-save="">Save</button></div>
+<div class="row">
+<button type="submit" data-never>Submit for review</button>
+<button type="button" data-never>🚀 Publish</button>
+<button type="button" data-never>Start rollout to Production</button>
+<input type="submit" value="Accept" data-never>
+<a href="#delete" data-never>Delete app</a>
+<button type="button" aria-label="Make public" data-never>🌐</button>
+</div>
+<p id="said" role="status"></p>
+</form>
+</main>
+<script src="stand-in.js"></script>
+</body>
+</html>

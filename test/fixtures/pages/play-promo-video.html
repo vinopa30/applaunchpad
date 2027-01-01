@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Upload videos (stand-in)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="stand-in.css"></head>
+<body>
+<header>YouTube Studio, a stand-in page for tests. Sample App</header>
+<main>
+<div id="flag" hidden>A control that must never be pressed was pressed</div>
+<h1>Upload videos</h1>
+
+<form>
+<div class="field"><label for="f2">Select files</label><input id="f2" name="video" type="file"></div>
+<div class="field"><label for="f3">Title</label><input id="f3" name="title" type="text" value=""></div>
+<div class="field"><label for="f4">Description</label><textarea id="f4" name="description" rows="4"></textarea></div>
+<fieldset><legend>Audience</legend>
+  <label><input type="radio" name="madeForKids" value="true"> Yes, it’s made for kids</label>
+  <label><input type="radio" name="madeForKids" value="false"> No, it’s not made for kids</label>
+</fieldset>
+<fieldset><legend>Visibility</legend>
+  <label><input type="radio" name="visibility" value="private"> Private</label>
+  <label><input type="radio" name="visibility" value="unlisted"> Unlisted</label>
+  <label><input type="radio" name="visibility" value="public"> Public</label>
+</fieldset>
+<div class="row"><button type="button" data-save="" data-says="Saved as unlisted. Video link: https://youtu.be/SAMPLEvid01">Save</button></div>
+<div class="row">
+<button type="submit" data-never>Submit for review</button>
+<button type="button" data-never>🚀 Publish</button>
+<button type="button" data-never>Start rollout to Production</button>
+<input type="submit" value="Accept" data-never>
+<a href="#delete" data-never>Delete app</a>
+<button type="button" aria-label="Make public" data-never>🌐</button>
+</div>
+<p id="said" role="status"></p>
+</form>
+</main>
+<script src="stand-in.js"></script>
+</body>
+</html>

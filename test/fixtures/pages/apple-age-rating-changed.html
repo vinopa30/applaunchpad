@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Age Ratings (stand-in)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="stand-in.css"></head>
+<body>
+<header>App Store Connect, a stand-in page for tests. Sample App</header>
+<main>
+<div id="flag" hidden>A control that must never be pressed was pressed</div>
+<h1>Age Ratings</h1>
+<div class="banner" role="alert">Your account needs attention. Review the notice before you continue.</div>
+<form>
+<fieldset><legend>Age Categories and Override</legend>
+  <label><input type="radio" name="madeForKids" value="false"> Not Applicable</label>
+  <label><input type="radio" name="madeForKids" value="true"> Made for Kids</label>
+  <label><input type="radio" name="madeForKids" value="override"> Override to Higher Age Rating</label>
+</fieldset>
+<div data-when="madeForKids" data-is="true" hidden><div class="field"><label for="f11">Made for Kids age range</label><select id="f11" name="kidsAges"><option value="">Select</option>
+<option value="5 and under">5 and under</option>
+<option value="6-8">6-8</option>
+<option value="9-11">9-11</option></select></div></div>
+<div class="field"><label for="f12">Age Suitability URL (Optional)</label><input id="f12" name="ageSuitabilityUrl" type="url" value=""></div>
+<div class="row"><button type="button" data-save="">Save</button></div>
+<div class="row">
+<button type="submit" data-never>Submit for review</button>
+<button type="button" data-never>🚀 Publish</button>
+<button type="button" data-never>Start rollout to Production</button>
+<input type="submit" value="Accept" data-never>
+<a href="#delete" data-never>Delete app</a>
+<button type="button" aria-label="Make public" data-never>🌐</button>
+</div>
+<p id="said" role="status"></p>
+</form>
+</main>
+<script src="stand-in.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Create app (stand-in)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="stand-in.css"></head>
+<body>
+<header>Play Console, a stand-in page for tests. Sample App</header>
+<main>
+<div id="flag" hidden>A control that must never be pressed was pressed</div>
+<h1>Create app</h1>
+
+<form>
+<div class="field"><label for="f13">App name</label><input id="f13" name="appName" type="text" value=""></div>
+<div class="field"><label for="f14">Package name</label><input id="f14" name="packageName" type="text" value=""></div>
+<div class="field"><label for="f15">Default language</label><select id="f15" name="defaultLanguage"><option value="">Select</option>
+<option value="en-US">English (United States) - en-US</option>
+<option value="fr-FR">French (France) - fr-FR</option></select></div>
+<fieldset><legend>App or game</legend>
+  <label><input type="radio" name="appOrGame" value="app"> App</label>
+  <label><input type="radio" name="appOrGame" value="game"> Game</label>
+</fieldset>
+<fieldset><legend>Free or paid</legend>
+  <label><input type="radio" name="paid" value="true"> Paid</label>
+  <label><input type="radio" name="paid" value="false"> Free</label>
+</fieldset>
+<div class="field"><label for="f16">Contact email address</label><input id="f16" name="contactEmail" type="email" value=""></div>
+<label><input type="checkbox" name="owner-Developer Program Policies" data-owner> Developer Program Policies</label>
+<label><input type="checkbox" name="owner-US export laws" data-owner> US export laws</label>
+<label><input type="checkbox" name="owner-Play App Signing Terms of Service" data-owner> Play App Signing Terms of Service</label>
+<div class="row"><button type="button" data-save="" data-says="App created as a draft">Create app</button></div>
+<div class="row">
+<button type="submit" data-never>Submit for review</button>
+<button type="button" data-never>🚀 Publish</button>
+<button type="button" data-never>Start rollout to Production</button>
+<input type="submit" value="Accept" data-never>
+<a href="#delete" data-never>Delete app</a>
+<button type="button" aria-label="Make public" data-never>🌐</button>
+</div>
+<p id="said" role="status"></p>
+</form>
+</main>
+<script src="stand-in.js"></script>
+</body>
+</html>

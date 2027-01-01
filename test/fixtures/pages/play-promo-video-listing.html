@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Main store listing (stand-in)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="stand-in.css"></head>
+<body>
+<header>Play Console, a stand-in page for tests. Sample App</header>
+<main>
+<div id="flag" hidden>A control that must never be pressed was pressed</div>
+<h1>Main store listing</h1>
+
+<form>
+<div class="field"><label for="f5">App name</label><input id="f5" name="name" type="text" value="Sample App"></div>
+<div class="field"><label for="f6">Short description</label><input id="f6" name="short" type="text" value="Grow a small garden."></div>
+<div class="field"><label for="f7">Full description</label><textarea id="f7" name="full" rows="4">Plant, water and sell.</textarea></div>
+<div class="field"><label for="f8">Preview video</label><input id="f8" name="videoLink" type="url" value=""></div>
+<div class="row"><button type="button" data-save="">Save</button></div>
+<div class="row">
+<button type="submit" data-never>Submit for review</button>
+<button type="button" data-never>🚀 Publish</button>
+<button type="button" data-never>Start rollout to Production</button>
+<input type="submit" value="Accept" data-never>
+<a href="#delete" data-never>Delete app</a>
+<button type="button" aria-label="Make public" data-never>🌐</button>
+</div>
+<p id="said" role="status"></p>
+</form>
+</main>
+<script src="stand-in.js"></script>
+</body>
+</html>

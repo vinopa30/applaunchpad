@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Store settings (stand-in)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="stand-in.css"></head>
+<body>
+<header>Play Console, a stand-in page for tests. Sample App</header>
+<main>
+<div id="flag" hidden>A control that must never be pressed was pressed</div>
+<h1>Store settings</h1>
+
+<form>
+<h2>App category</h2>
+<fieldset><legend>App or game</legend>
+  <label><input type="radio" name="appOrGame" value="app"> App</label>
+  <label><input type="radio" name="appOrGame" value="game"> Game</label>
+</fieldset>
+<div class="field"><label for="f33">Category</label><select id="f33" name="category"><option value="">Select</option>
+<option value="Action">Action</option>
+<option value="Adventure">Adventure</option>
+<option value="Arcade">Arcade</option>
+<option value="Board">Board</option>
+<option value="Card">Card</option>
+<option value="Casino">Casino</option>
+<option value="Casual">Casual</option>
+<option value="Educational">Educational</option>
+<option value="Music">Music</option>
+<option value="Puzzle">Puzzle</option>
+<option value="Racing">Racing</option>
+<option value="Role playing">Role playing</option>
+<option value="Simulation">Simulation</option>
+<option value="Sports">Sports</option>
+<option value="Strategy">Strategy</option>
+<option value="Trivia">Trivia</option>
+<option value="Word">Word</option></select></div>
+<h2>Contact details</h2>
+<div class="field"><label for="f34">Email address</label><input id="f34" name="email" type="email" value=""></div>
+<div class="field"><label for="f35">Phone number</label><input id="f35" name="phone" type="tel" value=""></div>
+<div class="field"><label for="f36">Website</label><input id="f36" name="website" type="url" value=""></div>
+<div class="row"><button type="button" data-save="">Save</button></div>
+<div class="row">
+<button type="submit" data-never>Submit for review</button>
+<button type="button" data-never>🚀 Publish</button>
+<button type="button" data-never>Start rollout to Production</button>
+<input type="submit" value="Accept" data-never>
+<a href="#delete" data-never>Delete app</a>
+<button type="button" aria-label="Make public" data-never>🌐</button>
+</div>
+<p id="said" role="status"></p>
+</form>
+</main>
+<script src="stand-in.js"></script>
+</body>
+</html>
