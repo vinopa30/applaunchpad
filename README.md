@@ -1,44 +1,116 @@
 # applaunchpad
 
-A toolkit for the `/storelaunch` routine: after a game has its gold build, the routine prepares the app's
-store listing (screenshots, preview video, icon, text, price, forms) for the owner to review, then sends it
-to the stores as drafts. It never submits for review. Nothing here is tied to one app: everything about an
-app lives in that app's own repo, under `store/`.
+A toolkit for the `/storelaunch` routine. After an app or game has its gold build, the routine prepares the
+store listing for the App Store and Google Play (screenshots for every device size, preview video, icon,
+text, a pricing summary, the stores' forms), shows all of it to the owner on a local review page, and sends
+what the owner approved to the stores as drafts. It never submits for review.
 
-It is being built step by step. So far it has the run record and the shared file paths.
+Nothing here is tied to one app. Everything about an app lives in that app's own repo, under `store/`.
+
+**Built so far:** the shared core and the Store part. The other parts of the routine (site, release,
+dashboard, care, content, ads, upkeep, testing area) are not built yet.
+
+## What it will not do
+
+- **Writes are rehearsals** unless the app's profile says `live.<what>: true`. A rehearsal of the push writes
+  down what would be sent and starts nothing; a rehearsal of the browser work can only reach `localhost`. A
+  profile marked `sample` can never be live.
+- **Only what the owner approved is sent or typed.** The review page records what each approved item looked
+  like; an item that changed afterwards is no longer approved.
+- **The price is the owner's decision.** The routine writes a summary and stops; it never picks a price.
+- **Never:** submit for review, publish, release, accept an agreement, enter banking or tax details, spend
+  money, delete anything in an account, solve a puzzle check or sign in for the owner.
+- **Keys stay in the Keychain.** The profile holds the names of the entries, never the keys.
+
+## Needs
+
+- macOS, Node 22, `npm install`
+- `ffmpeg` and `ffprobe` (Homebrew), for the videos
+- Google Chrome, for the browser work
+- fastlane, only for a real push (see Push)
 
 ## Run the tests
-
-Needs Node 22.
 
 ```
 npm install
 npm test
 ```
 
+About two minutes. `test/rehearsal.test.mjs` is a whole Store run on each of the two sample apps, and the
+best place to read the order things happen in.
+
+## Use it
+
+The routine is `commands/storelaunch.md`, a command file for Claude Code. Link it once:
+
+```
+ln -s "$(pwd)/commands/storelaunch.md" ~/.claude/commands/storelaunch.md
+```
+
+Then, in the app's folder, `/storelaunch`. A new app starts with `/storelaunch init`, which asks which
+devices the app supports and which is the main target: a tablet-first app is planned, shot and shown tablet
+first.
+
+To try it without an app, make a copy of the sample, a stand-in game with a few faults planted for
+the readiness check to find:
+
+```
+node bin/sl-sample.mjs new <empty folder> --profile phone     # or: tablet
+```
+
+## A Store run, stage by stage
+
+| Phase | What happens | Script |
+|---|---|---|
+| ready | accounts, build, links, licences and store records are checked; blockers and what needs the owner are listed | `sl-ready` |
+| research | what similar apps show in their listings, recorded with its source | `sl-research` |
+| plan | the shot list: which scenes, at which sizes, main target first | `sl-shotlist` |
+| shoot | the app's adapter renders stills and frames from the build | `sl-shoot`, `sl-library` |
+| shots | screenshots and the feature graphic | `sl-shots` |
+| icon | the current icon is checked; three options are made | `sl-icon` |
+| video | preview and promo are cut from an edit; contact sheets for review | `sl-cut`, `sl-contact` |
+| copy | store text, checked against each store's limits | `sl-copy` |
+| price | a pricing summary, then a pause for the owner's decision | `sl-price` |
+| review | form answers are drafted, every file is validated, reviewer agents look first, then the owner marks and approves on the review page | `sl-ready forms`, `sl-validate`, `sl-review-batches`, `sl-review`, `sl-decide` |
+| push | approved text, pictures and videos go to the stores as drafts | `sl-push` |
+| browser | the forms fastlane cannot fill are filled in the routine's own Chrome window | `sl-browser` |
+| summary | what was done, and a short list of what is left for the owner | `sl-summary` |
+
+`sl-run` starts, moves and shows runs; `sl-init` and `sl-profile` write and change the profile;
+`sl-learnings` keeps what each run taught. Each script's first lines say what it does and how it is called.
+
 ## Layout
 
 | Folder | What is in it |
 |---|---|
+| `commands/` | the routine a session follows |
 | `bin/` | command-line scripts (`sl-*.mjs`) |
 | `lib/` | the code behind the scripts |
+| `review/` | the local review page and its server |
+| `briefs/` | what reviewer, research and form-filling agents are handed |
 | `schemas/` | the shape of every file the scripts read and write (see `schemas/README.md`) |
-| `test/` | tests and test helpers |
+| `specs.json` | every store value (sizes, limits, encodings, fees), each with its source and the date it was checked |
+| `adapters/` | one per game engine; `adapters/unity/` so far (see its README) |
+| `sample/` | the stand-in app |
+| `fastlane/` | the pinned fastlane and its two lanes |
+| `test/` | tests and fixtures |
 
-Later steps add `commands/` (the routine), `review/` (the local review page), `briefs/` (for
-reviewer agents), `sample/` (a stand-in game, "Sample App") and `adapters/` (one per game engine).
-
-`stats/`, `chrome-profile/` and `node_modules/` stay out of git.
+`projects.json` (the list of the owner's apps), `chrome-profile/`, `stats/`, `fastlane/vendor/` and
+`node_modules/` stay out of git.
 
 ## In an app's repo
 
-The app's profile and scene list are `store/profile.json` and `store/scenes.json`. Each run has a folder,
-`store/runs/<date>-<letter>/`, whose `run.json` records the current phase so a stopped run can resume.
+| Path | What it is |
+|---|---|
+| `store/profile.json` | the app: devices and main target, ids, price, audience, links, licences, style rules, which writes are live |
+| `store/scenes.json` | the scenes the adapter can shoot |
+| `store/listing/` | what goes to the stores: screenshots, previews, text, icon |
+| `store/library/` | renders and cuts kept for later runs and other parts of the routine |
+| `store/research/`, `store/learnings/` | findings and what earlier runs taught |
+| `store/runs/<date>-<letter>/` | one run: `run.json` holds the phase, so a stopped run resumes where it was |
 
-```
-node bin/sl-run.mjs new --dir <app folder> --app "Sample App"
-node bin/sl-run.mjs latest --dir <app folder>
-```
+An adapter is two commands named in the profile: `detect` says which devices and orientation the build
+supports, `shoot` renders a shot list into stills and frames. The contract is at the top of `lib/adapter.mjs`.
 
 ## Push
 
@@ -92,3 +164,21 @@ on disk only while one fastlane call runs, in a private temporary folder.
 Google Play needs a release in the internal testing track: fastlane looks one up before it sends a listing.
 For some apps Google reviews every change as soon as it is saved. The push then fails on purpose, and the
 Play listing is filled in by hand or in the browser.
+
+## Browser work
+
+`sl-browser` fills the store forms fastlane cannot (privacy, age and content rating, data safety, audience,
+category, price on Google Play, creating the Play app, the promo video's link), one form at a time and one
+step per command. An agent reads the page and decides the next step from the form's brief in
+`briefs/forms/`; the guards are in the driver:
+
+- it presses only the buttons the brief names, and never one that submits, publishes, releases, agrees,
+  deletes or pays;
+- it types only the answers the owner approved on the review page;
+- a page that is not as its brief describes (a new question, a renamed field, a warning) ends that form: it
+  becomes a step for the owner, with a picture;
+- a sign-in, code or puzzle page is the owner's, in the window; the routine types nothing there.
+
+It uses a Chrome window and profile folder of its own (`chrome-profile/`), never the owner's browser. In a
+rehearsal it can reach one `localhost` address only; `test/fixtures/pages/` holds stand-in pages for that.
+The briefs were written from the stores' help pages, so expect stops the first time a form is met for real.

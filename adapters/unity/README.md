@@ -23,8 +23,8 @@ Renders a run's shot list with a Unity game. The contract it meets is at the top
    static void Register()
    {
        StoreShoot.MobileQuality = "Mobile";
-       StoreShoot.Register("first-tank", r => Game.ShowTank((int)r.Number("fish", 5)));
-       StoreShoot.Register("open-sea", LoadOpenSea);   // an IEnumerator, when staging takes several frames
+       StoreShoot.Register("first-level", r => Game.ShowLevel((int)r.Number("level", 1)));
+       StoreShoot.Register("boss-fight", LoadBossFight);   // an IEnumerator, when staging takes several frames
    }
    ```
 
