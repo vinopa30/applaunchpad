@@ -2,6 +2,7 @@
   "schema": 1,
   "name": "Sample Tablet App",
   "genre": "gardening simulation",
+  "description": "A calm gardening game: plant a bed, water it, harvest it and sell at the market stall.",
   "storeNames": {
     "apple": "Sample Tablet App",
     "play": "Sample Tablet App"

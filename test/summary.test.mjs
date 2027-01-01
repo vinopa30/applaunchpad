@@ -119,16 +119,18 @@ test('a rehearsal says so in the sentence and says what would be pushed', () => 
     mode: 'rehearsal',
     extra: true,
     stores: [
-      { store: 'apple', state: 'sent', why: null, args: ['--secret-path'] },
+      // the states and shapes sl-push really writes
+      { store: 'apple', state: 'rehearsed', why: 'a rehearsal: nothing was sent', args: ['--secret-path'] },
       { store: 'play', state: 'skipped', why: 'No app bundle.', args: [] },
     ],
-    handSteps: ['Set the price in Play Console.'],
+    handSteps: [{ store: 'apple', item: 'icon', why: 'Apple takes the icon from the build' }],
   });
   const s = buildSummary(a.dir, a.id);
   assert.match(s.sentence, /^Rehearsal only, nothing was sent to a store/);
   assert.match(s.sentence, /Google Play was skipped because no app bundle/i);
   assert.ok(s.status.includes('Would be pushed: the App Store.'));
-  assert.ok(s.needsYou.some((n) => n.text === 'Set the price in Play Console.'));
+  assert.ok(s.needsYou.some((n) => n.text === 'App Store, icon: Apple takes the icon from the build' && n.link === APPLE));
+  assert.doesNotMatch(s.text, /\[object Object\]/);
   assert.doesNotMatch(s.text, /secret-path/);
 });
 
@@ -251,7 +253,7 @@ test('lines are grouped by what the owner does, and an unknown id is never dropp
   ];
   readiness(a, [...ids.map((id) => need(id)), { id: 'account.banking', store: 'apple', level: 'BLOCKER', text: 'Blocked.' }]);
   appendJsonl(a.run.stops, { store: 'play', form: 'data-safety', reason: 'changed', picture: '/x/1.png', answers: [] });
-  writeJsonAtomic(path.join(a.run.pushDir, 'result.json'), { mode: 'rehearsal', stores: [], handSteps: ['Set the price.'] });
+  writeJsonAtomic(path.join(a.run.pushDir, 'result.json'), { mode: 'rehearsal', stores: [], handSteps: [{ store: 'play', item: 'price', why: 'set it there' }] });
   const { needsYou } = buildSummary(a.dir, a.id);
   const groups = needsYou.map((n) => [n.text.replace(/^Fill the .*/, 'stop'), (n.points ?? []).map((p) => p.id)]);
   assert.deepEqual(groups, [
@@ -263,7 +265,7 @@ test('lines are grouped by what the owner does, and an unknown id is never dropp
     ['Check.', ['notes.banned-word', 'licence.1.note', 'devices.play.phone']],
     ['Also.', ['new.thing']],
     ['stop', []],
-    ['Set the price.', []],
+    ['Google Play, price: set it there', []],
     ['Accept any open store agreements.', ['account.apple.paid-apps-agreement', 'account.play.developer-agreement']],
     ['Check that banking and tax details are complete.', ['account.banking', 'account.tax']],
     ['Upload the build.', []],

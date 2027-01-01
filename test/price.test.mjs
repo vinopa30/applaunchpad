@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { appPaths, runPaths } from '../lib/paths.mjs';
@@ -187,6 +187,18 @@ test('sl-price writes the run price.json and prints it, and exits 0 either way',
   assert.equal(shown.needsDecision, false);
   assert.equal(shown.decidedOn, TODAY);
   assert.equal(shown.amount, 2.99);
+});
+
+// the review page shows price.json, so a decision must not leave the old "no price yet" in it
+test('sl-price decide rewrites the summary the unfinished run already has, and makes none where there is none', () => {
+  const dir = appWith({ amount: null });
+  const { id } = createRun(dir, { app: 'Sample App' });
+  const decide = () => run('decide', '--dir', dir, '--amount', '2.99', '--currency', 'USD', '--on', TODAY);
+  decide();
+  assert.equal(existsSync(runPaths(dir, id).price), false);
+  run('--dir', dir);
+  run('decide', '--dir', dir, '--amount', '3.99', '--currency', 'USD', '--on', TODAY);
+  assert.equal(JSON.parse(readFileSync(runPaths(dir, id).price, 'utf8')).amount, 3.99);
 });
 
 test('sl-price keeps the products of a hand-written decision, so a later change asks again', () => {

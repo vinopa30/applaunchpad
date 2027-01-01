@@ -51,6 +51,15 @@ test('a new sample copy is a complete app and is not registered', () => {
   assert.equal(registry(), before);
 });
 
+// the researcher and icon reviewer briefs are handed a genre and a one-line description from the profile
+test('each sample profile has a genre and a one-line description', () => {
+  for (const kind of ['phone', 'tablet']) {
+    const { genre, description } = loadProfile(make(kind));
+    assert.ok(genre?.length > 0);
+    assert.match(description ?? '', /^[^\n]{10,120}$/);
+  }
+});
+
 test('the tablet copy supports tablets only on Apple and both devices on Play', () => {
   const { devices } = loadProfile(make('tablet'));
   assert.deepEqual(devices.apple, ['tablet']);

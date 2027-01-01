@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Write and show a run's pricing summary, or record the price the owner decided.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
+import { runPaths } from '../lib/paths.mjs';
 import { recordDecision, writePriceSummary } from '../lib/price.mjs';
 import { findApp } from '../lib/profile.mjs';
 import { latestRun } from '../lib/run-record.mjs';
@@ -11,7 +12,7 @@ const USAGE = `usage:
   sl-price decide [--dir <app folder>] --amount <number> --currency <code> --on <YYYY-MM-DD> [--products <file.json>]
 
 The first form writes the run's price.json and prints it; needsDecision says whether to pause and ask.
-"decide" records the owner's decision. Run it only after the owner has said the price in the
+"decide" records the owner's decision and rewrites the unfinished run's price.json. Run it only after the owner has said the price in the
 conversation: never pick, round or assume one. --products is a JSON list of {id, name, amount};
 without it the products already in the profile stand.`;
 
@@ -30,7 +31,11 @@ function decide(dir, { amount, currency, on, products }) {
       throw new Error(`cannot read the products file ${products}: ${err.message}`);
     }
   }
-  return recordDecision(dir, { amount: Number(amount), currency, products: list, on }).price;
+  const { price } = recordDecision(dir, { amount: Number(amount), currency, products: list, on });
+  // the review page shows the run's price.json, which was written before the owner answered
+  const run = latestRun(dir)?.id;
+  if (run && existsSync(runPaths(dir, run).price)) writePriceSummary(dir, run);
+  return price;
 }
 
 try {
