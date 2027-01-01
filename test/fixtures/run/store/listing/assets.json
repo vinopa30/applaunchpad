@@ -1,0 +1,29 @@
+{
+  "pictures": [
+    {
+      "file": "apple/screenshots/en-US/01_apple-shot-iphone-large.png",
+      "slot": "apple-shot-iphone-large"
+    },
+    {
+      "file": "apple/screenshots/en-US/01_apple-shot-ipad-13.png",
+      "slot": "apple-shot-ipad-13"
+    },
+    {
+      "file": "apple/screenshots/en-US/02_apple-shot-ipad-13.png",
+      "slot": "apple-shot-ipad-13"
+    },
+    {
+      "file": "play/en-US/images/phoneScreenshots/01.png",
+      "slot": "play-shot-phone"
+    },
+    {
+      "file": "play/en-US/images/tenInchScreenshots/01.png",
+      "slot": "play-shot-tablet-10"
+    },
+    {
+      "file": "play/en-US/images/featureGraphic.png",
+      "slot": "play-feature-graphic"
+    }
+  ],
+  "videos": []
+}

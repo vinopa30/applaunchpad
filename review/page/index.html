@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/page.css">
+</head>
+<body>
+  <header>
+    <div class="who">
+      <h1 id="app">Review</h1>
+      <span id="run"></span>
+      <span id="rehearsal" class="badge" hidden>REHEARSAL</span>
+    </div>
+    <div class="actions">
+      <span id="count" role="status"></span>
+      <button id="approve" type="button" disabled>Approve and push drafts</button>
+    </div>
+    <p id="status" role="alert" hidden></p>
+    <p id="approved" role="status" hidden></p>
+    <nav id="nav" aria-label="Sections"></nav>
+  </header>
+  <main id="sections"></main>
+  <script type="module" src="/page.js"></script>
+</body>
+</html>

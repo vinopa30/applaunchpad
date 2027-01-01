@@ -1,0 +1,16 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "file": "a.png",
+      "why": "Close view of a sprout."
+    },
+    {
+      "id": "b",
+      "file": "b.png"
+    }
+  ],
+  "current": {
+    "file": "current.png"
+  }
+}

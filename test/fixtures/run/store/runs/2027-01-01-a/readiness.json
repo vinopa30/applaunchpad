@@ -1,0 +1,19 @@
+{
+  "run": "2027-01-01-a",
+  "checkedAt": "2027-01-01T00:00:00.000Z",
+  "lines": [
+    {
+      "id": "apple-build",
+      "store": "apple",
+      "level": "OK",
+      "text": "The iOS build installs on the confirmed devices."
+    },
+    {
+      "id": "privacy-link",
+      "store": null,
+      "level": "NEEDS_OWNER",
+      "text": "The privacy page does not answer.",
+      "fix": "Publish the drafted page in store/legal/."
+    }
+  ]
+}

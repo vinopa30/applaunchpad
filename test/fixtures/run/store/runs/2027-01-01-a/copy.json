@@ -1,0 +1,20 @@
+{
+  "apple": {
+    "name": {
+      "text": "Sample App",
+      "why": "The name in the profile."
+    },
+    "keywords": {
+      "text": "garden,seeds,relax",
+      "why": "Words buyers of similar games search with."
+    }
+  },
+  "play": {
+    "title": {
+      "text": "Sample App"
+    },
+    "shortDescription": {
+      "text": "Grow a small garden at your own pace."
+    }
+  }
+}

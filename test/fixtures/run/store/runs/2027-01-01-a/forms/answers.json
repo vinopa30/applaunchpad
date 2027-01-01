@@ -1,0 +1,20 @@
+{
+  "apple": {
+    "ageRating": [
+      {
+        "field": "violence",
+        "answer": "none",
+        "from": "collects: []"
+      }
+    ]
+  },
+  "play": {
+    "dataSafety": [
+      {
+        "field": "collectsData",
+        "answer": false,
+        "from": "collects: []"
+      }
+    ]
+  }
+}

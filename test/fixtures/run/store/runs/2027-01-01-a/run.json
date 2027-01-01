@@ -1,0 +1,22 @@
+{
+  "id": "2027-01-01-a",
+  "app": "Sample App",
+  "phase": "review",
+  "answers": {
+    "stores": [
+      "apple",
+      "play"
+    ],
+    "pcOk": false,
+    "feature": ""
+  },
+  "produced": {},
+  "blockers": [],
+  "rehearsal": true,
+  "history": [
+    {
+      "phase": "ready",
+      "at": "2027-01-01T00:00:00.000Z"
+    }
+  ]
+}

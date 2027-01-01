@@ -1,0 +1,17 @@
+{
+  "run": "2027-01-01-a",
+  "cuts": [
+    {
+      "id": "preview-tablet",
+      "preset": "preview-tablet",
+      "file": "preview-tablet.mp4",
+      "seconds": 1,
+      "ok": false,
+      "problems": [
+        "it is 1 seconds long, preview-tablet takes 15 to 30"
+      ],
+      "measured": null,
+      "renderSeconds": 0.1
+    }
+  ]
+}

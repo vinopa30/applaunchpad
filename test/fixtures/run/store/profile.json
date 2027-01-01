@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "name": "Sample App",
+  "genre": "gardening simulation",
+  "storeNames": {
+    "apple": "Sample App",
+    "play": "Sample App"
+  },
+  "ids": {
+    "bundleId": "com.example.sampleapp",
+    "packageName": "com.example.sampleapp"
+  },
+  "devices": {
+    "apple": [
+      "phone",
+      "tablet"
+    ],
+    "play": [
+      "phone",
+      "tablet"
+    ],
+    "mainTarget": "tablet",
+    "confirmedOn": "2027-01-01"
+  },
+  "orientation": "landscape",
+  "adapter": {
+    "name": "sample",
+    "detect": "node sample/app/detect.mjs",
+    "shoot": "node sample/app/shoot.mjs"
+  },
+  "price": {
+    "amount": null,
+    "currency": "USD",
+    "decidedOn": null,
+    "products": []
+  },
+  "audience": {
+    "appleKids": null,
+    "playTargetAges": null,
+    "decidedOn": null
+  },
+  "brand": {
+    "fonts": {
+      "caption": "/System/Library/Fonts/Supplemental/Arial.ttf"
+    },
+    "colours": {
+      "background": "#14382c",
+      "text": "#ffffff",
+      "accent": "#ffd54a"
+    }
+  },
+  "audio": {
+    "music": [
+      "audio/theme.wav"
+    ],
+    "voice": []
+  },
+  "iconPath": "art/icon.png",
+  "links": {
+    "privacy": "https://example.invalid/privacy",
+    "support": "https://example.com/support",
+    "marketing": "https://example.com/"
+  },
+  "licences": [
+    {
+      "what": "App icon",
+      "source": "drawn by sample/make-icon.mjs in this toolkit",
+      "note": "Made for the sample; no third-party art.",
+      "allowsSelling": true
+    },
+    {
+      "what": "Theme tone",
+      "source": "made with ffmpeg when the sample is copied",
+      "note": "A generated sine tone; no third-party sound.",
+      "allowsSelling": true
+    },
+    {
+      "what": "Watering sound",
+      "source": "a sound pack (made up for the sample)",
+      "note": "",
+      "allowsSelling": true
+    }
+  ],
+  "bannedWords": [
+    "Zorbling"
+  ],
+  "locales": [
+    "en-US"
+  ],
+  "keychain": {
+    "appleKey": null,
+    "playServiceAccount": null
+  },
+  "spendCap": null,
+  "accounts": {
+    "paidAppsAgreement": null,
+    "banking": null,
+    "tax": null,
+    "euTrader": null,
+    "playAccountCreated": null
+  },
+  "collects": [],
+  "styleRules": [],
+  "live": {
+    "push": false,
+    "browser": false
+  },
+  "sample": true
+}
