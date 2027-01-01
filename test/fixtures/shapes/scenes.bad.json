@@ -1,0 +1,19 @@
+[
+  {
+    "name": "reef",
+    "interface": [
+      "maybe"
+    ],
+    "kinds": [],
+    "note": "x"
+  },
+  {
+    "interface": [
+      "on"
+    ],
+    "kinds": [
+      "still"
+    ],
+    "note": "x"
+  }
+]

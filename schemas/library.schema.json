@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "store/library/library.json",
+  "type": "object",
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "scene",
+          "size",
+          "interface",
+          "tags",
+          "run",
+          "path",
+          "addedOn"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scene": {
+            "type": "string",
+            "minLength": 1
+          },
+          "size": {
+            "type": "string",
+            "format": "size"
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "interface": {
+            "enum": [
+              "on",
+              "off"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "run": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z]+$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "addedOn": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

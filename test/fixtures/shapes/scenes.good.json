@@ -1,0 +1,27 @@
+[
+  {
+    "name": "reef",
+    "settings": {
+      "fish": 12
+    },
+    "interface": [
+      "on",
+      "off"
+    ],
+    "kinds": [
+      "still",
+      "frames"
+    ],
+    "note": "the main tank"
+  },
+  {
+    "name": "menu",
+    "interface": [
+      "on"
+    ],
+    "kinds": [
+      "still"
+    ],
+    "note": "title screen"
+  }
+]

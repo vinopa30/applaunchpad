@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "one research finding",
+  "type": "object",
+  "required": [
+    "area",
+    "date",
+    "source",
+    "sureness",
+    "text"
+  ],
+  "properties": {
+    "area": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sureness": {
+      "enum": [
+        "seen",
+        "published",
+        "estimate"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

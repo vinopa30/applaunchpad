@@ -1,0 +1,7 @@
+{
+  "id": "builds.bundle",
+  "store": "play",
+  "level": "BLOCKER",
+  "text": "No app bundle was found.",
+  "fix": "Build an app bundle."
+}

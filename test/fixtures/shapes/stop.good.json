@@ -1,0 +1,13 @@
+{
+  "store": "play",
+  "form": "data-safety",
+  "reason": "a new question on the page",
+  "picture": "browser/data-safety.png",
+  "answers": [
+    {
+      "field": "Collects data",
+      "answer": false,
+      "from": "collects"
+    }
+  ]
+}

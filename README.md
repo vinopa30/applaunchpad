@@ -22,9 +22,10 @@ npm test
 |---|---|
 | `bin/` | command-line scripts (`sl-*.mjs`) |
 | `lib/` | the code behind the scripts |
+| `schemas/` | the shape of every file the scripts read and write (see `schemas/README.md`) |
 | `test/` | tests and test helpers |
 
-Later steps add `commands/` (the routine), `schemas/`, `review/` (the local review page), `briefs/` (for
+Later steps add `commands/` (the routine), `review/` (the local review page), `briefs/` (for
 reviewer agents), `sample/` (a stand-in game, "Sample App") and `adapters/` (one per game engine).
 
 `stats/`, `chrome-profile/` and `node_modules/` stay out of git.

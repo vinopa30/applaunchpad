@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "name": "Sample App",
+  "storeNames": {
+    "apple": "Sample App",
+    "play": "Sample App: Reef Puzzle"
+  },
+  "ids": {
+    "packageName": "com.example.sampleapp",
+    "ascAppId": "0000000000"
+  },
+  "devices": {
+    "apple": [
+      "phone"
+    ],
+    "play": [
+      "phone",
+      "watch"
+    ],
+    "mainTarget": "tablet",
+    "confirmedOn": "2027-02-30"
+  },
+  "orientation": "landscape",
+  "adapter": {
+    "name": "sample",
+    "detect": "node sample/app/detect.mjs",
+    "shoot": "node sample/app/shoot.mjs",
+    "pc": {
+      "lock": "/tmp/sample-app.lock",
+      "sync": "./tools/sync.sh",
+      "build": "./tools/build.sh",
+      "outDir": "build/shoot"
+    }
+  },
+  "price": {
+    "amount": "2.99",
+    "currency": "USD",
+    "decidedOn": "2027-01-01",
+    "products": [
+      {
+        "id": "extra_levels",
+        "name": "Extra levels",
+        "amount": 0.99
+      }
+    ]
+  },
+  "audience": {
+    "appleKids": false,
+    "playTargetAges": [
+      "13-15",
+      "16-17",
+      "18+"
+    ],
+    "decidedOn": "2027-01-01"
+  },
+  "brand": {
+    "fonts": {
+      "caption": "fonts/sample.ttf"
+    },
+    "colours": {
+      "background": "#102030",
+      "text": "#ffffff",
+      "accent": "#f0b020"
+    }
+  },
+  "audio": {
+    "music": [
+      "audio/theme.wav"
+    ],
+    "voice": []
+  },
+  "iconPath": "art/icon.png",
+  "links": {
+    "privacy": "https://example.com/privacy",
+    "support": "https://example.com/support",
+    "marketing": null
+  },
+  "licences": [
+    {
+      "what": "caption font",
+      "source": "https://example.com/font",
+      "note": "open font licence",
+      "allowsSelling": true
+    }
+  ],
+  "bannedWords": [
+    "best"
+  ],
+  "locales": [
+    "en-US"
+  ],
+  "keychain": {
+    "appleKey": "SAMPLE_APPLE_KEY",
+    "playServiceAccount": "SAMPLE_PLAY_KEY"
+  },
+  "spendCap": {
+    "amount": 25,
+    "currency": "USD"
+  },
+  "accounts": {
+    "paidAppsAgreement": true,
+    "banking": true,
+    "tax": true,
+    "euTrader": null,
+    "playAccountCreated": "2025-03-14"
+  },
+  "collects": [],
+  "styleRules": [],
+  "live": {
+    "push": false,
+    "browser": false
+  },
+  "sample": true
+}

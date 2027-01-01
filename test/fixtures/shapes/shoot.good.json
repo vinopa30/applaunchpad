@@ -1,0 +1,29 @@
+{
+  "adapter": "sample",
+  "fps": 30,
+  "made": [
+    {
+      "id": "s1",
+      "scene": "reef",
+      "size": "2868x1320",
+      "kind": "still",
+      "path": "stills/reef@2868x1320.png"
+    },
+    {
+      "id": "v1",
+      "scene": "reef",
+      "size": "1920x886",
+      "kind": "frames",
+      "path": "frames/reef@1920x886",
+      "frames": 240
+    }
+  ],
+  "failed": [
+    {
+      "id": "s2",
+      "scene": "menu",
+      "size": "2868x1320",
+      "reason": "no picture was written"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "store/scenes.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "name",
+      "interface",
+      "kinds",
+      "note"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "settings": {
+        "type": "object"
+      },
+      "interface": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "on",
+            "off"
+          ]
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "kinds": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "still",
+            "frames"
+          ]
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "note": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,518 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "store/profile.json",
+  "type": "object",
+  "required": [
+    "schema",
+    "name",
+    "storeNames",
+    "ids",
+    "devices",
+    "orientation",
+    "adapter",
+    "price",
+    "audience",
+    "brand",
+    "audio",
+    "iconPath",
+    "links",
+    "licences",
+    "bannedWords",
+    "locales",
+    "keychain",
+    "spendCap",
+    "accounts",
+    "collects",
+    "styleRules",
+    "live"
+  ],
+  "properties": {
+    "schema": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "storeNames": {
+      "type": "object",
+      "required": [
+        "apple",
+        "play"
+      ],
+      "properties": {
+        "apple": {
+          "type": "string",
+          "minLength": 1
+        },
+        "play": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "ids": {
+      "type": "object",
+      "required": [
+        "bundleId",
+        "packageName"
+      ],
+      "properties": {
+        "bundleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "packageName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ascAppId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "devices": {
+      "type": "object",
+      "required": [
+        "apple",
+        "play",
+        "mainTarget",
+        "confirmedOn"
+      ],
+      "properties": {
+        "apple": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "phone",
+              "tablet"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "play": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "phone",
+              "tablet"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "mainTarget": {
+          "enum": [
+            "phone",
+            "tablet"
+          ]
+        },
+        "confirmedOn": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "orientation": {
+      "enum": [
+        "landscape",
+        "portrait"
+      ]
+    },
+    "adapter": {
+      "type": "object",
+      "required": [
+        "name",
+        "detect",
+        "shoot"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shoot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pc": {
+          "type": "object",
+          "required": [
+            "lock",
+            "sync",
+            "build",
+            "outDir"
+          ],
+          "properties": {
+            "lock": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sync": {
+              "type": "string",
+              "minLength": 1
+            },
+            "build": {
+              "type": "string",
+              "minLength": 1
+            },
+            "outDir": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "price": {
+      "type": "object",
+      "required": [
+        "amount",
+        "currency",
+        "decidedOn",
+        "products"
+      ],
+      "properties": {
+        "amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "decidedOn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "audience": {
+      "type": "object",
+      "required": [
+        "appleKids",
+        "playTargetAges",
+        "decidedOn"
+      ],
+      "properties": {
+        "appleKids": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "playTargetAges": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "decidedOn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "required": [
+        "fonts",
+        "colours"
+      ],
+      "properties": {
+        "fonts": {
+          "type": "object",
+          "required": [
+            "caption"
+          ],
+          "properties": {
+            "caption": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "colours": {
+          "type": "object",
+          "required": [
+            "background",
+            "text",
+            "accent"
+          ],
+          "properties": {
+            "background": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "text": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "accent": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": [
+        "music",
+        "voice"
+      ],
+      "properties": {
+        "music": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "voice": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "iconPath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "links": {
+      "type": "object",
+      "required": [
+        "privacy",
+        "support",
+        "marketing"
+      ],
+      "properties": {
+        "privacy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "support": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "marketing": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "licences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "what",
+          "source",
+          "note",
+          "allowsSelling"
+        ],
+        "properties": {
+          "what": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "allowsSelling": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "bannedWords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "keychain": {
+      "type": "object",
+      "required": [
+        "appleKey",
+        "playServiceAccount"
+      ],
+      "properties": {
+        "appleKey": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "playServiceAccount": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "spendCap": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      }
+    },
+    "accounts": {
+      "type": "object",
+      "required": [
+        "paidAppsAgreement",
+        "banking",
+        "tax",
+        "euTrader",
+        "playAccountCreated"
+      ],
+      "properties": {
+        "paidAppsAgreement": {
+          "type": [
+            "boolean",
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "banking": {
+          "type": [
+            "boolean",
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "tax": {
+          "type": [
+            "boolean",
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "euTrader": {
+          "type": [
+            "boolean",
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "playAccountCreated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "collects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "styleRules": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "live": {
+      "type": "object",
+      "properties": {
+        "push": {
+          "type": "boolean"
+        },
+        "browser": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "sample": {
+      "type": "boolean"
+    }
+  }
+}

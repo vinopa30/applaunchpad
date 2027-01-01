@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "one learning entry",
+  "type": "object",
+  "required": [
+    "id",
+    "section",
+    "date",
+    "seen",
+    "numbers",
+    "source",
+    "concluded",
+    "sureness",
+    "changed"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "section": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "seen": {
+      "type": "string",
+      "minLength": 1
+    },
+    "numbers": {
+      "type": [
+        "object",
+        "array",
+        "string"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "concluded": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sureness": {
+      "enum": [
+        "split-test",
+        "before-after",
+        "pattern"
+      ]
+    },
+    "changed": {
+      "type": "string"
+    },
+    "after": {
+      "type": [
+        "object",
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

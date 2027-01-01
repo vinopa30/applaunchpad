@@ -1,0 +1,24 @@
+{
+  "id": "2027-01-01-a",
+  "app": "Sample App",
+  "phase": "shooting",
+  "answers": {
+    "stores": [
+      "steam"
+    ],
+    "pcOk": false,
+    "feature": ""
+  },
+  "produced": [],
+  "blockers": [],
+  "rehearsal": true,
+  "history": [
+    {
+      "phase": "ready"
+    },
+    {
+      "phase": "shoot",
+      "at": "2027-01-01T12:00:00.000Z"
+    }
+  ]
+}

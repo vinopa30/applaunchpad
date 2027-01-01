@@ -1,0 +1,32 @@
+{
+  "run": "2027-01-01-a",
+  "items": {
+    "icon": {
+      "state": "ok",
+      "at": "2027-01-01T12:00:00.000Z"
+    },
+    "shots/apple-phone/1": {
+      "state": "change",
+      "note": "brighter",
+      "at": "2027-01-01T12:00:00.000Z"
+    },
+    "video/preview-phone": {
+      "state": "ok",
+      "at": "2027-01-01T12:00:00.000Z"
+    },
+    "copy/apple/subtitle": {
+      "state": "ok",
+      "at": "2027-01-01T12:00:00.000Z"
+    },
+    "form/play/data-safety": {
+      "state": "blocked",
+      "at": "2027-01-01T12:00:00.000Z"
+    },
+    "price": {
+      "state": "ok",
+      "at": "2027-01-01T12:00:00.000Z"
+    }
+  },
+  "iconChoice": "a",
+  "approvedAt": null
+}

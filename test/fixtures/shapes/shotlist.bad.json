@@ -1,0 +1,36 @@
+{
+  "run": "2027-01-01-a",
+  "scenes": [
+    {
+      "id": "s1",
+      "scene": "reef",
+      "settings": {
+        "fish": 12
+      },
+      "use": "screenshot",
+      "interface": "on",
+      "caption": "Build your reef",
+      "order": 1,
+      "sizes": [
+        {
+          "size": "1920 x 1080",
+          "slot": "apple-phone"
+        }
+      ]
+    },
+    {
+      "id": "v1",
+      "scene": "reef",
+      "use": "poster",
+      "interface": "on",
+      "order": 2,
+      "seconds": 8,
+      "sizes": [
+        {
+          "size": "1920x886",
+          "slot": "apple-preview-phone"
+        }
+      ]
+    }
+  ]
+}

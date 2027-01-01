@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "shotlist.json",
+  "type": "object",
+  "required": [
+    "run",
+    "mainTarget",
+    "scenes"
+  ],
+  "properties": {
+    "run": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z]+$"
+    },
+    "mainTarget": {
+      "enum": [
+        "phone",
+        "tablet"
+      ]
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "scene",
+          "use",
+          "interface",
+          "order",
+          "sizes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scene": {
+            "type": "string",
+            "minLength": 1
+          },
+          "settings": {
+            "type": "object"
+          },
+          "use": {
+            "enum": [
+              "screenshot",
+              "video",
+              "master",
+              "icon"
+            ]
+          },
+          "interface": {
+            "enum": [
+              "on",
+              "off"
+            ]
+          },
+          "caption": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "sizes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "size",
+                "slot"
+              ],
+              "properties": {
+                "size": {
+                  "type": "string",
+                  "format": "size"
+                },
+                "slot": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

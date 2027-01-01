@@ -1,0 +1,29 @@
+{
+  "apple": {
+    "privacy": [
+      {
+        "field": "Collects data",
+        "answer": false,
+        "from": "collects"
+      }
+    ]
+  },
+  "play": {
+    "data-safety": [
+      {
+        "field": "Collects data",
+        "answer": false,
+        "from": "collects"
+      }
+    ],
+    "audience": [
+      {
+        "field": "Target ages",
+        "answer": [
+          "13-15"
+        ],
+        "from": "audience.playTargetAges"
+      }
+    ]
+  }
+}

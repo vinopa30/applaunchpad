@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "one readiness line",
+  "type": "object",
+  "required": [
+    "id",
+    "store",
+    "level",
+    "text"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "store": {
+      "enum": [
+        "apple",
+        "play",
+        null
+      ]
+    },
+    "level": {
+      "enum": [
+        "BLOCKER",
+        "NEEDS_OWNER",
+        "OK"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fix": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

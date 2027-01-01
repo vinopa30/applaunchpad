@@ -1,0 +1,17 @@
+{
+  "id": "store-1",
+  "section": "store",
+  "date": "soon",
+  "seen": "Few visitors buy.",
+  "numbers": {
+    "visits": 200,
+    "buys": 4
+  },
+  "concluded": "The first screenshot is weak.",
+  "sureness": "certain",
+  "changed": "New first screenshot.",
+  "after": {
+    "date": "2027-02-01",
+    "text": "6 of 210 bought."
+  }
+}

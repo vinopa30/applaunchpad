@@ -1,0 +1,11 @@
+{
+  "store": "steam",
+  "form": "data-safety",
+  "picture": "x.png",
+  "answers": [
+    {
+      "field": "a",
+      "answer": "b"
+    }
+  ]
+}

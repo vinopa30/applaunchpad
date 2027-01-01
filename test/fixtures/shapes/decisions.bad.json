@@ -1,0 +1,17 @@
+{
+  "run": "today",
+  "items": {
+    "icon": {
+      "state": "maybe",
+      "at": "2027-01-01T12:00:00.000Z"
+    },
+    "banner": {
+      "state": "ok",
+      "at": "2027-01-01T12:00:00.000Z"
+    },
+    "price": {
+      "state": "ok"
+    }
+  },
+  "approvedAt": "soon"
+}

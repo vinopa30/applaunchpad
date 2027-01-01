@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "id": "reef-still",
+      "kind": "still",
+      "scene": "reef",
+      "size": "2868x1320",
+      "interface": "on",
+      "tags": [
+        "reef"
+      ],
+      "run": "2027-01-01-a",
+      "path": "reef@2868x1320.png",
+      "addedOn": "2027-01-01"
+    },
+    {
+      "id": "preview-phone",
+      "kind": "cut",
+      "scene": "reef",
+      "size": "1920x886",
+      "seconds": 16,
+      "interface": "on",
+      "tags": [],
+      "run": "2027-01-01-a",
+      "path": "preview-phone.mp4",
+      "addedOn": "2027-01-01"
+    }
+  ]
+}

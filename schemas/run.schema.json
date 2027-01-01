@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "run.json",
+  "type": "object",
+  "required": [
+    "id",
+    "app",
+    "phase",
+    "answers",
+    "produced",
+    "blockers",
+    "rehearsal",
+    "history"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z]+$"
+    },
+    "app": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "enum": [
+        "ready",
+        "research",
+        "plan",
+        "shoot",
+        "shots",
+        "icon",
+        "video",
+        "copy",
+        "price",
+        "review",
+        "push",
+        "browser",
+        "summary",
+        "done"
+      ]
+    },
+    "answers": {
+      "type": "object",
+      "required": [
+        "stores",
+        "pcOk",
+        "feature"
+      ],
+      "properties": {
+        "stores": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "apple",
+              "play"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "pcOk": {
+          "type": "boolean"
+        },
+        "feature": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "produced": {
+      "type": "object"
+    },
+    "blockers": {
+      "type": "array"
+    },
+    "rehearsal": {
+      "type": "boolean"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "phase",
+          "at"
+        ],
+        "properties": {
+          "phase": {
+            "enum": [
+              "ready",
+              "research",
+              "plan",
+              "shoot",
+              "shots",
+              "icon",
+              "video",
+              "copy",
+              "price",
+              "review",
+              "push",
+              "browser",
+              "summary",
+              "done"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "timestamp"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

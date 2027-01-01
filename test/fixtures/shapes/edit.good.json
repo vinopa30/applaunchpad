@@ -1,0 +1,35 @@
+{
+  "cuts": [
+    {
+      "id": "preview-phone",
+      "preset": "apple-preview-phone",
+      "size": "1920x886",
+      "clips": [
+        {
+          "source": "frames/reef@1920x886",
+          "in": 0,
+          "out": 8
+        }
+      ],
+      "captions": [
+        {
+          "text": "Build your reef",
+          "from": 0.5,
+          "to": 3,
+          "place": "bottom"
+        }
+      ],
+      "music": {
+        "file": "audio/theme.wav",
+        "gainDb": -6,
+        "fadeOut": 1
+      },
+      "voice": [
+        {
+          "file": "audio/hello.wav",
+          "at": 0.5
+        }
+      ]
+    }
+  ]
+}
