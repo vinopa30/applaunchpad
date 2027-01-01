@@ -1,0 +1,6 @@
+node_modules/
+stats/
+chrome-profile/
+.DS_Store
+test-output/
+coverage/
