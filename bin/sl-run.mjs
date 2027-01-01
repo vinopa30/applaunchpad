@@ -2,13 +2,17 @@
 // Start, move and show runs. Prints the run record as JSON.
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { createRun, latestRun, loadRun, setPhase } from '../lib/run-record.mjs';
+import {
+  createRun, latestRun, loadRun, setPcOk, setPhase,
+} from '../lib/run-record.mjs';
 
 const USAGE = `usage:
   sl-run new [--app <name>] [--stores apple,play] [--pc-ok] [--feature <text>] [--dir <app folder>]
   sl-run phase <run id> <phase> [--dir <app folder>]
   sl-run show [<run id>] [--dir <app folder>]
-  sl-run latest [--dir <app folder>]`;
+  sl-run latest [--dir <app folder>]
+  sl-run pc-ok <run id> [--dir <app folder>]
+"pc-ok" and "--pc-ok" record the owner's yes to using the PC, only after the owner has said so.`;
 
 function usage() {
   console.error(USAGE);
@@ -36,6 +40,7 @@ function main() {
     });
   }
   if (command === 'phase' && args.length === 2) return setPhase(dir, args[0], args[1]);
+  if (command === 'pc-ok' && args.length === 1) return setPcOk(dir, args[0]);
   if (command === 'show' && args.length <= 1) {
     if (args.length === 1) return loadRun(dir, args[0]);
     const run = latestRun(dir);

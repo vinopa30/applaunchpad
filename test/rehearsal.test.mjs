@@ -78,8 +78,10 @@ async function reviewPage(t, s) {
     child.once('exit', (code) => reject(new Error(`sl-review ended with ${code}: ${err}`)));
   });
   const ask = async (route, body) => {
-    const res = await fetch(new URL(route, url), body === undefined ? {} : {
-      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+    // a connection of its own each time: spawnSync holds this process for longer than the server keeps an idle
+    // one open, and a reused socket that has been closed fails the request
+    const res = await fetch(new URL(route, url), body === undefined ? { headers: { connection: 'close' } } : {
+      method: 'POST', headers: { 'content-type': 'application/json', connection: 'close' }, body: JSON.stringify(body),
     });
     return { status: res.status, body: /json/.test(res.headers.get('content-type')) ? await res.json() : await res.arrayBuffer() };
   };
@@ -309,6 +311,24 @@ async function storeRun(t, { kind, stopAndResume = false, redoAlone = false }) {
     assert.equal(shown.needsDecision, false);
   });
 
+  await stage('the audience, account and upkeep confirmations are recorded', () => {
+    const cleared = [
+      'audience.decided', 'account.apple.paid-apps-agreement', 'account.banking', 'account.tax', 'account.eu-trader',
+      'account.play.testers', 'upkeep.renewals', 'upkeep.reduced-fee',
+    ];
+    const open = () => {
+      s.sl('ready');
+      return readJson(path.join(runDir, 'readiness.json')).lines.filter((l) => l.level === 'NEEDS_OWNER').map((l) => l.id);
+    };
+    const before = open();
+    for (const lineId of cleared) assert.ok(before.includes(lineId), `${lineId} is open before`);
+    const said = (...args) => s.sl('profile', 'decide', ...args, '--on', TODAY);
+    said('audience', '--apple-kids', 'no', '--play-ages', '13-15,16-17,18+');
+    for (const what of ['paid-apps-agreement', 'banking', 'tax', 'eu-trader', 'play-closed-test', 'renewals', 'reduced-fee']) said(what);
+    const after = open();
+    for (const lineId of cleared) assert.ok(!after.includes(lineId), `${lineId} is cleared`);
+  });
+
   await stage('forms, readiness again, validation', () => {
     assert.equal(s.sl('ready', 'forms', '--draft').ok, true);
     // the price is decided and there is store text now, so readiness is read again
@@ -462,4 +482,3 @@ test('a whole rehearsal run of the tablet-first sample, with one stage redone al
 test.todo('run.json records what each stage produced and the blockers (no script writes either)');
 test.todo('a listing in more than one language (only the first locale is composed, shown, validated and pushed)');
 test.todo('a promo for an app with no music (a silent cut of our own presets fails its check)');
-test.todo('the audience, account and upkeep confirmations are recorded (no script takes them)');

@@ -42,6 +42,8 @@ const confirmation = (more = {}) => ({
     colours: { background: '#14382c', text: '#ffffff', accent: '#ffd54a' },
   },
   iconPath: 'art/icon.png',
+  genre: 'puzzle',
+  description: 'A small puzzle game.',
   ...more,
 });
 
@@ -290,4 +292,19 @@ test('the command line: detect, then write; exit 1 on a refusal and 2 on bad usa
   const broken = run('write', '--dir', tmpDir(), '--confirm', path.join(dir, 'none.json'));
   assert.equal(broken.status, 1);
   assert.match(broken.stderr, /sl-init: .*confirmation/);
+});
+
+test('genre and the one-line description are asked for, required and written', () => {
+  const registry = freshRegistry();
+  const dir = sampleApp('phone');
+  const out = initDetect(dir, detectCommands({ adapter: 'sample' }));
+  assert.ok(out.questions.some((q) => /"genre"/.test(q) && /"description"/.test(q) && /confirm file/.test(q)));
+  assert.throws(() => initWrite(dir, confirmation({ genre: undefined, description: '' })), /genre, description/);
+  nothingWritten(dir, registry);
+  const file = path.join(tmpDir(), 'confirm.json');
+  writeFileSync(file, JSON.stringify(confirmation()));
+  const done = spawnSync(process.execPath, [CLI, 'write', '--confirm', file, '--dir', dir], { encoding: 'utf8', env: process.env });
+  assert.equal(done.status, 0, done.stderr);
+  assert.equal(profileOf(dir).genre, 'puzzle');
+  assert.equal(profileOf(dir).description, 'A small puzzle game.');
 });

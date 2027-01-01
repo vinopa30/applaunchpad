@@ -177,6 +177,24 @@ test('an app that is not a sample is not checked against any store', () => {
   }
 });
 
+test('more than one locale, and no music, are each named for the owner', () => {
+  const plain = check(sample('phone')).lines;
+  assert.equal(line(plain, 'locales.first-only'), undefined);
+  assert.equal(line(plain, 'audio.no-music'), undefined);
+  const { lines, blockedStores: blocked } = check(sample('phone', (p) => {
+    p.locales = ['en-US', 'de-DE', 'fr-FR'];
+    p.audio.music = [];
+  }));
+  const locales = line(lines, 'locales.first-only');
+  assert.equal(locales.level, 'NEEDS_OWNER');
+  assert.match(locales.text, /Only the first locale, en-US.*de-DE, fr-FR.*by hand/);
+  const music = line(lines, 'audio.no-music');
+  assert.equal(music.level, 'NEEDS_OWNER');
+  assert.match(music.text, /every video would be silent and fail its check/);
+  assert.match(music.fix, /licensed track.*decide music/);
+  assert.deepEqual(blocked, ['play']);
+});
+
 test('sl-ready prints the counts and exits 0 even with blockers', () => {
   const dir = sample('phone');
   const run = createRun(dir, { app: 'Sample App', today: TODAY });

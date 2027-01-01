@@ -186,10 +186,13 @@ test('sl-shoot refuses a PC adapter until the run record has the PC ok', () => {
   assert.equal(refused.status, 1);
   assert.match(refused.stderr, /^sl-shoot: .*PC/);
   assert.equal(existsSync(runPaths(dir, id).shootDir), false);
+  // the message names the command that records the ok, and that command is enough
+  assert.ok(refused.stderr.includes(`sl-run pc-ok ${id} --dir '${path.resolve(dir)}'`), refused.stderr);
 
-  const record = readJson(runPaths(dir, id).run);
-  record.answers.pcOk = true;
-  writeFileSync(runPaths(dir, id).run, JSON.stringify(record));
+  const said = spawnSync(process.execPath, [fileURLToPath(new URL('../bin/sl-run.mjs', import.meta.url)),
+    'pc-ok', id, '--dir', dir], { encoding: 'utf8' });
+  assert.equal(said.status, 0, said.stderr);
+  assert.equal(JSON.parse(said.stdout).answers.pcOk, true);
   assert.equal(shoot().status, 0);
 });
 

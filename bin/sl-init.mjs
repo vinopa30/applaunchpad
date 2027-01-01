@@ -18,7 +18,8 @@ const USAGE = `usage:
 "write" takes what the owner answered and creates store/profile.json; it never overwrites one:
   {"devices": {"apple": [...], "play": [...]}, "mainTarget": "phone|tablet", "confirmedOn": "YYYY-MM-DD",
    "name", "storeNames": {"apple", "play"}, "ids": {"bundleId", "packageName"},
-   "brand": {"fonts": {"caption"}, "colours": {"background", "text", "accent"}}, "iconPath", ...}
+   "brand": {"fonts": {"caption"}, "colours": {"background", "text", "accent"}}, "iconPath",
+   "genre", "description" (one line), ...}
 Any other profile key given there replaces the empty or detected one.`;
 
 function usage(why) {

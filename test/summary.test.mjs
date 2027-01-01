@@ -134,6 +134,23 @@ test('a rehearsal says so in the sentence and says what would be pushed', () => 
   assert.doesNotMatch(s.text, /secret-path/);
 });
 
+test('a rehearsal that would stop for real says so, and needs the owner', () => {
+  const a = app();
+  writeJsonAtomic(path.join(a.run.pushDir, 'result.json'), {
+    mode: 'rehearsal',
+    stores: [
+      { store: 'apple', state: 'rehearsed', why: 'a rehearsal: nothing was sent, and for real it would stop: name.txt is too long | b.png is the wrong size' },
+      { store: 'play', state: 'rehearsed', why: 'a rehearsal: nothing was sent' },
+    ],
+  });
+  const s = buildSummary(a.dir, a.id);
+  assert.match(s.sentence, /a real push to the App Store would stop/);
+  assert.doesNotMatch(s.sentence, /prepared for the App Store/);
+  assert.ok(s.status.includes('Would be pushed: Google Play.'));
+  assert.ok(s.status.includes('Would stop instead of being pushed: the App Store.'));
+  assert.ok(s.needsYou.some((n) => /real push to the App Store would stop[^]*name\.txt is too long[^]*wrong size/.test(n.text)));
+});
+
 test('a live push says what was sent, and a failed store is named with why', () => {
   const a = app({ rehearsal: false });
   writeJsonAtomic(path.join(a.run.pushDir, 'result.json'), {

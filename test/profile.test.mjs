@@ -203,3 +203,73 @@ test('sl-profile slots prints the ordered slots', () => {
   assert.deepEqual(result.slots.map((s) => s.id), ['apple-tablet', 'apple-phone', 'play-tablet']);
   assert.deepEqual(result.notes, [{ store: 'play', device: 'phone', text: 'not supported, by choice' }]);
 });
+
+const decide = (dir, ...args) => run(CLI, ['decide', ...args, '--dir', dir], makeRegistry([]));
+const ON = '2027-02-03';
+
+test('sl-profile decide records what the owner said, with its date', () => {
+  const dir = makeApp((p) => {
+    p.audience = { appleKids: null, playTargetAges: null, decidedOn: null };
+    p.accounts = { paidAppsAgreement: null, banking: null, tax: null, euTrader: null, playAccountCreated: null };
+  });
+  mkdirSync(path.join(dir, 'audio'), { recursive: true });
+  writeFileSync(path.join(dir, 'audio', 'two.wav'), 'x');
+  writeFileSync(path.join(dir, 'notes.md'), 'x');
+  const ok = (...args) => {
+    const done = decide(dir, ...args);
+    assert.equal(done.status, 0, `${args.join(' ')}: ${done.stderr}`);
+    return JSON.parse(done.stdout);
+  };
+  ok('audience', '--apple-kids', 'no', '--play-ages', '13-15,18+', '--on', ON);
+  for (const what of ['paid-apps-agreement', 'banking', 'tax', 'eu-trader', 'play-closed-test',
+    'renewals', 'reduced-fee', 'engine-licence']) ok(what, '--on', ON);
+  ok('play-account-created', '2025-03-14', '--on', ON);
+  ok('devices', '--apple', 'tablet,phone', '--play', 'tablet', '--main', 'tablet', '--on', ON);
+  ok('link', 'support', 'https://example.com/help', '--on', ON);
+  ok('licence-note', '1', 'open font licence, version 2', '--on', ON);
+  ok('design-notes', 'notes.md', '--on', ON);
+  ok('music', 'audio/two.wav', '--licence', 'made for this app', '--source', 'the owner', '--allows-selling', 'yes', '--on', ON);
+
+  const p = loadProfile(dir);
+  assert.deepEqual(p.audience, { appleKids: false, playTargetAges: ['13-15', '18+'], decidedOn: ON });
+  assert.deepEqual(p.accounts, {
+    paidAppsAgreement: ON, banking: ON, tax: ON, euTrader: ON, playClosedTest: ON, playAccountCreated: '2025-03-14',
+  });
+  assert.deepEqual(p.upkeep, { renewals: ON, reducedFee: ON, engineLicence: ON });
+  assert.deepEqual(p.devices, { apple: ['tablet', 'phone'], play: ['tablet'], mainTarget: 'tablet', confirmedOn: ON });
+  assert.equal(p.links.support, 'https://example.com/help');
+  assert.equal(p.licences[0].note, 'open font licence, version 2');
+  assert.equal(p.designNotes, 'notes.md');
+  assert.equal(p.audio.music.at(-1), 'audio/two.wav');
+  assert.deepEqual(p.licences.at(-1), { what: 'audio/two.wav', source: 'the owner', note: 'made for this app', allowsSelling: true });
+  assert.equal(p.recordedOn['link.support'], ON);
+  assert.equal(p.recordedOn['play-account-created'], ON);
+});
+
+test('sl-profile decide refuses what is incomplete and leaves the profile alone', () => {
+  const dir = makeApp();
+  const usage = [
+    [], ['nonsense', '--on', ON], ['banking'], ['audience', '--apple-kids', 'maybe', '--play-ages', '18+', '--on', ON],
+    ['audience', '--apple-kids', 'no', '--on', ON], ['link', 'privacy', '--on', ON],
+    ['music', 'art/x.wav', '--on', ON], ['devices', '--apple', 'phone', '--on', ON],
+  ];
+  for (const args of usage) {
+    const done = decide(dir, ...args);
+    assert.equal(done.status, 2, `${args.join(' ')}: ${done.stderr}`);
+    assert.match(done.stderr, /only after the owner has said so/i);
+  }
+  const errors = [
+    ['banking', '--on', '2027-02-30'], ['renewals', '--on', 'today'],
+    ['link', 'privacy', 'not a link', '--on', ON], ['licence-note', '9', 'x', '--on', ON],
+    ['design-notes', 'none.md', '--on', ON],
+    ['music', 'none.wav', '--licence', 'x', '--source', 'y', '--allows-selling', 'yes', '--on', ON],
+    ['audience', '--apple-kids', 'no', '--play-ages', 'grown-ups', '--on', ON],
+    ['devices', '--apple', 'phone', '--play', 'phone', '--main', 'tablet', '--on', ON],
+  ];
+  for (const args of errors) {
+    const done = decide(dir, ...args);
+    assert.equal(done.status, 1, `${args.join(' ')}: ${done.stderr}`);
+    assert.match(done.stderr, /^sl-profile: /);
+  }
+  assert.deepEqual(onDisk(dir), good);
+});
