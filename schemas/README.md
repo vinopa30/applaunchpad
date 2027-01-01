@@ -46,8 +46,9 @@ cutting; read by any later stage or section that wants footage without a new sho
 
 `decisions.json`: the owner's choice per review item (`ok`, `change` or `blocked`), the icon choice and
 `approvedAt` (`null` until approved). Item ids are `icon`, `price`, `shots/<slot>/<n>`, `video/<cutId>`,
-`copy/<store>/<field>` and `form/<store>/<form>`. Written by the review page; read by redo, push and the
-browser work.
+`copy/<store>/<field>` and `form/<store>/<form>`. An entry's optional `seen` is the SHA-256 of what the item
+held when it was marked (the file's bytes, the text, or canonical JSON); a mark whose `seen` no longer
+matches counts as unmarked. Written by the review page; read by redo, push and the browser work.
 
 ## forms
 

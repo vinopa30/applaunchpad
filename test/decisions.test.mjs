@@ -11,7 +11,7 @@ import { mergeAssets } from '../lib/assets.mjs';
 import { runPaths } from '../lib/paths.mjs';
 import { loadProfile, saveProfile } from '../lib/profile.mjs';
 import { loadRun } from '../lib/run-record.mjs';
-import { reviewState, startReview } from '../review/server.mjs';
+import { itemFingerprint, reviewState, startReview } from '../review/server.mjs';
 import { tmpDir } from './helpers.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -56,6 +56,24 @@ async function approve(dir) {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}',
     });
     assert.equal(res.status, 200, await res.text());
+  } finally {
+    await review.close();
+  }
+}
+
+// Marked and approved the way the owner does it, so that each mark records what it saw.
+async function approveByPage(dir) {
+  const review = await startReview(dir, RUN, { port: 0 });
+  const post = async (route, body) => {
+    const res = await fetch(`${review.url}${route}`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+    });
+    assert.equal(res.status, 200, await res.text());
+  };
+  try {
+    await post('api/icon-choice', { id: 'a' });
+    for (const { id } of items(dir)) await post('api/decision', { itemId: id, state: 'ok' });
+    await post('api/approve', {});
   } finally {
     await review.close();
   }
@@ -279,4 +297,32 @@ test('the command: changes, rules, word-rule, redo, approved, and bad usage', ()
   const failed = cli('redo', 'push');
   assert.equal(failed.status, 1);
   assert.match(failed.stderr, /^sl-decide: cannot redo/);
+});
+
+test('approved lists what was seen, item by item', async () => {
+  const dir = app();
+  await approveByPage(dir);
+  const v = approved(dir, RUN);
+  assert.equal(v.ok, true);
+  assert.deepEqual(Object.keys(v.seen), items(dir).map((i) => i.id));
+  for (const [id, seen] of Object.entries(v.seen)) assert.equal(seen, itemFingerprint(dir, RUN, id), id);
+});
+
+test('approved turns false when a listing text is rewritten, even if it still passes', async () => {
+  const dir = app();
+  await approveByPage(dir);
+  writeFileSync(path.join(dir, 'store/listing/apple/metadata/en-US/subtitle.txt'), 'Another subtitle\n');
+  assert.deepEqual(items(dir).find((i) => i.id === 'copy/apple/subtitle').problems, []);
+  const v = approved(dir, RUN);
+  assert.deepEqual([v.ok, v.approvedAt, v.stores, v.seen], [false, null, [], {}]);
+  assert.match(v.reason, /changed since.*copy\/apple\/subtitle/);
+});
+
+test('approved turns false when a picture is replaced under the same name', async () => {
+  const dir = app();
+  await approveByPage(dir);
+  writeFileSync(path.join(dir, 'store/listing/apple/screenshots/en-US/01_apple-shot-ipad-13.png'), 'another picture');
+  const v = approved(dir, RUN);
+  assert.equal(v.ok, false);
+  assert.match(v.reason, /changed since.*shots\/apple-shot-ipad-13\/1/);
 });

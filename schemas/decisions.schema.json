@@ -34,6 +34,10 @@
           "note": {
             "type": "string"
           },
+          "seen": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
           "at": {
             "type": "string",
             "format": "timestamp"

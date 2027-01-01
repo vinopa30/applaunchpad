@@ -92,6 +92,7 @@ function itemCard(item, body, { onApply, extraClass = '' } = {}) {
   const change = el('button', { type: 'button', 'data-state': 'change', 'aria-pressed': 'false' }, 'Change');
   const note = el('textarea', { class: 'note', rows: '2', 'aria-label': `Note for ${item.title}`, placeholder: 'What to change' });
   const blocked = el('p', { class: 'blocked' });
+  const changed = el('p', { class: 'blocked changed' });
   const error = el('p', { class: 'error', role: 'alert' });
   say(error, '');
   // an edit changes what is wrong with an item, so these are redrawn with it
@@ -116,6 +117,7 @@ function itemCard(item, body, { onApply, extraClass = '' } = {}) {
       ...body,
       item.why ? el('p', { class: 'soft why' }, `Why: ${item.why}`) : null,
       problems),
+    changed,
     blocked,
     el('div', { class: 'buttons' }, ok, change),
     note,
@@ -128,6 +130,8 @@ function itemCard(item, body, { onApply, extraClass = '' } = {}) {
     change.setAttribute('aria-pressed', String(now.state === 'change'));
     ok.disabled = change.disabled = now.blockedBy !== null;
     say(blocked, now.blockedBy ? `Blocked: ${now.blockedBy}` : '');
+    const was = { ok: 'OK', change: 'change', blocked: 'blocked' }[now.changed];
+    say(changed, was ? `Changed since you marked it (was: ${was})` : '');
     note.hidden = now.state !== 'change';
     fill(note, now.note, force);
     problems.replaceChildren(...problemLines(now));

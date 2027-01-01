@@ -16,7 +16,7 @@ const BAD = {
   shoot: ['fps', 'made[0].kind', 'failed[0].reason'],
   edit: ['cuts[0].size', 'cuts[0].clips[0].out', 'cuts[0].music.gainDb'],
   library: ['items[0].addedOn', 'items[1].tags', 'items[1].path'],
-  decisions: ['run', 'items.icon.state', 'items', 'items.price.at', 'approvedAt'],
+  decisions: ['run', 'items.icon.state', 'items', 'items.price.at', 'items.price.seen', 'approvedAt'],
   forms: ['apple.privacy[0].answer', 'apple.privacy[0].from', 'steam'],
   stop: ['store', 'reason', 'answers[0].from'],
   readiness: ['store', 'level', 'text'],

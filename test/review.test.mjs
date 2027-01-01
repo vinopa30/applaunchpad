@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { startReview } from '../review/server.mjs';
+import { itemFingerprint, startReview } from '../review/server.mjs';
 import { runPaths } from '../lib/paths.mjs';
 import { toolPath } from '../lib/validate-video.mjs';
 import { makePng, tmpDir } from './helpers.mjs';
@@ -432,4 +433,102 @@ test('in a browser: loads cleanly, main target first, no sideways scroll, a chan
   await other.locator('.error').filter({ hasText: 'disk full' }).waitFor();
   assert.equal(await other.getByRole('button', { name: 'OK' }).getAttribute('aria-pressed'), 'false');
   assert.deepEqual(bad.filter((b) => !/500/.test(b)), []);
+});
+
+const sha = (data) => createHash('sha256').update(data).digest('hex');
+const append = (file) => writeFileSync(file, Buffer.concat([readFileSync(file), Buffer.from('more')]));
+
+async function approvedRun(t) {
+  const dir = await app();
+  const r = await serve(t, dir);
+  await markAll(r);
+  assert.equal((await post(r, '/api/approve', {})).status, 200);
+  return { dir, r };
+}
+
+test('a mark records a fingerprint of what the item held', async (t) => {
+  const dir = await app();
+  const r = await serve(t, dir);
+  await markAll(r);
+  const entries = saved(dir).items;
+  assert.deepEqual(Object.keys(entries).sort(), [...IDS].sort());
+  for (const id of IDS) {
+    assert.match(entries[id].seen ?? '', /^[0-9a-f]{64}$/, id);
+    assert.equal(itemFingerprint(dir, RUN, id), entries[id].seen, id);
+  }
+  // a file item is the hash of the file and a text item the hash of the text, so others can check them
+  assert.equal(entries['video/preview-tablet']?.seen ?? null,
+    sha(readFileSync(path.join(runPaths(dir, RUN).cutsDir, 'preview-tablet.mp4'))));
+  assert.equal(entries['copy/apple/name'].seen, sha(item(await view(r), 'copy/apple/name').text));
+  assert.throws(() => itemFingerprint(dir, RUN, 'shots/nothing/9'), /no item/);
+});
+
+test('an item whose content changed is unmarked again, and the approval ends', async (t) => {
+  const { dir, r } = await approvedRun(t);
+  const run = runPaths(dir, RUN);
+  const listing = (name) => path.join(dir, 'store/listing', name);
+  const edits = [
+    ['shots/apple-shot-ipad-13/2', () => append(listing('apple/screenshots/en-US/02_apple-shot-ipad-13.png'))],
+    ['video/preview-tablet', () => append(path.join(run.cutsDir, 'preview-tablet.mp4'))],
+    ['copy/apple/subtitle', () => writeFileSync(listing('apple/metadata/en-US/subtitle.txt'), 'Another subtitle\n')],
+    ['form/apple/ageRating', () => change(run.answers, (v) => { v.apple.ageRating[0].answer = 'mild'; })],
+    ['price', () => change(run.price, (v) => { v.amount = 3.99; })],
+    ['icon', () => append(path.join(run.iconDir, 'b.png'))],
+  ];
+  for (const [id, edit] of edits) {
+    edit();
+    const v = await view(r);
+    assert.deepEqual([item(v, id).state, item(v, id).changed], [null, 'ok'], id);
+    assert.deepEqual([v.open, v.canApprove, v.approvedAt], [[id], false, null], id);
+    assert.equal((await post(r, '/api/approve', {})).status, 409, id);
+    const again = await post(r, '/api/decision', { itemId: id, state: 'ok' });
+    assert.equal(item(again.json.view, id).changed, null, id);
+    assert.equal(again.json.view.canApprove, true, id);
+    assert.equal((await post(r, '/api/approve', {})).status, 200, id);
+  }
+});
+
+test('what is not shown or sent does not reopen an item', async (t) => {
+  const { dir, r } = await approvedRun(t);
+  const run = runPaths(dir, RUN);
+  change(run.price, (v) => { v.summary.push('Another line of context.'); });
+  // the same answers written with their fields in another order
+  change(run.answers, (v) => {
+    v.apple.ageRating = v.apple.ageRating.map(({ field, answer, from }) => ({ from, answer, field }));
+  });
+  assert.deepEqual((await view(r)).open, []);
+  assert.notEqual((await view(r)).approvedAt, null);
+});
+
+test('a mark with no fingerprint counts as it did before', async (t) => {
+  const { dir, r } = await approvedRun(t);
+  change(runPaths(dir, RUN).decisions, (v) => { for (const entry of Object.values(v.items)) delete entry.seen; });
+  writeFileSync(path.join(dir, 'store/listing/apple/metadata/en-US/subtitle.txt'), 'Another subtitle\n');
+  const v = await view(r);
+  assert.deepEqual([item(v, 'copy/apple/subtitle').state, v.open], ['ok', []]);
+  assert.notEqual(v.approvedAt, null);
+});
+
+test('in a browser: a changed item says so', async (t) => {
+  const { chromium } = await import('playwright-core');
+  let browser;
+  try {
+    browser = await chromium.launch({ channel: 'chrome', headless: true });
+  } catch (err) {
+    t.skip(`Google Chrome could not be launched: ${err.message.split('\n')[0]}`);
+    return;
+  }
+  t.after(() => browser.close());
+  const dir = await app();
+  const r = await serve(t, dir);
+  await post(r, '/api/decision', { itemId: 'copy/apple/subtitle', state: 'ok' });
+  writeFileSync(path.join(dir, 'store/listing/apple/metadata/en-US/subtitle.txt'), 'Another subtitle\n');
+  const page = await browser.newPage();
+  await page.goto(r.url, { waitUntil: 'networkidle' });
+  const card = page.locator('[data-item="copy/apple/subtitle"]');
+  assert.equal(await card.locator('.changed').innerText(), 'Changed since you marked it (was: OK)');
+  assert.equal(await page.locator('[data-item="price"] .changed').isVisible(), false);
+  await card.getByRole('button', { name: 'OK' }).click();
+  await card.locator('.changed').waitFor({ state: 'hidden' });
+  assert.equal(await card.getByRole('button', { name: 'OK' }).getAttribute('aria-pressed'), 'true');
 });

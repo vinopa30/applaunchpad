@@ -1,6 +1,7 @@
 // The local review page for one run of one app: its JSON, its media, and the owner's choices.
 // The approval rule is decided here; the page only mirrors it.
-import { createReadStream, readFileSync, realpathSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { closeSync, createReadStream, openSync, readFileSync, readSync, realpathSync, statSync } from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { pipeline } from 'node:stream';
@@ -96,6 +97,32 @@ const readinessFile = (paths) => {
   return { checkedAt: value?.checkedAt ?? null, lines: value?.lines ?? [] };
 };
 
+const sha = (data) => createHash('sha256').update(data).digest('hex');
+
+// Read in pieces: a video can be large.
+function fileHash(file) {
+  let fd;
+  try {
+    fd = openSync(file, 'r');
+  } catch (err) {
+    if (err.code === 'ENOENT') return sha('missing');
+    throw err;
+  }
+  try {
+    const hash = createHash('sha256');
+    const piece = Buffer.alloc(1024 * 1024);
+    for (let n; (n = readSync(fd, piece)) > 0;) hash.update(piece.subarray(0, n));
+    return hash.digest('hex');
+  } finally {
+    closeSync(fd);
+  }
+}
+
+// One spelling for a value, whatever order its fields were written in.
+const canonical = (value) => JSON.stringify(value, (key, v) => (
+  isObject(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, v[k]])) : v
+));
+
 function readDecisions(paths, run) {
   const value = optional(paths.decisions);
   if (value === null) return { run, items: {}, approvedAt: null };
@@ -104,7 +131,7 @@ function readDecisions(paths, run) {
   return value;
 }
 
-function shotGroups({ appDir, profile, stores }) {
+function shotGroups({ appDir, profile, stores, prints }) {
   const { listing, store } = appPaths(appDir);
   const { slots, notes } = orderedSlots(profile, slotsFor, stores);
   // Play's icon is made from the picked icon, so the icon item stands for it
@@ -133,6 +160,7 @@ function shotGroups({ appDir, profile, stores }) {
         items: found.map((picture, i) => {
           const n = numbered ? numbers[i] : i + 1;
           const file = mediaFile(store, listing, picture.file);
+          prints.set(`shots/${id}/${n}`, () => fileHash(path.resolve(listing, picture.file)));
           return {
             id: `shots/${id}/${n}`,
             kind: 'picture',
@@ -152,7 +180,7 @@ function shotGroups({ appDir, profile, stores }) {
   return groups;
 }
 
-function videoItems({ appDir, paths, profile, stores }) {
+function videoItems({ appDir, paths, profile, stores, prints }) {
   const { store } = appPaths(appDir);
   const cuts = shaped(paths.cuts, (v) => Array.isArray(v?.cuts))?.cuts ?? [];
   // previews go to Apple and the wide promo to Play; masters belong to no store
@@ -170,6 +198,7 @@ function videoItems({ appDir, paths, profile, stores }) {
     .sort((a, b) => otherDevice(a) - otherDevice(b))
     .map((cut) => {
       const file = mediaFile(store, paths.cutsDir, cut.file);
+      prints.set(`video/${cut.id}`, () => fileHash(path.resolve(paths.cutsDir, cut.file)));
       return {
         id: `video/${cut.id}`,
         kind: 'video',
@@ -186,13 +215,16 @@ function videoItems({ appDir, paths, profile, stores }) {
     });
 }
 
-function iconItems({ appDir, paths, choice }) {
+function iconItems({ appDir, paths, choice, prints }) {
   const { store } = appPaths(appDir);
   const value = shaped(path.join(paths.iconDir, 'options.json'), (v) => Array.isArray(v?.options));
   if (value === null) return [];
   const choices = [...(value.current ? [{ ...value.current, id: 'current' }] : []), ...value.options]
     .map(({ id, file, why }) => ({ id, why: why ?? '', url: mediaFile(store, paths.iconDir, file)?.url ?? null }));
   const picked = choices.find((c) => c.id === choice && c.url);
+  const files = [...(value.current ? [{ ...value.current, id: 'current' }] : []), ...value.options];
+  // not Play's icon in the listing: it is made from the pick, which happens after approval
+  prints.set('icon', () => sha(canonical(files.map(({ id, file }) => [id, fileHash(path.resolve(paths.iconDir, file))]))));
   return [{
     id: 'icon',
     kind: 'icon',
@@ -207,7 +239,7 @@ function iconItems({ appDir, paths, choice }) {
 }
 
 // Every text field of the run's stores, as the listing folders have it (the first locale).
-function copyGroups({ appDir, profile, stores }) {
+function copyGroups({ appDir, profile, stores, prints }) {
   const listing = readListing(appDir);
   return stores.map((name) => ({
     store: name,
@@ -215,6 +247,7 @@ function copyGroups({ appDir, profile, stores }) {
     items: Object.keys(FIELDS[name]).map((field) => {
       const text = listing[name][field] ?? '';
       const { problems, count, max, unit } = checkField(name, field, text, profile);
+      prints.set(`copy/${name}/${field}`, () => sha(text));
       return {
         id: `copy/${name}/${field}`,
         kind: 'copy',
@@ -230,28 +263,30 @@ function copyGroups({ appDir, profile, stores }) {
   }));
 }
 
-function formGroups({ paths, stores }) {
+function formGroups({ paths, stores, prints }) {
   const answers = optional(paths.answers);
   if (answers === null) return [];
   assertValid('forms', answers);
   return stores.filter((name) => answers[name]).map((name) => ({
     store: name,
     title: STORE_NAMES[name],
-    items: Object.entries(answers[name]).map(([form, rows]) => (
-      { id: `form/${name}/${form}`, kind: 'form', store: name, title: form, rows, problems: [] }
-    )),
+    items: Object.entries(answers[name]).map(([form, rows]) => {
+      prints.set(`form/${name}/${form}`, () => sha(canonical(rows)));
+      return { id: `form/${name}/${form}`, kind: 'form', store: name, title: form, rows, problems: [] };
+    }),
   }));
 }
 
-function priceItems({ paths }) {
+function priceItems({ paths, prints }) {
   const price = shaped(paths.price, (v) => Array.isArray(v?.summary));
   if (price === null) return [];
-  const { summary, amount = null, currency = null, decidedOn = null } = price;
+  const { summary, amount = null, currency = null, decidedOn = null, lines = null } = price;
+  prints.set('price', () => sha(canonical({ amount, currency, lines })));
   return [{ id: 'price', kind: 'price', store: null, title: 'Price', summary, amount, currency, decidedOn, problems: [] }];
 }
 
-// Everything the page shows, with each item's state as the approval rule sees it.
-export function reviewState(appDir, runId) {
+// The page's view, and for each item how to fingerprint what it holds now.
+function build(appDir, runId) {
   const run = loadRun(appDir, runId);
   const profile = loadProfile(appDir);
   const paths = runPaths(appDir, runId);
@@ -259,7 +294,8 @@ export function reviewState(appDir, runId) {
   const readiness = readinessFile(paths);
   const decisions = readDecisions(paths, runId);
   const why = shaped(path.join(paths.dir, 'why.json'), isObject) ?? {};
-  const context = { appDir, paths, profile, stores, choice: decisions.iconChoice };
+  const prints = new Map();
+  const context = { appDir, paths, profile, stores, prints, choice: decisions.iconChoice };
   const group = (items) => [{ items }];
   const sections = [
     { id: 'readiness', title: 'Readiness', groups: [], lines: readiness.lines, checkedAt: readiness.checkedAt },
@@ -285,6 +321,12 @@ export function reviewState(appDir, runId) {
     item.blockedBy = blockers.get(item.store) || null;
     item.unusable ??= null;
     let state = (!automatic && stored?.state) || null;
+    // a mark on something that has since changed is no longer a mark
+    item.changed = null;
+    if (state && !item.blockedBy && stored.seen && stored.seen !== prints.get(item.id)()) {
+      item.changed = state;
+      state = null;
+    }
     // an "ok" does not stand for something that cannot be used as it is
     if (state === 'ok' && item.unusable) state = null;
     item.state = item.blockedBy ? 'blocked' : state;
@@ -293,7 +335,7 @@ export function reviewState(appDir, runId) {
 
   const open = items.filter((i) => i.state === null || i.state === 'change').map((i) => i.id);
   const canApprove = items.length > 0 && open.length === 0;
-  return {
+  const view = {
     app: profile.name,
     run: runId,
     rehearsal: run.rehearsal,
@@ -306,6 +348,19 @@ export function reviewState(appDir, runId) {
     // an approval that no longer covers everything shown is not an approval
     approvedAt: canApprove ? decisions.approvedAt : null,
   };
+  return { view, prints };
+}
+
+// Everything the page shows, with each item's state as the approval rule sees it.
+export function reviewState(appDir, runId) {
+  return build(appDir, runId).view;
+}
+
+// The SHA-256 of what an item holds now, to compare with the "seen" of its mark.
+export function itemFingerprint(appDir, runId, itemId) {
+  const print = build(appDir, runId).prints.get(itemId);
+  if (!print) throw new Error(`this run shows no item "${itemId}"`);
+  return print();
 }
 
 function shownItem(view, id) {
@@ -325,12 +380,15 @@ function writeDecisions(appDir, runId, change) {
 function decide(appDir, runId, { itemId, state, note }) {
   if (state !== null && !STATES.includes(state)) throw new Refused(400, `state must be ${STATES.join(', ')} or null`);
   if (note !== undefined && typeof note !== 'string') throw new Refused(400, 'a note must be text');
-  const item = shownItem(reviewState(appDir, runId), itemId);
+  const { view, prints } = build(appDir, runId);
+  const item = shownItem(view, itemId);
   if (item.blockedBy) throw new Refused(409, `${STORE_NAMES[item.store]} is blocked: ${item.blockedBy}`);
   if (state === 'ok' && item.unusable) throw new Refused(409, `cannot be ok: ${item.unusable}`);
   writeDecisions(appDir, runId, (decisions) => {
     if (state === null) delete decisions.items[itemId];
-    else decisions.items[itemId] = { state, ...(note ? { note } : {}), at: new Date().toISOString() };
+    else {
+      decisions.items[itemId] = { state, ...(note ? { note } : {}), at: new Date().toISOString(), seen: prints.get(itemId)() };
+    }
     decisions.approvedAt = null;
   });
 }
