@@ -110,7 +110,9 @@ lead every report with it. A tablet-first app is not a phone app with extra size
 a fault: its slots are left out.
 
 **Agents.** At most two at once; more needs the owner's yes. Give each absolute paths, its brief, and only what
-the brief asks for. You do not look at the run's pictures yourself: reviewer agents do, and they return short
+the brief asks for. Give each a file of its own in `<D>/inputs/` to write its reply to, in the form its brief
+sets, and have it answer with no more than "written" and a count: a long reply retyped by you is a reply with
+mistakes in it. That file is the one thing a reviewer may write; its brief's "change nothing" covers the rest. You do not look at the run's pictures yourself: reviewer agents do, and they return short
 lines. The one exception is the review round, when the owner's note is about a particular picture: open that
 one. You cannot watch video; agents judge it from contact sheets and scripts measure it.
 
@@ -156,7 +158,8 @@ after that nothing until something below says to ask:
 sl-run new --app "<name>" --stores apple,play --feature "<text>"
 ```
 
-Add `--pc-ok` only after a yes to the second. Always give `--app`, or the folder's name is used.
+Add `--pc-ok` only after a yes to the second. Always give `--app`, or the folder's name is used. Leave `--feature`
+out when there is nothing new. A new run is already in phase `ready`.
 
 Before each stage: `sl-run phase <R> <phase>`. When something happens that the hand-off must mention and no
 script records it, add one line to `<D>/notes.txt` at once; the summary prints them.
@@ -183,7 +186,8 @@ Everything made later should rest on what similar apps and their buyers show, an
 "why" on the review page.
 
 - `sl-research index` shows what there is; `sl-research stale` shows what is older than 60 days and must be read
-  again before use. Fill what is empty or stale. Area 10 (rules and sizes) is read again every run.
+  again before use. Fill what is empty or stale. Area 10 (rules and sizes) is read again every run. If the
+  owner limits the research, do what they named and say in the hand-off which areas were left out.
 - Launch a researcher with `briefs/RESEARCHER.md`, the profile's `genre` and `description`, today's date and its
   areas. The Store areas are 1 to 12 and 28. Do area 1 (similar games) alone first; the others lean on it. On
   an app's first run, show the owner that list and wait for a yes or changes. Then split the rest between at
@@ -191,7 +195,7 @@ Everything made later should rest on what similar apps and their buyers show, an
 - Research reads public pages only, and sends nothing about the owner or their projects to any outside
   service. Searches use words of the genre, not the app's name, text or files. Area 3 (name check) cannot be done
   without searching for the name, so leave it out unless the owner says yes to that; ask with the area 1 list.
-- Save each reply and record it: `sl-research add --from <file>`. Refused entries come back with the reason. Have
+- Record each reply file: `sl-research add --from <file>`. Refused entries come back with the reason. Have
   the agent correct them from the page, or drop them; never add a signal marker just to pass.
 - Read `sl-research area <n>` when you write: 5 for shots and video, 6 for the icon, 4 and 7 for text, 8 for price,
   9 for category, 10 for readiness, 11 for the hand-off (as a note).
@@ -216,10 +220,11 @@ text, and write a draft:
 - Screenshots: 4 to 10, the first three selling the app alone. Interface on for screenshots and video, because
   they must show the app in use; off for icons and masters.
 - Captions: short, and never a price or a date.
-- Video: entries total at least 30 seconds. `settings.presets` limits an entry to the videos it is for
+- Video: all video entries together total at least 30 seconds (not each preset). `settings.presets` limits an entry to the videos it is for
   (`preview-phone`, `preview-tablet`, `promo-wide`), which saves much shooting. `--no-video` is only for a run
   that is meant to have none.
-- Icon: three entries with one clear subject each. Only the first three by order become options.
+- Icon: three entries with one clear subject each. Only the first three by order become options. Play's
+  feature graphic is made from the first icon entry's still, so put first the one that reads well wide.
 - `master` entries (interface off) keep clean footage in other shapes for the later parts. Optional, and long to
   shoot; leave them out unless the owner wants them.
 
@@ -253,7 +258,9 @@ provisional Play icon. Run it before any `sl-validate`, which expects that icon.
 
 Launch one agent with `briefs/ICON-REVIEWER.md`, the sheet `<D>/icon/sheet-60.png` and the one-line description. No
 script records its reply: write its reason for each option into that option's `why` in `<D>/icon/options.json`,
-including for a weak or rejected one. The pick is the owner's, on the review page.
+including for a weak or rejected one. The pick is the owner's, on the review page, and keeping the current
+icon is one of the choices there. If the reviewer rejects every option, carry on and say so in your report; plan
+new icon scenes only if the owner asks.
 
 ### 7. `video`
 
@@ -281,7 +288,9 @@ Read `sl-decide rules copy`. Write one file and file it with `sl-copy write --fr
 - `apple`: `name`, `subtitle`, `keywords`, `promotionalText`, `description`, `whatsNew`, `reviewNotes`.
 - `play`: `title`, `shortDescription`, `fullDescription`.
 
-`name` and `title` must be the profile's store names. Say only what the app does, in the buyers' own words as the
+`name` and `title` must be the profile's store names. `whatsNew` is for an update; leave it out for a first
+version. Say nothing about the price or in-app purchases while the price is undecided: if the research shows
+buyers care, add that line after the pricing pause and file the text again. Say only what the app does, in the buyers' own words as the
 research found them; answer their main worry early; name no other product. `sl-copy check` checks limits, banned
 words and "for kids" wording. Rewrite what fails; do not file it with `--force`.
 
@@ -290,8 +299,9 @@ words and "for kids" wording. Rewrite what fails; do not file it with `--force`.
 The price is always the owner's decision. Never pick, round, suggest as settled or carry over one.
 
 `sl-price` writes the summary: the profile's price, what a sale nets at each store cut, and prices of similar games.
-If `needsDecision` is false, show it and move on. Otherwise show the summary with its working, and stop until
-the owner names an amount and a currency. If they lean towards free, tell them first that Google Play never
+If `needsDecision` is false, show it and move on. Otherwise show the summary, and stop until the owner names an
+amount and a currency. The summary works out what a sale nets only for a decided price; if the owner asks what a
+candidate price would net, compute it from the summary's store cuts and show the working. If they lean towards free, tell them first that Google Play never
 lets an app that was free become paid. If an Apple app is already on sale, a live push changes its price at
 once. Then:
 
@@ -312,8 +322,12 @@ Kids Category is permanent once approved, and Play ages under 13 bring in the Fa
 Read `sl-decide rules ready`, then run `sl-ready forms --draft`. It runs once, and after the price decision, or
 Play's price form is missing. It drafts only what follows directly from the profile. Add the rest to
 `<D>/forms/answers.json` as `{"field", "answer", "from"}` rows under `<store>` and `<form>`, where `from` is the path
-of the profile fact it rests on, such as `price.products`. Field names are in each form's brief (phase
-`browser`). Not drafted:
+of the profile fact it rests on, such as `price.products`. Use the nearest true one: `genre` for categories and
+content rating, `storeNames.play` for the create-app and promo-video rows, `audience.playTargetAges` or
+`audience.appleKids` for anything about children. Field names and the values each takes are in the json block at
+the top of each form's brief (table under phase `browser`): write an answer as the brief's own key or option
+text, not as a label you expect on the page. Where a brief lists no options (the categories), the answer is the
+store's own name for it; ask the owner if the genre does not settle it. Not drafted:
 
 - `play/create-app`: all of it. `play/promo-video`: all of it; `video` is `promo-wide`, `visibility` is `unlisted`,
   `videoLink` is exactly `the link of the uploaded promo` (the driver puts the real one in), and `madeForKids` follows the
@@ -332,8 +346,12 @@ failures before anyone looks.
 `briefs/VIDEO-REVIEWER.md`), files, item ids and captions. Launch one agent for each, two at a time, with that
 and the one-line description. A mid-size model is enough. Save each reply as it came and run
 `sl-review-batches record --from <file>`. Record every reply of the round before redoing anything. Then, for what
-is under `sendBack`, set that phase with `sl-run phase`, fix it, rerun what follows from it, and review the
-remade batches once more. What still fails is carried to the review page with its note: one redo, not a loop.
+is under `sendBack`, set that phase with `sl-run phase`, fix it, rerun what follows from it, and review once more
+only the batches whose files you remade (`sl-review-batches` lists all of them again). What still fails is carried
+to the review page with its note: one redo, not a loop. A fix is yours when it is a caption, a crop, a scene
+choice, a setting or a cut. When the cause is in the app itself (the scene looks like that in the build), do not
+reshoot: record the finding, carry it, and tell the owner. A sample app draws placeholders, and reviewers will
+say so of every picture.
 
 **The page.** Set the phase back to `review` if it moved, and start `sl-review` in the background. It prints an address (port 5230
 unless `--port`) and runs until stopped; note its process id and stop only that one. Give the owner the address
