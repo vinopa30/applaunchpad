@@ -1,0 +1,5 @@
+# fastlane for lib/push.mjs, pinned. Its gems live in fastlane/vendor/bundle, outside git.
+# Needs Ruby 3.3 or newer (https://rubygems.org/gems/fastlane/versions/2.243.1); see README.md, "Push".
+source 'https://rubygems.org'
+
+gem 'fastlane', '2.243.1'

@@ -5,3 +5,7 @@ chrome-profile/
 test-output/
 coverage/
 projects.json
+fastlane/vendor/
+fastlane/.bundle/
+fastlane/report.xml
+fastlane/README.md

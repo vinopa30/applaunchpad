@@ -12,6 +12,7 @@ import { appPaths, runPaths } from '../lib/paths.mjs';
 import { createRun, writeJsonAtomic } from '../lib/run-record.mjs';
 import { entry } from '../lib/specs.mjs';
 import { checkImage } from '../lib/validate-image.mjs';
+import { itemFingerprint } from '../review/server.mjs';
 import { makePng, tmpDir } from './helpers.mjs';
 
 const CLI = fileURLToPath(new URL('../bin/sl-icon.mjs', import.meta.url));
@@ -172,6 +173,25 @@ test('nothing is written without a decision, or with a choice whose icon item is
   }
 });
 
+test('an ok mark on icon pictures that have changed since is not acted on', async () => {
+  const { dir, id, paths, iconFile } = await run();
+  await makeOptions(dir, id);
+  const old = readFileSync(iconFile);
+  const play = readFileSync(playFile(dir));
+  writeJsonAtomic(paths.decisions, {
+    run: id,
+    items: { icon: { state: 'ok', at: new Date().toISOString(), seen: itemFingerprint(dir, id, 'icon') } },
+    iconChoice: 'one',
+    approvedAt: null,
+  });
+  await makePng(path.join(paths.iconDir, 'one.png'), { ...ICON, bg: '#123456' });
+  const result = await applyChoice(dir, id);
+  assert.equal(result.applied, false);
+  assert.match(result.reason, /changed/);
+  assert.deepEqual(readFileSync(iconFile), old);
+  assert.deepEqual(readFileSync(playFile(dir)), play);
+});
+
 test('a choice that is not one of the options is refused', async () => {
   const { dir, id, paths, iconFile } = await run();
   await makeOptions(dir, id);
@@ -233,6 +253,7 @@ test('a picture too busy for the size limit is still brought under it', async ()
   mkdirSync(path.dirname(iconFile), { recursive: true });
   writeFileSync(iconFile, await sharp(randomBytes(512 * 512 * 4), { raw: { width: 512, height: 512, channels: 4 } })
     .png().toBuffer());
+  await makeOptions(dir, id); // an icon that was never set out on the page cannot be approved
   decide(paths, id, { choice: 'current' });
   await applyChoice(dir, id);
   assert.deepEqual((await checkImage(playFile(dir), entry('play-icon'))).problems, []);

@@ -1,0 +1,76 @@
+# The two lanes lib/push.mjs calls: store listings as drafts, and nothing else.
+#
+# PINNED_APPLE and PINNED_PLAY mirror the PINNED table in lib/push.mjs (test/push.test.mjs compares them).
+# A lane stops before any sign-in when a pinned value is missing or different, or when it is given an
+# option it does not know, so a wrong call cannot submit, release, upload a build or move a track.
+#
+# Read 2027-01-01, for fastlane 2.243.1:
+#   https://docs.fastlane.tools/actions/deliver/
+#   https://docs.fastlane.tools/actions/supply/
+#   https://docs.fastlane.tools/app-store-connect-api/       the key file given as api_key_path
+#   https://github.com/fastlane/fastlane/blob/2.243.1/deliver/lib/deliver/runner.rb
+#   https://github.com/fastlane/fastlane/blob/2.243.1/deliver/lib/deliver/options.rb
+#   https://github.com/fastlane/fastlane/blob/2.243.1/deliver/lib/deliver/upload_metadata.rb
+#   https://github.com/fastlane/fastlane/blob/2.243.1/deliver/lib/deliver/upload_price_tier.rb
+#   https://github.com/fastlane/fastlane/blob/2.243.1/deliver/lib/deliver/sync_app_previews.rb
+#   https://github.com/fastlane/fastlane/blob/2.243.1/supply/lib/supply/uploader.rb
+#   https://github.com/fastlane/fastlane/blob/2.243.1/supply/lib/supply/client.rb
+
+PINNED_APPLE = {
+  submit_for_review: false,
+  skip_binary_upload: true,
+  # never makes a new version or renames the one being prepared
+  skip_app_version_update: true,
+  # "manual release": an approved version waits for the owner
+  automatic_release: false,
+  # true would pull a version back out of review
+  reject_if_possible: false,
+  edit_live: false,
+  # no HTML preview to confirm; lib/push.mjs has its own approval
+  force: true,
+  overwrite_screenshots: true,
+  # fastlane cannot save a copy of the old previews, so they are not cleared
+  overwrite_preview_videos: false,
+  run_precheck_before_submit: false,
+  precheck_include_in_app_purchases: false
+}.freeze
+
+PINNED_PLAY = {
+  skip_upload_apk: true,
+  skip_upload_aab: true,
+  skip_upload_changelogs: true,
+  changes_not_sent_for_review: true,
+  # the default, true, commits again WITHOUT the line above when Google objects to it, which sends
+  # the changes for review (supply/client.rb, commit_current_edit!)
+  rescue_changes_not_sent_for_review: false,
+  # only looked up: supply stops when this track has no release, and its default is production
+  track: 'internal'
+}.freeze
+
+GIVEN_APPLE = %i[
+  api_key_path app_identifier metadata_path screenshots_path app_previews_path app_rating_config_path
+  price price_base_territory skip_metadata skip_screenshots
+].freeze
+
+GIVEN_PLAY = %i[
+  json_key package_name metadata_path validate_only
+  skip_upload_metadata skip_upload_images skip_upload_screenshots
+].freeze
+
+def listing_options(given, pinned, allowed)
+  wrong = pinned.reject { |key, value| given[key] == value }.keys
+  UI.user_error!("these options must be given as pinned: #{wrong.join(', ')}") unless wrong.empty?
+  unknown = given.keys - pinned.keys - allowed
+  UI.user_error!("these options are not allowed here: #{unknown.join(', ')}") unless unknown.empty?
+  given.merge(pinned)
+end
+
+desc 'App Store Connect: text, screenshots, previews, age rating and price of the version being prepared'
+lane :apple_listing do |given|
+  upload_to_app_store(listing_options(given, PINNED_APPLE, GIVEN_APPLE))
+end
+
+desc 'Google Play: text, icon, feature graphic and screenshots'
+lane :play_listing do |given|
+  upload_to_play_store(listing_options(given, PINNED_PLAY, GIVEN_PLAY))
+end
