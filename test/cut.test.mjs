@@ -14,7 +14,7 @@ import { loadProfile } from '../lib/profile.mjs';
 import { createRun } from '../lib/run-record.mjs';
 import { expand } from '../lib/shotlist.mjs';
 import { entry, preset } from '../lib/specs.mjs';
-import { checkVideo, toolPath } from '../lib/validate-video.mjs';
+import { checkVideo, loudness, toolPath } from '../lib/validate-video.mjs';
 import { tmpDir } from './helpers.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -168,6 +168,15 @@ test('a house cut lands within the loudness tolerance and goes to the library', 
   assert.equal(kept.interface, 'off');
   assert.deepEqual(kept.tags, ['master-1x1']);
   assert.equal(kept.run, id);
+});
+
+test('a store preview with quiet music is brought to the house loudness too', async () => {
+  const { dir, id } = await app([preview(15, { music: { ...music, gainDb: -30 }, captions: [] })]);
+  const [cut] = (await renderRun(dir, id)).cuts;
+  assert.deepEqual(cut.problems, []);
+  const { integratedLufs, toleranceLu } = entry('house-loudness');
+  const heard = loudness(cutFile(dir, id, 'phone-1')).integratedLufs;
+  assert.ok(Math.abs(heard - integratedLufs) <= toleranceLu, `the preview is at ${heard} LUFS`);
 });
 
 test('a cut with no music or voice still gets a sound track and validates', async () => {

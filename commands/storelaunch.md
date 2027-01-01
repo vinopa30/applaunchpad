@@ -172,8 +172,9 @@ script records it, add one line to `<D>/notes.txt` at once; the summary prints t
 and `readiness.md`. Dead or missing links get a draft page in `store/legal/` for the owner to correct and
 publish.
 
-Tell the owner the blockers in plain words. Do not stop for them: make everything that is not blocked. A
-blocked store is skipped by the push and by every browser form. Keep the other open lines for the pricing
+Tell the owner the blockers in plain words. Do not stop for them: make the pictures, text and answers for a
+blocked store too, so they are ready when the blocker is gone. A blocked store is skipped by the push and by
+every browser form, and its items cannot be approved until then. Keep the other open lines for the pricing
 pause, so the owner is asked once. Two are worth raising now, because they decide later work: no music (every
 video would fail its sound check) and an undecided audience (no text may say the app is for kids).
 
@@ -217,13 +218,15 @@ text, and write a draft:
   {"id": "icon-a", "scene": "...", "use": "icon", "interface": "off", "order": 9}]}
 ```
 
-- Screenshots: 4 to 10, the first three selling the app alone. Interface on for screenshots and video, because
+- Screenshots: 4 to 8 (Play takes 8 at most and its tablet slots need 4; Apple would take 10), the first three
+  selling the app alone. Interface on for screenshots and video, because
   they must show the app in use; off for icons and masters.
 - Captions: short, and never a price or a date.
 - Video: all video entries together total at least 30 seconds (not each preset). `settings.presets` limits an entry to the videos it is for
   (`preview-phone`, `preview-tablet`, `promo-wide`), which saves much shooting. `--no-video` is only for a run
   that is meant to have none.
-- Icon: three entries with one clear subject each. Only the first three by order become options. Play's
+- Icon: three entries with one clear subject each; when `scenes.json` has fewer than three icon scenes, use one
+  twice with different `settings`, or another scene that can be shot as a still with the interface off. Only the first three by order become options. Play's
   feature graphic is made from the first icon entry's still, so put first the one that reads well wide.
 - `master` entries (interface off) keep clean footage in other shapes for the later parts. Optional, and long to
   shoot; leave them out unless the owner wants them.
@@ -273,7 +276,10 @@ Write `<D>/edit.json`:
   "music": {"file": "<path in the app folder>", "gainDb": -6, "fadeOut": 1}}]}
 ```
 
-- Sizes are the ones `shotlist.json` gives for that preset. One preview for each supported Apple device, main
+- Sizes are the ones `shotlist.json` gives for that preset. A caption's `from` and `to` are seconds from the
+  start of the cut, and `place` is `top` or `bottom`. Every cut with sound is brought to one loudness, so `gainDb`
+  only sets music against voice; -6 is a fair start.
+- One preview for each supported Apple device, main
   target first, and exactly one `promo-wide` for Play. Each is 15 to 30 seconds.
 - Show gameplay from the first moment. Nothing that is not the app; no price, no date. Name `music` in every cut:
   a silent one fails its check. `voice` is `[{"file", "at"}]`, existing recordings only.
@@ -298,7 +304,8 @@ words and "for kids" wording. Rewrite what fails; do not file it with `--force`.
 
 The price is always the owner's decision. Never pick, round, suggest as settled or carry over one.
 
-`sl-price` writes the summary: the profile's price, what a sale nets at each store cut, and prices of similar games.
+`sl-price` writes the summary: the profile's price, what a sale nets at each store cut, and prices of similar games
+(from research area 8; if that area was left out, say the comparison is missing rather than showing none).
 If `needsDecision` is false, show it and move on. Otherwise show the summary, and stop until the owner names an
 amount and a currency. The summary works out what a sale nets only for a decided price; if the owner asks what a
 candidate price would net, compute it from the summary's store cuts and show the working. If they lean towards free, tell them first that Google Play never
@@ -337,8 +344,12 @@ store's own name for it; ask the owner if the genre does not settle it. Not draf
   `lib/push.mjs`, with the values in `RATINGS`.
 - Both privacy forms, when the app collects anything.
 
-Answer from what the app really does. Where you do not know, leave the answer out and tell the owner; a guess
-here is a false declaration in their name. Then `sl-ready forms` checks the answers and writes Play's import
+Answer from what the app really does. A profile fact settles only what it states: no products settles the
+purchase questions, what the app collects settles the data and location questions, the audience decision
+settles the children questions. The genre alone settles nothing about chat, ads, web access or user content.
+Where you do not know, leave the answer out and tell the owner; a guess here is a false declaration in their
+name. The draft copies the profile's links as they are: if readiness says a link does not answer, tell the owner
+that the row holds a dead address, and do not approve of it in your report. Then `sl-ready forms` checks the answers and writes Play's import
 file (again after any edit), `sl-ready` refreshes readiness, and `sl-validate` checks every picture and video. Fix
 failures before anyone looks.
 
@@ -351,7 +362,9 @@ only the batches whose files you remade (`sl-review-batches` lists all of them a
 to the review page with its note: one redo, not a loop. A fix is yours when it is a caption, a crop, a scene
 choice, a setting or a cut. When the cause is in the app itself (the scene looks like that in the build), do not
 reshoot: record the finding, carry it, and tell the owner. A sample app draws placeholders, and reviewers will
-say so of every picture.
+say so of every picture. Caption size belongs to the layout: a caption is drawn at the layout's largest size
+whenever it fits on two lines, so shortening one that already fits does not make it bigger. Carry a "too small"
+finding unless the caption ran to three lines or more.
 
 **The page.** Set the phase back to `review` if it moved, and start `sl-review` in the background. It prints an address (port 5230
 unless `--port`) and runs until stopped; note its process id and stop only that one. Give the owner the address
@@ -509,3 +522,5 @@ Tell the owner when one of these matters to their app:
   earlier ones, which the owner removes by hand.
 - Apple's privacy form is filled in only for an app that collects no data.
 - Real pushes and real console pages are unproven until an app's first live run. Play may refuse a listing push.
+- When readiness marks Google Play blocked because the app record is missing, the create-app form is refused
+  with the rest of Play's forms: the owner creates the app by hand, then readiness is run again.
