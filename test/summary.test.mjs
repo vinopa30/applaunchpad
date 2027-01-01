@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { appPaths, runPaths } from '../lib/paths.mjs';
 import { loadProfile, saveProfile } from '../lib/profile.mjs';
+import { runReadiness } from '../lib/readiness.mjs';
 import { appendJsonl, appendNote, createRun, writeJsonAtomic } from '../lib/run-record.mjs';
 import { buildSummary, writeSummary } from '../lib/summary.mjs';
 import { tmpDir } from './helpers.mjs';
@@ -47,10 +48,15 @@ test('a blocked store is named in the first sentence with its first blocker, and
   assert.match(s.sentence, /Google Play is blocked because there is no Android app bundle for Google Play/);
   assert.doesNotMatch(s.sentence, /no app record/);
   assert.doesNotMatch(s.sentence, /\n/);
-  assert.match(s.needsYou[0].text, /no Android app bundle[^]*Switch the app bundle on\./);
-  assert.equal(s.needsYou[0].link, PLAY);
-  assert.match(s.needsYou[1].text, /no app record/);
-  assert.match(s.needsYou[2].text, /price is not decided[^]*Decide it\./);
+  const [fix, decide] = s.needsYou;
+  assert.equal(fix.text, 'Fix before anything can go to Google Play.');
+  assert.equal(fix.link, PLAY);
+  assert.deepEqual(fix.points.map((p) => p.id), ['build.play.bundle', 'record.play']);
+  assert.match(fix.points[0].text, /no Android app bundle/);
+  assert.equal(fix.points[0].fix, 'Switch the app bundle on.');
+  assert.equal(decide.text, 'Decide.');
+  assert.deepEqual(decide.points.map((p) => p.id), ['price.decided']);
+  assert.match(s.text, /1\. Fix before[^]*- There is no Android app bundle[^]*Fix: Switch the app bundle on\./);
   assert.ok(s.text.startsWith(`${s.sentence}\n\n## Needs you\n`));
   assert.ok(s.text.indexOf('## Needs you') < s.text.indexOf('## Status'));
 });
@@ -211,4 +217,57 @@ test('writeSummary and sl-summary write summary.md', () => {
   const none = run('--dir', tmpDir());
   assert.equal(none.status, 1);
   assert.match(none.stderr, /^sl-summary: /);
+});
+
+// every sub-point of the list, by readiness id
+const listed = (needsYou) => needsYou.flatMap((n) => (n.points ?? []).map((p) => p.id));
+
+for (const kind of ['phone', 'tablet']) {
+  test(`the ${kind} sample's list is short and loses no readiness line`, () => {
+    const dir = path.join(tmpDir(), 'app');
+    const made = spawnSync(process.execPath, [path.join(ROOT, 'bin', 'sl-sample.mjs'), 'new', dir, '--profile', kind],
+      { encoding: 'utf8' });
+    assert.equal(made.status, 0, made.stderr);
+    const { id } = createRun(dir, { app: 'Sample App', today: '2027-01-01' });
+    const { lines } = runReadiness(dir, id, { today: '2027-01-01' });
+    const s = buildSummary(dir, id);
+    assert.ok(s.needsYou.length <= 10, `${s.needsYou.length} items\n${s.text}`);
+    assert.deepEqual(listed(s.needsYou).sort(), lines.filter((l) => l.level !== 'OK').map((l) => l.id).sort());
+    assert.deepEqual(s.needsYou.slice(-5).map((n) => n.text), [
+      'Accept any open store agreements.', 'Check that banking and tax details are complete.', 'Upload the build.',
+      'Read the drafts in the store console.', 'Submit for review.',
+    ]);
+    for (const l of lines.filter((x) => x.level !== 'OK')) assert.ok(s.text.includes(l.text.split('\n')[0]), l.id);
+  });
+}
+
+test('lines are grouped by what the owner does, and an unknown id is never dropped', () => {
+  const a = app();
+  const need = (id, store = null) => ({ id, store, level: 'NEEDS_OWNER', text: `Line ${id}.`, fix: 'Do it.' });
+  const ids = [
+    'new.thing', 'notes.banned-word', 'licence.1.note', 'devices.play.phone', 'links.privacy', 'upkeep.renewals',
+    'account.eu-trader', 'account.play.testers', 'audience.decided', 'specs.question.x', 'account.banking',
+    'account.tax', 'account.apple.paid-apps-agreement', 'account.play.developer-agreement',
+  ];
+  readiness(a, [...ids.map((id) => need(id)), { id: 'account.banking', store: 'apple', level: 'BLOCKER', text: 'Blocked.' }]);
+  appendJsonl(a.run.stops, { store: 'play', form: 'data-safety', reason: 'changed', picture: '/x/1.png', answers: [] });
+  writeJsonAtomic(path.join(a.run.pushDir, 'result.json'), { mode: 'rehearsal', stores: [], handSteps: ['Set the price.'] });
+  const { needsYou } = buildSummary(a.dir, a.id);
+  const groups = needsYou.map((n) => [n.text.replace(/^Fill the .*/, 'stop'), (n.points ?? []).map((p) => p.id)]);
+  assert.deepEqual(groups, [
+    // a blocker is never folded away, whatever its id
+    ['Fix before anything can go to the App Store.', ['account.banking']],
+    ['Decide.', ['audience.decided', 'specs.question.x']],
+    ['Confirm once.', ['upkeep.renewals', 'account.eu-trader', 'account.play.testers']],
+    ['Read and publish.', ['links.privacy']],
+    ['Check.', ['notes.banned-word', 'licence.1.note', 'devices.play.phone']],
+    ['Also.', ['new.thing']],
+    ['stop', []],
+    ['Set the price.', []],
+    ['Accept any open store agreements.', ['account.apple.paid-apps-agreement', 'account.play.developer-agreement']],
+    ['Check that banking and tax details are complete.', ['account.banking', 'account.tax']],
+    ['Upload the build.', []],
+    ['Read the drafts in the store console.', []],
+    ['Submit for review.', []],
+  ]);
 });
