@@ -5,6 +5,7 @@ chrome-profile/
 test-output/
 coverage/
 projects.json
+neutral.local.json
 fastlane/vendor/
 fastlane/.bundle/
 fastlane/report.xml
