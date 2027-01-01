@@ -8,8 +8,8 @@ import { latestRun, loadRun, writeJsonAtomic } from '../lib/run-record.mjs';
 import { assertValid } from '../lib/schema.mjs';
 import { check, expand } from '../lib/shotlist.mjs';
 
-const USAGE = 'usage:\n  sl-shotlist expand --draft <file> [--run <run id>] [--dir <app folder>]\n'
-  + '  sl-shotlist check [--run <run id>] [--dir <app folder>]';
+const USAGE = 'usage:\n  sl-shotlist expand --draft <file> [--run <run id>] [--no-video] [--dir <app folder>]\n'
+  + '  sl-shotlist check [--run <run id>] [--no-video] [--dir <app folder>]';
 
 function usage() {
   console.error(USAGE);
@@ -34,7 +34,10 @@ function readJson(file, what) {
 function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { dir: { type: 'string', default: process.cwd() }, run: { type: 'string' }, draft: { type: 'string' } },
+    options: {
+      dir: { type: 'string', default: process.cwd() }, run: { type: 'string' }, draft: { type: 'string' },
+      'no-video': { type: 'boolean' },
+    },
   });
   const [command, ...rest] = positionals;
   const wantsDraft = command === 'expand';
@@ -47,6 +50,7 @@ function main() {
     profile: loadProfile(dir),
     scenes: assertValid('scenes', readJson(appPaths(dir).scenes, 'scene list')),
     stores: loadRun(dir, run).answers.stores,
+    requireVideo: !values['no-video'],
   };
   const file = runPaths(dir, run).shotlist;
 

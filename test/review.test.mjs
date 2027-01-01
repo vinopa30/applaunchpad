@@ -86,7 +86,9 @@ const IDS = [
   'shots/apple-shot-ipad-13/1', 'shots/apple-shot-ipad-13/2', 'shots/apple-shot-iphone-large/1',
   'shots/play-shot-tablet-10/1', 'shots/play-shot-phone/1', 'shots/play-feature-graphic/1',
   'video/preview-tablet',
-  'copy/apple/name', 'copy/apple/keywords', 'copy/play/title', 'copy/play/shortDescription',
+  'copy/apple/name', 'copy/apple/subtitle', 'copy/apple/keywords', 'copy/apple/promotionalText',
+  'copy/apple/description', 'copy/apple/whatsNew', 'copy/apple/reviewNotes',
+  'copy/play/title', 'copy/play/shortDescription', 'copy/play/fullDescription',
   'form/apple/ageRating', 'form/play/dataSafety',
   'price',
 ];
@@ -104,6 +106,33 @@ test('the run is served with every item in order, main target first', async (t) 
   assert.deepEqual([v.marked, v.total, v.canApprove], [0, IDS.length, false]);
   assert.equal(item(v, 'shots/apple-shot-ipad-13/1').why, 'Shows the garden, the core of the game.');
   assert.deepEqual(v.sections.at(-1).lines.map((l) => l.id), ['privacy-link']);
+});
+
+test('store text is read from the listing folders, and its why from why.json only', async (t) => {
+  const dir = await app();
+  change(path.join(runPaths(dir, RUN).dir, 'why.json'), (v) => { v['copy/apple/keywords'] = 'Words buyers search with.'; });
+  writeFileSync(path.join(dir, 'store/listing/apple/metadata/en-US/subtitle.txt'), 'Filed by hand\n');
+  const v = await view(await serve(t, dir));
+  assert.equal(item(v, 'copy/apple/subtitle').text, 'Filed by hand');
+  assert.equal(item(v, 'copy/apple/subtitle').why, '');
+  assert.equal(item(v, 'copy/apple/keywords').why, 'Words buyers search with.');
+  assert.equal(item(v, 'copy/apple/whatsNew').text, '');
+  assert.deepEqual(item(v, 'copy/apple/whatsNew').problems, []);
+});
+
+test('a blocker that names no store blocks every store', async (t) => {
+  const dir = await app();
+  change(runPaths(dir, RUN).readiness, (v) => v.lines.push({
+    id: 'lookalike', store: null, level: 'BLOCKER', text: 'Store text uses a banned word.',
+  }));
+  const r = await serve(t, dir);
+  const v = await view(r);
+  for (const id of ['shots/apple-shot-ipad-13/1', 'copy/apple/name', 'form/play/dataSafety']) {
+    assert.match(item(v, id).blockedBy ?? '', /banned word/, id);
+  }
+  // what belongs to no store is still the owner's to judge
+  assert.equal(item(v, 'price').blockedBy, null);
+  assert.equal((await post(r, '/api/decision', { itemId: 'copy/apple/name', state: 'ok' })).status, 409);
 });
 
 test('a posted choice lands in decisions.json, and null clears it', async (t) => {
@@ -179,9 +208,10 @@ test('a run with nothing to mark cannot be approved', async (t) => {
   const dir = await app();
   const run = runPaths(dir, RUN);
   for (const file of [path.join(dir, 'store/listing/assets.json'), path.join(run.iconDir, 'options.json'), run.cuts,
-    path.join(run.dir, 'copy.json'), run.answers, run.price, run.readiness, path.join(run.dir, 'why.json')]) {
+    run.answers, run.price, run.readiness, path.join(run.dir, 'why.json')]) {
     rmSync(file);
   }
+  change(run.run, (value) => { value.answers.stores = []; });
   const r = await serve(t, dir);
   const v = await view(r);
   assert.deepEqual([v.total, v.canApprove], [0, false]);
@@ -207,22 +237,39 @@ test('the icon needs a choice before it can be ok, and the choice is saved', asy
   assert.equal((await post(r, '/api/decision', { itemId: 'icon', state: 'ok' })).status, 200);
 });
 
-test('edited copy is written back, counted, and has to be looked at again', async (t) => {
+test('edited copy is written to its listing file, counted, and has to be looked at again', async (t) => {
   const dir = await app();
   const r = await serve(t, dir);
+  const filed = (name) => readFileSync(path.join(dir, 'store/listing', name), 'utf8');
   await post(r, '/api/decision', { itemId: 'copy/apple/keywords', state: 'ok' });
   const done = await post(r, '/api/copy', { store: 'apple', field: 'keywords', text: 'jardín,seeds' });
   assert.equal(done.status, 200);
-  assert.deepEqual([done.json.count.characters, done.json.count.bytes, done.json.count.max, done.json.count.unit],
-    [12, 13, 100, 'bytes']);
-  const copy = JSON.parse(readFileSync(path.join(runPaths(dir, RUN).dir, 'copy.json'), 'utf8'));
-  assert.equal(copy.apple.keywords.text, 'jardín,seeds');
-  assert.equal(copy.apple.keywords.why, 'Words buyers of similar games search with.');
+  assert.deepEqual([done.json.verdict.ok, done.json.verdict.count, done.json.verdict.max, done.json.verdict.unit],
+    [true, 13, 100, 'bytes']);
+  assert.equal(filed('apple/metadata/en-US/keywords.txt'), 'jardín,seeds\n');
   assert.equal(saved(dir).items['copy/apple/keywords'], undefined);
-
-  await post(r, '/api/copy', { store: 'apple', field: 'name', text: 'x'.repeat(31) });
-  assert.equal((await post(r, '/api/decision', { itemId: 'copy/apple/name', state: 'ok' })).status, 409);
+  await post(r, '/api/copy', { store: 'play', field: 'title', text: 'Sample App' });
+  await post(r, '/api/copy', { store: 'play', field: 'shortDescription', text: 'Seeds and rain.' });
+  assert.equal(filed('play/en-US/short_description.txt'), 'Seeds and rain.');
+  assert.equal(existsSync(path.join(runPaths(dir, RUN).dir, 'copy.json')), false);
   assert.equal((await post(r, '/api/copy', { store: 'apple', field: 'nope', text: 'x' })).status, 404);
+});
+
+test('an edit that fails the check is saved, shown with its problems, and cannot be ok', async (t) => {
+  const dir = await app();
+  const r = await serve(t, dir);
+  await post(r, '/api/decision', { itemId: 'copy/apple/subtitle', state: 'ok' });
+  // inside the limit, so only the checker can refuse it
+  const done = await post(r, '/api/copy', { store: 'apple', field: 'subtitle', text: 'A game for kids' });
+  assert.equal(done.status, 200);
+  assert.equal(done.json.verdict.ok, false);
+  assert.equal(readFileSync(path.join(dir, 'store/listing/apple/metadata/en-US/subtitle.txt'), 'utf8'), 'A game for kids\n');
+  const shown = item(done.json.view, 'copy/apple/subtitle');
+  assert.match(shown.problems.join(' '), /for kids/);
+  assert.equal(shown.state, null);
+  const refused = await post(r, '/api/decision', { itemId: 'copy/apple/subtitle', state: 'ok' });
+  assert.equal(refused.status, 409);
+  assert.match(refused.json.error, /for kids/);
 });
 
 test('a video request for a byte range returns exactly that range with 206', async (t) => {
@@ -333,7 +380,7 @@ test('in a browser: loads cleanly, main target first, no sideways scroll, a chan
   assert.equal(await page.locator('[data-slot]').first().getAttribute('data-slot'), 'apple-shot-ipad-13');
   assert.equal(await page.locator('#approve').isDisabled(), true);
   assert.equal(await page.locator('#approve').innerText(), 'Approve (rehearsal)');
-  assert.match(await page.locator('#count').innerText(), /^0 of 15 marked$/);
+  assert.match(await page.locator('#count').innerText(), /^0 of 21 marked$/);
   assert.equal(await page.locator('#rehearsal').isVisible(), true);
   const wide = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
   assert.ok(wide[0] <= wide[1], `scrolls sideways: ${wide}`);
@@ -342,10 +389,21 @@ test('in a browser: loads cleanly, main target first, no sideways scroll, a chan
   await card.getByRole('button', { name: 'Change' }).click();
   await card.locator('textarea.note').fill('the caption is too small');
   await card.locator('textarea.note').blur();
-  await page.waitForFunction(() => document.querySelector('#count').textContent === '1 of 15 marked'
+  await page.waitForFunction(() => document.querySelector('#count').textContent === '1 of 21 marked'
     && !document.querySelector('[aria-busy="true"]'));
   const entry = saved(dir).items['shots/apple-shot-ipad-13/2'];
   assert.deepEqual([entry.state, entry.note], ['change', 'the caption is too small']);
+
+  // the checker's problems follow the text, and characters are counted as it counts them
+  const subtitle = page.locator('[data-item="copy/apple/subtitle"]');
+  const box = subtitle.locator('.text');
+  await box.fill('A game for kids');
+  await box.blur();
+  await subtitle.locator('.problem').filter({ hasText: 'for kids' }).waitFor();
+  await box.fill('\u{1F468}\u200D\u{1F469}\u200D\u{1F467}');
+  await box.blur();
+  await subtitle.locator('.problem').waitFor({ state: 'detached' });
+  assert.equal(await subtitle.locator('.count').innerText(), '1 / 30 characters');
 
   // a save that fails says so and puts the control back
   await page.route('**/api/decision', (route) => route.fulfill({

@@ -46,7 +46,6 @@ function save(id, url, body, lost) {
       const answer = await ask(url, body);
       view = answer.view;
       say(card.error, '');
-      if (answer.verdict && answer.verdict.ok === false) say(card.error, (answer.verdict.problems ?? []).join(' '));
     } catch (err) {
       failed = err;
       say(card.error, `Not saved: ${err.message}.${lost ? ` Your text was: ${lost}` : ''}`);
@@ -59,6 +58,10 @@ function save(id, url, body, lost) {
     applyAll();
   });
 }
+
+const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
+
+const problemLines = (item) => item.problems.map((p) => el('p', { class: 'problem' }, p));
 
 // A text box saves shortly after typing stops, and at once when it is left.
 function autosave(box, send) {
@@ -91,6 +94,8 @@ function itemCard(item, body, { onApply, extraClass = '' } = {}) {
   const blocked = el('p', { class: 'blocked' });
   const error = el('p', { class: 'error', role: 'alert' });
   say(error, '');
+  // an edit changes what is wrong with an item, so these are redrawn with it
+  const problems = el('div', {}, ...problemLines(item));
 
   const stopNote = autosave(note, (text) => save(item.id, '/api/decision', { itemId: item.id, state: 'change', note: text }, text));
   const press = (state) => {
@@ -110,7 +115,7 @@ function itemCard(item, body, { onApply, extraClass = '' } = {}) {
       el('h4', {}, item.title),
       ...body,
       item.why ? el('p', { class: 'soft why' }, `Why: ${item.why}`) : null,
-      ...item.problems.map((p) => el('p', { class: 'problem' }, p))),
+      problems),
     blocked,
     el('div', { class: 'buttons' }, ok, change),
     note,
@@ -125,6 +130,7 @@ function itemCard(item, body, { onApply, extraClass = '' } = {}) {
     say(blocked, now.blockedBy ? `Blocked: ${now.blockedBy}` : '');
     note.hidden = now.state !== 'change';
     fill(note, now.note, force);
+    problems.replaceChildren(...problemLines(now));
     onApply?.(now, force);
   };
   cards.set(item.id, { node, apply, error });
@@ -164,16 +170,17 @@ const KINDS = {
   },
 
   copy: (item) => {
-    const long = item.count.max === null || item.count.max > 80;
+    const long = item.count.max > 80;
     const box = el(long ? 'textarea' : 'input', {
       class: 'text', 'aria-label': `${item.store} ${item.field}`, ...(long ? { rows: item.count.max > 500 ? '10' : '3' } : { type: 'text' }),
     });
     const count = el('p', { class: 'count' });
     const show = () => {
       const { max, unit } = item.count;
-      const used = unit === 'bytes' ? new TextEncoder().encode(box.value).length : [...box.value].length;
-      count.textContent = max === null ? `${used} ${unit}` : `${used} / ${max} ${unit}`;
-      count.classList.toggle('over', max !== null && used > max);
+      // counted the way the checker counts: characters as a person sees them
+      const used = unit === 'bytes' ? new TextEncoder().encode(box.value).length : [...segmenter.segment(box.value)].length;
+      count.textContent = `${used} / ${max} ${unit}`;
+      count.classList.toggle('over', used > max);
     };
     box.addEventListener('input', show);
     autosave(box, (text) => save(item.id, '/api/copy', { store: item.store, field: item.field, text }, text));

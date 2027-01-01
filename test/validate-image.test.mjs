@@ -1,9 +1,13 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { writeFileSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { checkImage, checkSlotCount, checkSlotFolder } from '../lib/validate-image.mjs';
+import { appPaths, runPaths } from '../lib/paths.mjs';
+import { createRun, writeJsonAtomic } from '../lib/run-record.mjs';
 import { entry, slotsFor } from '../lib/specs.mjs';
 import { makePng, tmpDir } from './helpers.mjs';
 
@@ -96,5 +100,72 @@ describe('slots', () => {
     assert.deepEqual(bad.files.map((f) => f.ok), [true, false]);
     assert.equal((await checkSlotFolder(phone, [good, await png('three.png')])).ok, true);
     assert.equal((await checkSlotFolder(phone, [good])).ok, false);
+  });
+});
+
+describe('sl-validate notices what is missing', () => {
+  const script = fileURLToPath(new URL('../bin/sl-validate.mjs', import.meta.url));
+  const good = JSON.parse(readFileSync(new URL('./fixtures/shapes/profile.good.json', import.meta.url), 'utf8'));
+
+  // A portrait app whose listing holds `count` pictures of each slot named.
+  async function validate(counts, { stores = ['play'], play = ['phone', 'tablet'] } = {}) {
+    const root = tmpDir();
+    const { profile, listing } = appPaths(root);
+    writeJsonAtomic(profile, { ...good, orientation: 'portrait', devices: { ...good.devices, apple: [], play, mainTarget: 'phone' } });
+    const pictures = [];
+    for (const [slot, count] of Object.entries(counts)) {
+      const facts = entry(slot);
+      const size = facts.kind === 'screenshot-slot'
+        ? slotsFor('play', facts.device, 'portrait').find((s) => s.id === slot).size : facts.size;
+      const [pw, ph] = size.split('x').map(Number);
+      for (let i = 1; i <= count; i++) {
+        const file = `${slot}/${i}.png`;
+        // the icon must keep its alpha channel, the others must not have one
+        if (slot === 'play-icon') {
+          await makePng(path.join(listing, file), { w: pw, h: ph, bg: '#20283080' });
+        } else await makePng(path.join(listing, file), { w: pw, h: ph });
+        pictures.push({ file, slot });
+      }
+    }
+    writeJsonAtomic(path.join(listing, 'assets.json'), { pictures, videos: [] });
+    const { id } = createRun(root, { app: 'Sample App', answers: { stores } });
+    const done = spawnSync(process.execPath, [script, '--dir', root, '--run', id], { encoding: 'utf8' });
+    const report = JSON.parse(readFileSync(runPaths(root, id).validation, 'utf8'));
+    const failed = report.files.filter((f) => !f.ok);
+    return { status: done.status, failed, names: failed.map((f) => `${f.kind} ${f.file}`).sort() };
+  }
+
+  const full = { 'play-shot-phone': 2, 'play-shot-tablet-7': 4, 'play-shot-tablet-10': 4, 'play-icon': 1, 'play-feature-graphic': 1 };
+
+  it('passes a full Play listing', async () => {
+    const result = await validate(full);
+    assert.deepEqual(result.failed, []);
+    assert.equal(result.status, 0);
+  });
+
+  it('fails every Play slot, the icon and the feature graphic when there is nothing', async () => {
+    const result = await validate({});
+    assert.equal(result.status, 1);
+    assert.deepEqual(result.names.filter((n) => n.startsWith('slot ')), [
+      'slot play-feature-graphic', 'slot play-icon',
+      'slot play-shot-phone', 'slot play-shot-tablet-10', 'slot play-shot-tablet-7',
+    ]);
+  });
+
+  it('fails a slot under its minimum and one with nothing, on supported devices only', async () => {
+    const short = await validate({ ...full, 'play-shot-tablet-7': 3, 'play-shot-tablet-10': 0 });
+    assert.deepEqual(short.names, ['slot play-shot-tablet-10', 'slot play-shot-tablet-7 in play-shot-tablet-7']);
+    const phoneOnly = await validate({ 'play-shot-phone': 2, 'play-icon': 1, 'play-feature-graphic': 1 }, { play: ['phone'] });
+    assert.deepEqual(phoneOnly.failed, []);
+  });
+
+  it('fails two icons or two feature graphics', async () => {
+    const result = await validate({ ...full, 'play-icon': 2, 'play-feature-graphic': 2 });
+    assert.deepEqual(result.names, ['slot play-feature-graphic', 'slot play-icon']);
+  });
+
+  it('asks for nothing of Play when Play is not in the run', async () => {
+    const result = await validate({}, { stores: ['apple'] });
+    assert.deepEqual(result.names, ['manifest assets.json']);
   });
 });

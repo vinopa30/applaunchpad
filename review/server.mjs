@@ -1,16 +1,19 @@
 // The local review page for one run of one app: its JSON, its media, and the owner's choices.
 // The approval rule is decided here; the page only mirrors it.
-import { createReadStream, existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
+import { createReadStream, readFileSync, realpathSync, statSync } from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { pipeline } from 'node:stream';
 import { readAssets } from '../lib/assets.mjs';
 import { orderedSlots } from '../lib/devices.mjs';
+import { FIELDS, readListing, writeField } from '../lib/listing.mjs';
 import { appPaths, runPaths } from '../lib/paths.mjs';
 import { loadProfile } from '../lib/profile.mjs';
+import { blockedStores } from '../lib/readiness.mjs';
 import { STORES, loadRun, writeJsonAtomic } from '../lib/run-record.mjs';
 import { assertValid } from '../lib/schema.mjs';
-import { entries, limit, preset, slotsFor } from '../lib/specs.mjs';
+import { entries, preset, slotsFor } from '../lib/specs.mjs';
+import { checkField } from '../lib/validate-text.mjs';
 
 export const DEFAULT_PORT = 5230;
 const HOST = '127.0.0.1';
@@ -87,17 +90,6 @@ function mediaFile(store, base, named) {
   return { url: `/media/${url}?v=${Math.round(stats.mtimeMs)}` };
 }
 
-const countText = (store, field, text) => {
-  const count = { characters: [...text].length, bytes: Buffer.byteLength(text), max: null, unit: 'characters' };
-  try {
-    Object.assign(count, limit(store, field));
-  } catch {
-    // a field with no limit in specs.json is only counted
-  }
-  count.over = count.max !== null && count[count.unit] > count.max;
-  return count;
-};
-
 const readinessFile = (paths) => {
   const value = shaped(paths.readiness, (v) => Array.isArray(v?.lines));
   value?.lines.forEach((line) => assertValid('readiness', line));
@@ -111,11 +103,6 @@ function readDecisions(paths, run) {
   if (value.run !== run) throw new Error(`${paths.decisions} belongs to run ${value.run}, not ${run}`);
   return value;
 }
-
-const copyFile = (paths) => path.join(paths.dir, 'copy.json');
-const readCopy = (paths) => shaped(copyFile(paths), (v) => isObject(v) && Object.values(v).every(
-  (fields) => isObject(fields) && Object.values(fields).every((f) => typeof f?.text === 'string'),
-)) ?? {};
 
 function shotGroups({ appDir, profile, stores }) {
   const { listing, store } = appPaths(appDir);
@@ -216,32 +203,28 @@ function iconItems({ appDir, paths, choice }) {
   }];
 }
 
-function copyGroups({ paths, stores }) {
-  const copy = readCopy(paths);
-  return stores.filter((name) => copy[name]).map((name) => {
-    const order = entries('text-limit').filter((e) => e.store === name).map((e) => e.field);
-    const place = (field) => (order.indexOf(field) + 1) || order.length + 1;
-    return {
-      store: name,
-      title: STORE_NAMES[name],
-      items: Object.keys(copy[name]).sort((a, b) => place(a) - place(b)).map((field) => {
-        const { text, why } = copy[name][field];
-        const count = countText(name, field, text);
-        return {
-          id: `copy/${name}/${field}`,
-          kind: 'copy',
-          store: name,
-          field,
-          title: field,
-          why: why ?? '',
-          text,
-          count,
-          problems: [],
-          unusable: count.over ? `the text is over its limit of ${count.max} ${count.unit}` : null,
-        };
-      }),
-    };
-  });
+// Every text field of the run's stores, as the listing folders have it (the first locale).
+function copyGroups({ appDir, profile, stores }) {
+  const listing = readListing(appDir);
+  return stores.map((name) => ({
+    store: name,
+    title: STORE_NAMES[name],
+    items: Object.keys(FIELDS[name]).map((field) => {
+      const text = listing[name][field] ?? '';
+      const { problems, count, max, unit } = checkField(name, field, text, profile);
+      return {
+        id: `copy/${name}/${field}`,
+        kind: 'copy',
+        store: name,
+        field,
+        title: field,
+        text,
+        count: { count, max, unit },
+        problems,
+        unusable: problems.length > 0 ? problems.join('; ') : null,
+      };
+    }),
+  }));
 }
 
 function formGroups({ paths, stores }) {
@@ -286,8 +269,10 @@ export function reviewState(appDir, runId) {
     { id: 'hand', title: 'Hand steps', groups: [], lines: readiness.lines.filter((l) => l.level === 'NEEDS_OWNER') },
   ];
 
-  const blockers = new Map(stores.map((name) => [
-    name, readiness.lines.filter((l) => l.level === 'BLOCKER' && l.store === name).map((l) => l.text).join(' '),
+  // which stores are blocked is readiness's rule; a line that names no store is a reason for each
+  const blockers = new Map(blockedStores(readiness.lines, stores).map((name) => [
+    name, readiness.lines.filter((l) => l.level === 'BLOCKER' && (l.store === name || l.store === null))
+      .map((l) => l.text).join(' '),
   ]));
   const items = sections.flatMap((s) => s.groups.flatMap((g) => g.items));
   for (const item of items) {
@@ -356,35 +341,21 @@ function chooseIcon(appDir, runId, { id }) {
   });
 }
 
-// lib/validate-text.mjs is another step's; until it is there the counts are the only verdict.
-async function textVerdict(appDir, store, field, text) {
-  const file = new URL('../lib/validate-text.mjs', import.meta.url);
-  if (!existsSync(file)) return null;
-  try {
-    const { checkText } = await import(file);
-    return (await checkText?.(store, field, text, { profile: loadProfile(appDir) })) ?? null;
-  } catch (err) {
-    return { ok: false, problems: [`the text checker failed: ${err.message}`] };
-  }
-}
-
-async function editCopy(appDir, runId, { store, field, text }) {
+// The edit is filed whether or not it passes; one that fails is shown with its problems and cannot be ok.
+function editCopy(appDir, runId, { store, field, text }) {
   if (typeof text !== 'string') throw new Refused(400, 'the text is missing');
   const id = `copy/${store}/${field}`;
   const item = shownItem(reviewState(appDir, runId), id);
   if (item.blockedBy) throw new Refused(409, `${STORE_NAMES[item.store]} is blocked: ${item.blockedBy}`);
   if (text !== item.text) {
-    const paths = runPaths(appDir, runId);
-    const copy = readCopy(paths);
-    copy[store][field].text = text;
     // the decision goes first: a crash between the two must not leave new text marked ok
     writeDecisions(appDir, runId, (decisions) => {
       delete decisions.items[id];
       decisions.approvedAt = null;
     });
-    writeJsonAtomic(copyFile(paths), copy);
+    writeField(appDir, store, field, text);
   }
-  return { count: countText(store, field, text), verdict: await textVerdict(appDir, store, field, text) };
+  return { verdict: checkField(store, field, text, loadProfile(appDir)) };
 }
 
 function approve(appDir, runId) {

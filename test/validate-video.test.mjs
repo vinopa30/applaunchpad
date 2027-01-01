@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { checkVideo, loudness, probe } from '../lib/validate-video.mjs';
 import { createRun, writeJsonAtomic } from '../lib/run-record.mjs';
 import { appPaths, runPaths } from '../lib/paths.mjs';
-import { preset, slotsFor } from '../lib/specs.mjs';
+import { entry, preset, slotsFor } from '../lib/specs.mjs';
 import { makePng, tmpDir } from './helpers.mjs';
 
 const dir = tmpDir();
@@ -161,6 +161,15 @@ describe('sl-validate', () => {
       await makePng(path.join(listing, file), { w, h });
       manifest.pictures.push({ file, slot: slot.id });
     }
+    // a Play run also needs its icon and feature graphic
+    if (pictures > 0 && stores.includes('play')) {
+      for (const [id, extra] of [['play-icon', { bg: '#20283080' }], ['play-feature-graphic', {}]]) {
+        const [iw, ih] = entry(id).size.split('x').map(Number);
+        const file = `android/en-US/${id}.png`;
+        await makePng(path.join(listing, file), { w: iw, h: ih, ...extra });
+        manifest.pictures.push({ file, slot: id });
+      }
+    }
     mkdirSync(path.join(listing, 'videos'), { recursive: true });
     copyFileSync(at('good.mp4'), path.join(listing, 'videos/preview.mp4'));
     manifest.videos.push({ file: 'videos/preview.mp4', preset: 'preview-phone' });
@@ -178,7 +187,7 @@ describe('sl-validate', () => {
     assert.deepEqual(Object.keys(report), ['run', 'checkedAt', 'files', 'ok']);
     assert.equal(report.run, id);
     assert.equal(report.ok, true);
-    assert.deepEqual(report.files.filter((f) => f.kind !== 'slot').map((f) => f.kind), ['picture', 'picture', 'video']);
+    assert.deepEqual(report.files.filter((f) => f.kind !== 'slot').map((f) => f.kind), ['picture', 'picture', 'picture', 'picture', 'video']);
     assert.equal(JSON.parse(done.stdout).ok, true);
   });
 

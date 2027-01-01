@@ -82,7 +82,8 @@ test('slotsFor refuses an unknown store, device or orientation by name', () => {
 
 test('limit says the unit, and Apple keywords are bytes', () => {
   assert.deepEqual(limit('apple', 'keywords'), { max: 100, unit: 'bytes' });
-  assert.deepEqual(limit('apple', 'name'), { max: 30, unit: 'characters' });
+  assert.deepEqual(limit('apple', 'name'), { max: 30, unit: 'characters', min: 2 });
+  assert.deepEqual(limit('apple', 'subtitle'), { max: 30, unit: 'characters' });
   for (const field of ['subtitle', 'promotionalText', 'description', 'whatsNew']) {
     assert.equal(limit('apple', field).unit, 'characters', field);
   }

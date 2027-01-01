@@ -71,10 +71,21 @@ test('every field round-trips, with blank lines and non-ASCII text', () => {
       }
     }
   }
-  assert.equal(tree(dir)['play/en-US/title.txt'], '\n');
-  writeField(dir, 'play', 'title', 'Sample App');
-  assert.equal(tree(dir)['play/en-US/title.txt'], 'Sample App\n');
+  assert.equal(tree(dir)['play/en-US/title.txt'], '');
+  assert.equal(tree(dir)['apple/metadata/en-US/name.txt'], '\n');
   assert.ok(Object.keys(tree(dir)).every((file) => file.endsWith('.txt')), 'no temporary file is left');
+});
+
+// supply sends a Play file as it is, so a newline would count against the limit; deliver strips one
+test('Play files hold the text alone, Apple files one newline after it', () => {
+  const dir = app();
+  writeField(dir, 'play', 'title', 'a'.repeat(30));
+  writeField(dir, 'apple', 'name', 'Sample App');
+  assert.equal(tree(dir)['play/en-US/title.txt'], 'a'.repeat(30));
+  assert.equal(tree(dir)['apple/metadata/en-US/name.txt'], 'Sample App\n');
+  // a newline someone else put in a Play file would be sent, so it is read
+  writeFileSync(path.join(dir, 'store/listing/play/en-US/title.txt'), 'Sample App\n');
+  assert.equal(readField(dir, 'play', 'title'), 'Sample App\n');
 });
 
 test('a whole listing round-trips, by locale, and a missing field reads as null', () => {

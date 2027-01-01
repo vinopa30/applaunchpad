@@ -90,7 +90,6 @@ async function validateRun(appDir, id) {
     const { store, device } = entry(slotId);
     return slotsFor(store, device, profile.orientation).find((s) => s.id === slotId);
   };
-  const onlyOne = (members) => (members.length > 1 ? [`${members.length} pictures, there can be only one`] : []);
 
   for (const line of manifest.pictures) {
     const full = locate(line, 'picture');
@@ -106,8 +105,9 @@ async function validateRun(appDir, id) {
       continue;
     }
     add(line.file, 'picture', (await checkImage(full, rules)).problems);
+    // the single images are counted over the whole listing, below
     const count = SINGLE_IMAGES.includes(line.slot)
-      ? onlyOne
+      ? null
       : (members) => checkSlotCount(slot(line.slot), members).problems;
     group(line.slot, full, line, count);
   }
@@ -135,14 +135,23 @@ async function validateRun(appDir, id) {
     if (count) add(where, 'slot', count(members));
   }
 
-  // a slot the store insists on, for a device the app runs on, with nothing in it at all
+  // a slot with nothing in it has no group, so its minimum is asked for here: every slot of every
+  // device the app runs on, whether or not the store insists on that one slot
   for (const store of stores) {
     for (const device of profile.devices[store]) {
       for (const needed of slotsFor(store, device, profile.orientation)) {
-        if (needed.required && ![...groups.values()].some((g) => g.key === needed.id)) {
+        if (![...groups.values()].some((g) => g.key === needed.id)) {
           add(needed.id, 'slot', checkSlotCount(needed, []).problems);
         }
       }
+    }
+  }
+
+  // Play takes exactly one of each; a run without Play need not have any
+  for (const name of SINGLE_IMAGES) {
+    const n = manifest.pictures.filter((line) => line?.slot === name).length;
+    if (n > 1 || (n === 0 && stores.includes('play'))) {
+      add(name, 'slot', [`${n} pictures listed, there must be exactly one`]);
     }
   }
 

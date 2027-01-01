@@ -154,6 +154,16 @@ test('a banned word in the listing text blocks, and old store facts are named', 
   assert.equal(line(lines, 'specs.stale').level, 'NEEDS_OWNER');
 });
 
+test('a banned word in the private note to the reviewer does not block', () => {
+  const dir = sample('phone');
+  const notes = path.join(appPaths(dir).listing, 'apple', 'metadata', 'review_information');
+  mkdirSync(notes, { recursive: true });
+  writeFileSync(path.join(notes, 'notes.txt'), 'This app is not related to Zorbling.\n');
+  const run = createRun(dir, { app: 'Sample App', today: TODAY });
+  const { lines } = runReadiness(dir, run.id, { today: TODAY });
+  assert.equal(line(lines, 'lookalike').level, 'OK');
+});
+
 test('an app that is not a sample is not checked against any store', () => {
   const dir = sample('phone', (p) => { delete p.sample; });
   const state = storeState(dir, loadProfile(dir));

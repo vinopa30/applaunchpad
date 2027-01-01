@@ -127,6 +127,13 @@ test('wasted spaces and words from the name are reported, not failed', () => {
   assert.deepEqual(checkField('apple', 'keywords', 'shapes,calm', profile()).notes, []);
 });
 
+test('review notes are private: no "for kids" or banned-word rule, but the limit holds', () => {
+  const note = 'Made for kids? No. It is not like Blockcraft.';
+  assert.deepEqual(checkField('apple', 'reviewNotes', note, profile()).problems, []);
+  assert.equal(checkField('apple', 'description', note, profile()).ok, false);
+  assert.equal(checkField('apple', 'reviewNotes', 'for kids '.repeat(500), profile()).problems.length, 1);
+});
+
 test('no price rule applies to store text', () => {
   assert.equal(checkField('apple', 'description', 'Only $2.99 today.', profile()).ok, true);
 });

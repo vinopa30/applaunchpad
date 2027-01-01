@@ -149,6 +149,25 @@ test('video shorter than 30 seconds in total, or without seconds, is refused', (
   one(problems([...good(), master('m', { seconds: undefined })]), 'm', /seconds/);
 });
 
+test('without requireVideo a stills-only list passes, and videos are still held to 30 seconds', () => {
+  const check0 = (entries) => check(expanded(entries), { profile: PHONE, scenes, requireVideo: false }).problems;
+  assert.deepEqual(check0([shot('bed'), icon('art')]), []);
+  assert.match(check0([shot('bed'), video('clip', { seconds: 12 })])[0], /12 seconds.*30/);
+  assert.match(problems([shot('bed')])[0], /0 seconds.*30/);
+});
+
+test('sl-shotlist --no-video expands and checks a stills-only draft', () => {
+  const { dir, id } = setup();
+  const file = path.join(tmpDir(), 'draft.json');
+  const run = (...args) => spawnSync(process.execPath, [CLI, ...args, '--dir', dir], { encoding: 'utf8' });
+  writeFileSync(file, JSON.stringify(draft([shot('bed')], id)));
+  assert.equal(run('expand', '--draft', file).status, 1);
+  const made = run('expand', '--draft', file, '--no-video');
+  assert.equal(made.status, 0, made.stderr);
+  assert.equal(run('check', '--no-video').status, 0);
+  assert.equal(run('check').status, 1);
+});
+
 test('ids must be unique and usable as file names', () => {
   one(problems([...good(), shot('bed')]), 'bed', /twice/);
   one(problems([...good(), shot('Bed')]), 'Bed', /twice/);
