@@ -1,50 +1,636 @@
 {
   "schema": 1,
   "entries": [
-    {"id": "apple-shot-iphone-large", "store": "apple", "kind": "screenshot-slot", "device": "phone", "size": "1320x2868", "min": 1, "max": 10, "required": true, "formats": ["png", "jpeg"], "alpha": false, "label": "iPhone with Dynamic Island, large display", "alsoAccepted": ["1260x2736", "1290x2796"], "note": "Required when the app runs on iPhone, unless the Face ID large display sizes (1284x2778 or 1242x2688) are given instead.", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications", "checkedOn": "2027-01-01"},
-    {"id": "apple-shot-iphone-medium", "store": "apple", "kind": "screenshot-slot", "device": "phone", "size": "1206x2622", "min": 1, "max": 10, "required": true, "formats": ["png", "jpeg"], "alpha": false, "label": "iPhone with Dynamic Island, medium display", "alsoAccepted": ["1179x2556"], "note": "Listed under required device sizes.", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications", "checkedOn": "2027-01-01"},
-    {"id": "apple-shot-ipad-13", "store": "apple", "kind": "screenshot-slot", "device": "tablet", "size": "2064x2752", "min": 1, "max": 10, "required": true, "formats": ["png", "jpeg"], "alpha": false, "label": "iPad 13-inch display", "alsoAccepted": ["2048x2732"], "note": "Required when the app runs on iPad.", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications", "checkedOn": "2027-01-01"},
-    {"id": "play-shot-phone", "store": "play", "kind": "screenshot-slot", "device": "phone", "size": "1080x1920", "min": 2, "max": 8, "required": false, "formats": ["png", "jpeg"], "alpha": false, "label": "Phone", "maxMB": 8, "minSidePx": 320, "maxSidePx": 3840, "maxSideRatio": 2.3, "note": "No single device type is required: a listing needs at least two screenshots across device types.", "source": "https://support.google.com/googleplay/android-developer/answer/9866151", "checkedOn": "2027-01-01"},
-    {"id": "play-shot-tablet-7", "store": "play", "kind": "screenshot-slot", "device": "tablet", "size": "1440x2560", "min": 4, "max": 8, "required": false, "formats": ["png", "jpeg"], "alpha": false, "label": "7-inch tablet", "minSidePx": 1080, "maxSidePx": 7680, "aspect": "16:9", "note": "The minimum of 4 is for large screens. No single device type is required to publish.", "source": "https://support.google.com/googleplay/android-developer/answer/9866151", "checkedOn": "2027-01-01"},
-    {"id": "play-shot-tablet-10", "store": "play", "kind": "screenshot-slot", "device": "tablet", "size": "1440x2560", "min": 4, "max": 8, "required": false, "formats": ["png", "jpeg"], "alpha": false, "label": "10-inch tablet", "minSidePx": 1080, "maxSidePx": 7680, "aspect": "16:9", "note": "The minimum of 4 is for large screens. No single device type is required to publish.", "source": "https://support.google.com/googleplay/android-developer/answer/9866151", "checkedOn": "2027-01-01"},
-    {"id": "apple-scaled-iphone-faceid-large", "store": "apple", "kind": "screenshot-scaled", "device": "phone", "label": "iPhone with Face ID, large display", "from": "apple-shot-iphone-large", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications", "checkedOn": "2027-01-01"},
-    {"id": "apple-scaled-iphone-faceid-medium", "store": "apple", "kind": "screenshot-scaled", "device": "phone", "label": "iPhone with Face ID, medium display", "from": "apple-shot-iphone-medium", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications", "checkedOn": "2027-01-01"},
-    {"id": "apple-scaled-iphone-home-large", "store": "apple", "kind": "screenshot-scaled", "device": "phone", "label": "iPhone with Home button, large display", "from": "apple-scaled-iphone-faceid-medium", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications", "checkedOn": "2027-01-01"},
-    {"id": "apple-scaled-iphone-home-medium", "store": "apple", "kind": "screenshot-scaled", "device": "phone", "label": "iPhone with Home button, medium display", "from": "apple-scaled-iphone-home-large", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications", "checkedOn": "2027-01-01"},
-    {"id": "apple-scaled-iphone-4in", "store": "apple", "kind": "screenshot-scaled", "device": "phone", "label": "iPhone with Home button, 4-inch", "from": "apple-scaled-iphone-home-medium", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications", "checkedOn": "2027-01-01"},
-    {"id": "apple-scaled-iphone-3-5in", "store": "apple", "kind": "screenshot-scaled", "device": "phone", "label": "iPhone with Home button, 3.5-inch", "from": "apple-scaled-iphone-4in", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications", "checkedOn": "2027-01-01"},
-    {"id": "apple-scaled-ipad-12-9", "store": "apple", "kind": "screenshot-scaled", "device": "tablet", "label": "iPad 12.9-inch", "from": "apple-shot-ipad-13", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications", "checkedOn": "2027-01-01"},
-    {"id": "apple-scaled-ipad-11", "store": "apple", "kind": "screenshot-scaled", "device": "tablet", "label": "iPad 11-inch", "from": "apple-shot-ipad-13", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications", "checkedOn": "2027-01-01"},
-    {"id": "apple-scaled-ipad-10-5", "store": "apple", "kind": "screenshot-scaled", "device": "tablet", "label": "iPad 10.5-inch", "from": "apple-scaled-ipad-12-9", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications", "checkedOn": "2027-01-01"},
-    {"id": "apple-scaled-ipad-9-7", "store": "apple", "kind": "screenshot-scaled", "device": "tablet", "label": "iPad 9.7-inch", "from": "apple-scaled-ipad-10-5", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications", "checkedOn": "2027-01-01"},
-    {"id": "apple-preview-encoding", "store": "apple", "kind": "encoding", "containers": ["mp4", "mov", "m4v"], "videoCodec": "h264", "profile": "high", "maxLevel": "4.0", "progressive": true, "minVideoMbps": 10, "maxVideoMbps": 12, "maxFps": 30, "audioCodec": "aac", "audioKbps": 256, "audioChannels": 2, "audioSampleRates": [44100, 48000], "maxMB": 500, "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications", "checkedOn": "2027-01-01"},
-    {"id": "apple-preview-phone", "store": "apple", "kind": "preset", "name": "preview-phone", "device": "phone", "label": "iPhone previews, Dynamic Island and Face ID classes", "sizes": {"portrait": "886x1920", "landscape": "1920x886"}, "minSeconds": 15, "maxSeconds": 30, "fps": 30, "encoding": "apple-preview-encoding", "maxPerSize": 3, "posterFrameSeconds": 5, "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications", "checkedOn": "2027-01-01"},
-    {"id": "apple-preview-tablet", "store": "apple", "kind": "preset", "name": "preview-tablet", "device": "tablet", "label": "iPad 13-inch previews", "sizes": {"portrait": "1200x1600", "landscape": "1600x1200"}, "minSeconds": 15, "maxSeconds": 30, "fps": 30, "encoding": "apple-preview-encoding", "maxPerSize": 3, "posterFrameSeconds": 5, "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications", "checkedOn": "2027-01-01"},
-    {"id": "house-encoding", "store": "ours", "kind": "encoding", "ours": true, "containers": ["mp4"], "videoCodec": "h264", "profile": "high", "maxLevel": "4.0", "progressive": true, "minVideoMbps": 10, "maxVideoMbps": 12, "maxFps": 30, "audioCodec": "aac", "audioKbps": 256, "audioChannels": 2, "audioSampleRates": [48000], "source": "house value: the same settings as an App Store preview, so one renderer setting serves every cut", "checkedOn": "2027-01-01"},
-    {"id": "house-promo-wide", "store": "ours", "kind": "preset", "ours": true, "name": "promo-wide", "size": "1920x1080", "minSeconds": 15, "maxSeconds": 30, "targetSeconds": 30, "gameplayBySeconds": 10, "fps": 30, "encoding": "house-encoding", "source": "house value: the 30-second wide promo; Play autoplays only the first 30 seconds and asks for the real app within the first 10", "checkedOn": "2027-01-01"},
-    {"id": "house-master-9x16", "store": "ours", "kind": "preset", "ours": true, "name": "master-9x16", "size": "1080x1920", "minSeconds": 5, "maxSeconds": 60, "fps": 30, "encoding": "house-encoding", "source": "house value: interface-off master rendered in its own shape; the length window is our choice", "checkedOn": "2027-01-01"},
-    {"id": "house-master-1x1", "store": "ours", "kind": "preset", "ours": true, "name": "master-1x1", "size": "1080x1080", "minSeconds": 5, "maxSeconds": 60, "fps": 30, "encoding": "house-encoding", "source": "house value: interface-off master rendered in its own shape; the length window is our choice", "checkedOn": "2027-01-01"},
-    {"id": "house-master-16x9", "store": "ours", "kind": "preset", "ours": true, "name": "master-16x9", "size": "1920x1080", "minSeconds": 5, "maxSeconds": 60, "fps": 30, "encoding": "house-encoding", "source": "house value: interface-off master rendered in its own shape; the length window is our choice", "checkedOn": "2027-01-01"},
-    {"id": "house-master-4x5", "store": "ours", "kind": "preset", "ours": true, "name": "master-4x5", "size": "1080x1350", "minSeconds": 5, "maxSeconds": 60, "fps": 30, "encoding": "house-encoding", "source": "house value: interface-off master rendered in its own shape; the length window is our choice", "checkedOn": "2027-01-01"},
-    {"id": "house-loudness", "store": "ours", "kind": "loudness", "ours": true, "integratedLufs": -14, "toleranceLu": 1, "maxTruePeakDbtp": -1, "source": "house value: one target for every cut with sound, at the level common video sites play back; neither store page states one", "checkedOn": "2027-01-01"},
-    {"id": "apple-text-name", "store": "apple", "kind": "text-limit", "field": "name", "max": 30, "unit": "characters", "min": 2, "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-information", "checkedOn": "2027-01-01"},
-    {"id": "apple-text-subtitle", "store": "apple", "kind": "text-limit", "field": "subtitle", "max": 30, "unit": "characters", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-information", "checkedOn": "2027-01-01"},
-    {"id": "apple-text-keywords", "store": "apple", "kind": "text-limit", "field": "keywords", "max": 100, "unit": "bytes", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information", "checkedOn": "2027-01-01"},
-    {"id": "apple-text-promotionalText", "store": "apple", "kind": "text-limit", "field": "promotionalText", "max": 170, "unit": "characters", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information", "checkedOn": "2027-01-01"},
-    {"id": "apple-text-description", "store": "apple", "kind": "text-limit", "field": "description", "max": 4000, "unit": "characters", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information", "checkedOn": "2027-01-01"},
-    {"id": "apple-text-whatsNew", "store": "apple", "kind": "text-limit", "field": "whatsNew", "max": 4000, "unit": "characters", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information", "checkedOn": "2027-01-01"},
-    {"id": "apple-text-reviewNotes", "store": "apple", "kind": "text-limit", "field": "reviewNotes", "max": 4000, "unit": "bytes", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information", "checkedOn": "2027-01-01"},
-    {"id": "play-text-title", "store": "play", "kind": "text-limit", "field": "title", "max": 30, "unit": "characters", "source": "https://support.google.com/googleplay/android-developer/answer/9859152", "checkedOn": "2027-01-01"},
-    {"id": "play-text-shortDescription", "store": "play", "kind": "text-limit", "field": "shortDescription", "max": 80, "unit": "characters", "source": "https://support.google.com/googleplay/android-developer/answer/9859152", "checkedOn": "2027-01-01"},
-    {"id": "play-text-fullDescription", "store": "play", "kind": "text-limit", "field": "fullDescription", "max": 4000, "unit": "characters", "source": "https://support.google.com/googleplay/android-developer/answer/9859152", "checkedOn": "2027-01-01"},
-    {"id": "play-icon", "store": "play", "kind": "image", "size": "512x512", "formats": ["png"], "alpha": true, "bitDepth": 32, "maxKB": 1024, "source": "https://support.google.com/googleplay/android-developer/answer/9866151", "checkedOn": "2027-01-01"},
-    {"id": "play-feature-graphic", "store": "play", "kind": "image", "size": "1024x500", "formats": ["png", "jpeg"], "alpha": false, "source": "https://support.google.com/googleplay/android-developer/answer/9866151", "checkedOn": "2027-01-01"},
-    {"id": "play-preview-video", "store": "play", "kind": "video-link", "host": "youtube", "visibility": ["public", "unlisted"], "adsAllowed": false, "autoplaySeconds": 30, "coreWithinSeconds": 10, "source": "https://support.google.com/googleplay/android-developer/answer/9866151", "checkedOn": "2027-01-01"},
-    {"id": "play-games-recommendation", "store": "play", "kind": "recommendation", "minScreenshots": 3, "size": "1080x1920", "note": "A game needs this many screenshots of at least this size, landscape or portrait, to be shown in large recommendation formats.", "source": "https://support.google.com/googleplay/android-developer/answer/9866151", "checkedOn": "2027-01-01"},
-    {"id": "play-bundle-size", "store": "play", "kind": "size-limit", "measure": "compressed download size", "baseModuleMaxMB": 500, "featureModuleMaxMB": 500, "assetPackMaxGB": 1.5, "installTimeTotalMaxGB": 4, "onDemandTotalMaxGB": 30, "appTotalMaxGB": 34, "mobileDataWarningMB": 200, "source": "https://support.google.com/googleplay/android-developer/answer/9859372", "checkedOn": "2027-01-01"},
-    {"id": "play-tablet-only-listing", "store": "play", "kind": "unconfirmed", "question": "Can Play limit an app and its listing to tablets only? Not re-checked; the listing assets page does not answer it.", "source": "https://support.google.com/googleplay/android-developer/answer/9866151", "checkedOn": null},
-    {"id": "apple-ipad-only-bought-on-iphone", "store": "apple", "kind": "unconfirmed", "question": "Can an iPad-only app be bought or downloaded from an iPhone? Not re-checked against a page that answers it.", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-information", "checkedOn": null},
-    {"id": "apple-device-support-removal", "store": "apple", "kind": "unconfirmed", "question": "Does Apple let a released app remove support for a device it supported before? Not re-checked against a page that answers it.", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-information", "checkedOn": null},
-    {"id": "apple-foldable-iphone-sizes", "store": "apple", "kind": "unconfirmed", "outerSize": "1398x2034", "innerSize": "2007x2853", "question": "Are the two foldable iPhone sizes due April 2027 settled, and should they be shot now? The page read on 2027-01-01 names them (iPhone Duo, required from April 2027 for apps built with the iOS 27.1 SDK or later); they are not yet slots here.", "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications", "checkedOn": null}
+    {
+      "id": "apple-shot-iphone-large",
+      "store": "apple",
+      "kind": "screenshot-slot",
+      "device": "phone",
+      "size": "1320x2868",
+      "min": 1,
+      "max": 10,
+      "required": true,
+      "formats": [
+        "png",
+        "jpeg"
+      ],
+      "alpha": false,
+      "label": "iPhone with Dynamic Island, large display",
+      "alsoAccepted": [
+        "1260x2736",
+        "1290x2796"
+      ],
+      "note": "Required when the app runs on iPhone, unless the Face ID large display sizes (1284x2778 or 1242x2688) are given instead.",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-shot-iphone-medium",
+      "store": "apple",
+      "kind": "screenshot-slot",
+      "device": "phone",
+      "size": "1206x2622",
+      "min": 1,
+      "max": 10,
+      "required": true,
+      "formats": [
+        "png",
+        "jpeg"
+      ],
+      "alpha": false,
+      "label": "iPhone with Dynamic Island, medium display",
+      "alsoAccepted": [
+        "1179x2556"
+      ],
+      "note": "Listed under required device sizes.",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-shot-ipad-13",
+      "store": "apple",
+      "kind": "screenshot-slot",
+      "device": "tablet",
+      "size": "2064x2752",
+      "min": 1,
+      "max": 10,
+      "required": true,
+      "formats": [
+        "png",
+        "jpeg"
+      ],
+      "alpha": false,
+      "label": "iPad 13-inch display",
+      "alsoAccepted": [
+        "2048x2732"
+      ],
+      "note": "Required when the app runs on iPad.",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-shot-phone",
+      "store": "play",
+      "kind": "screenshot-slot",
+      "device": "phone",
+      "size": "1080x1920",
+      "min": 2,
+      "max": 8,
+      "required": false,
+      "formats": [
+        "png",
+        "jpeg"
+      ],
+      "alpha": false,
+      "label": "Phone",
+      "maxMB": 8,
+      "minSidePx": 320,
+      "maxSidePx": 3840,
+      "maxSideRatio": 2.3,
+      "note": "No single device type is required: a listing needs at least two screenshots across device types.",
+      "source": "https://support.google.com/googleplay/android-developer/answer/9866151",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-shot-tablet-7",
+      "store": "play",
+      "kind": "screenshot-slot",
+      "device": "tablet",
+      "size": "1440x2560",
+      "min": 4,
+      "max": 8,
+      "required": false,
+      "formats": [
+        "png",
+        "jpeg"
+      ],
+      "alpha": false,
+      "label": "7-inch tablet",
+      "minSidePx": 1080,
+      "maxSidePx": 7680,
+      "aspect": "16:9",
+      "note": "The minimum of 4 is for large screens. No single device type is required to publish.",
+      "source": "https://support.google.com/googleplay/android-developer/answer/9866151",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-shot-tablet-10",
+      "store": "play",
+      "kind": "screenshot-slot",
+      "device": "tablet",
+      "size": "1440x2560",
+      "min": 4,
+      "max": 8,
+      "required": false,
+      "formats": [
+        "png",
+        "jpeg"
+      ],
+      "alpha": false,
+      "label": "10-inch tablet",
+      "minSidePx": 1080,
+      "maxSidePx": 7680,
+      "aspect": "16:9",
+      "note": "The minimum of 4 is for large screens. No single device type is required to publish.",
+      "source": "https://support.google.com/googleplay/android-developer/answer/9866151",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-scaled-iphone-faceid-large",
+      "store": "apple",
+      "kind": "screenshot-scaled",
+      "device": "phone",
+      "label": "iPhone with Face ID, large display",
+      "from": "apple-shot-iphone-large",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-scaled-iphone-faceid-medium",
+      "store": "apple",
+      "kind": "screenshot-scaled",
+      "device": "phone",
+      "label": "iPhone with Face ID, medium display",
+      "from": "apple-shot-iphone-medium",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-scaled-iphone-home-large",
+      "store": "apple",
+      "kind": "screenshot-scaled",
+      "device": "phone",
+      "label": "iPhone with Home button, large display",
+      "from": "apple-scaled-iphone-faceid-medium",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-scaled-iphone-home-medium",
+      "store": "apple",
+      "kind": "screenshot-scaled",
+      "device": "phone",
+      "label": "iPhone with Home button, medium display",
+      "from": "apple-scaled-iphone-home-large",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-scaled-iphone-4in",
+      "store": "apple",
+      "kind": "screenshot-scaled",
+      "device": "phone",
+      "label": "iPhone with Home button, 4-inch",
+      "from": "apple-scaled-iphone-home-medium",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-scaled-iphone-3-5in",
+      "store": "apple",
+      "kind": "screenshot-scaled",
+      "device": "phone",
+      "label": "iPhone with Home button, 3.5-inch",
+      "from": "apple-scaled-iphone-4in",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-scaled-ipad-12-9",
+      "store": "apple",
+      "kind": "screenshot-scaled",
+      "device": "tablet",
+      "label": "iPad 12.9-inch",
+      "from": "apple-shot-ipad-13",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-scaled-ipad-11",
+      "store": "apple",
+      "kind": "screenshot-scaled",
+      "device": "tablet",
+      "label": "iPad 11-inch",
+      "from": "apple-shot-ipad-13",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-scaled-ipad-10-5",
+      "store": "apple",
+      "kind": "screenshot-scaled",
+      "device": "tablet",
+      "label": "iPad 10.5-inch",
+      "from": "apple-scaled-ipad-12-9",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-scaled-ipad-9-7",
+      "store": "apple",
+      "kind": "screenshot-scaled",
+      "device": "tablet",
+      "label": "iPad 9.7-inch",
+      "from": "apple-scaled-ipad-10-5",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-preview-encoding",
+      "store": "apple",
+      "kind": "encoding",
+      "containers": [
+        "mp4",
+        "mov",
+        "m4v"
+      ],
+      "videoCodec": "h264",
+      "profile": "high",
+      "maxLevel": "4.0",
+      "progressive": true,
+      "minVideoMbps": 10,
+      "maxVideoMbps": 12,
+      "maxFps": 30,
+      "audioCodec": "aac",
+      "audioKbps": 256,
+      "audioChannels": 2,
+      "audioSampleRates": [
+        44100,
+        48000
+      ],
+      "maxMB": 500,
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-preview-phone",
+      "store": "apple",
+      "kind": "preset",
+      "name": "preview-phone",
+      "device": "phone",
+      "label": "iPhone previews, Dynamic Island and Face ID classes",
+      "sizes": {
+        "portrait": "886x1920",
+        "landscape": "1920x886"
+      },
+      "minSeconds": 15,
+      "maxSeconds": 30,
+      "fps": 30,
+      "encoding": "apple-preview-encoding",
+      "maxPerSize": 3,
+      "posterFrameSeconds": 5,
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-preview-tablet",
+      "store": "apple",
+      "kind": "preset",
+      "name": "preview-tablet",
+      "device": "tablet",
+      "label": "iPad 13-inch previews",
+      "sizes": {
+        "portrait": "1200x1600",
+        "landscape": "1600x1200"
+      },
+      "minSeconds": 15,
+      "maxSeconds": 30,
+      "fps": 30,
+      "encoding": "apple-preview-encoding",
+      "maxPerSize": 3,
+      "posterFrameSeconds": 5,
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "house-encoding",
+      "store": "ours",
+      "kind": "encoding",
+      "ours": true,
+      "containers": [
+        "mp4"
+      ],
+      "videoCodec": "h264",
+      "profile": "high",
+      "maxLevel": "4.0",
+      "progressive": true,
+      "minVideoMbps": 10,
+      "maxVideoMbps": 12,
+      "maxFps": 30,
+      "audioCodec": "aac",
+      "audioKbps": 256,
+      "audioChannels": 2,
+      "audioSampleRates": [
+        48000
+      ],
+      "source": "house value: the same settings as an App Store preview, so one renderer setting serves every cut",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "house-promo-wide",
+      "store": "ours",
+      "kind": "preset",
+      "ours": true,
+      "name": "promo-wide",
+      "size": "1920x1080",
+      "minSeconds": 15,
+      "maxSeconds": 30,
+      "targetSeconds": 30,
+      "gameplayBySeconds": 10,
+      "fps": 30,
+      "encoding": "house-encoding",
+      "source": "house value: the 30-second wide promo; Play autoplays only the first 30 seconds and asks for the real app within the first 10",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "house-master-9x16",
+      "store": "ours",
+      "kind": "preset",
+      "ours": true,
+      "name": "master-9x16",
+      "size": "1080x1920",
+      "minSeconds": 5,
+      "maxSeconds": 60,
+      "fps": 30,
+      "encoding": "house-encoding",
+      "source": "house value: interface-off master rendered in its own shape; the length window is our choice",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "house-master-1x1",
+      "store": "ours",
+      "kind": "preset",
+      "ours": true,
+      "name": "master-1x1",
+      "size": "1080x1080",
+      "minSeconds": 5,
+      "maxSeconds": 60,
+      "fps": 30,
+      "encoding": "house-encoding",
+      "source": "house value: interface-off master rendered in its own shape; the length window is our choice",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "house-master-16x9",
+      "store": "ours",
+      "kind": "preset",
+      "ours": true,
+      "name": "master-16x9",
+      "size": "1920x1080",
+      "minSeconds": 5,
+      "maxSeconds": 60,
+      "fps": 30,
+      "encoding": "house-encoding",
+      "source": "house value: interface-off master rendered in its own shape; the length window is our choice",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "house-master-4x5",
+      "store": "ours",
+      "kind": "preset",
+      "ours": true,
+      "name": "master-4x5",
+      "size": "1080x1350",
+      "minSeconds": 5,
+      "maxSeconds": 60,
+      "fps": 30,
+      "encoding": "house-encoding",
+      "source": "house value: interface-off master rendered in its own shape; the length window is our choice",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "house-loudness",
+      "store": "ours",
+      "kind": "loudness",
+      "ours": true,
+      "integratedLufs": -14,
+      "toleranceLu": 1,
+      "maxTruePeakDbtp": -1,
+      "source": "house value: one target for every cut with sound, at the level common video sites play back; neither store page states one",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-text-name",
+      "store": "apple",
+      "kind": "text-limit",
+      "field": "name",
+      "max": 30,
+      "unit": "characters",
+      "min": 2,
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-information",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-text-subtitle",
+      "store": "apple",
+      "kind": "text-limit",
+      "field": "subtitle",
+      "max": 30,
+      "unit": "characters",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-information",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-text-keywords",
+      "store": "apple",
+      "kind": "text-limit",
+      "field": "keywords",
+      "max": 100,
+      "unit": "bytes",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-text-promotionalText",
+      "store": "apple",
+      "kind": "text-limit",
+      "field": "promotionalText",
+      "max": 170,
+      "unit": "characters",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-text-description",
+      "store": "apple",
+      "kind": "text-limit",
+      "field": "description",
+      "max": 4000,
+      "unit": "characters",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-text-whatsNew",
+      "store": "apple",
+      "kind": "text-limit",
+      "field": "whatsNew",
+      "max": 4000,
+      "unit": "characters",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-text-reviewNotes",
+      "store": "apple",
+      "kind": "text-limit",
+      "field": "reviewNotes",
+      "max": 4000,
+      "unit": "bytes",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-text-title",
+      "store": "play",
+      "kind": "text-limit",
+      "field": "title",
+      "max": 30,
+      "unit": "characters",
+      "source": "https://support.google.com/googleplay/android-developer/answer/9859152",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-text-shortDescription",
+      "store": "play",
+      "kind": "text-limit",
+      "field": "shortDescription",
+      "max": 80,
+      "unit": "characters",
+      "source": "https://support.google.com/googleplay/android-developer/answer/9859152",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-text-fullDescription",
+      "store": "play",
+      "kind": "text-limit",
+      "field": "fullDescription",
+      "max": 4000,
+      "unit": "characters",
+      "source": "https://support.google.com/googleplay/android-developer/answer/9859152",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-icon",
+      "store": "play",
+      "kind": "image",
+      "size": "512x512",
+      "formats": [
+        "png"
+      ],
+      "alpha": true,
+      "bitDepth": 32,
+      "maxKB": 1024,
+      "source": "https://support.google.com/googleplay/android-developer/answer/9866151",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-feature-graphic",
+      "store": "play",
+      "kind": "image",
+      "size": "1024x500",
+      "formats": [
+        "png",
+        "jpeg"
+      ],
+      "alpha": false,
+      "source": "https://support.google.com/googleplay/android-developer/answer/9866151",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-preview-video",
+      "store": "play",
+      "kind": "video-link",
+      "host": "youtube",
+      "visibility": [
+        "public",
+        "unlisted"
+      ],
+      "adsAllowed": false,
+      "autoplaySeconds": 30,
+      "coreWithinSeconds": 10,
+      "source": "https://support.google.com/googleplay/android-developer/answer/9866151",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-games-recommendation",
+      "store": "play",
+      "kind": "recommendation",
+      "minScreenshots": 3,
+      "size": "1080x1920",
+      "note": "A game needs this many screenshots of at least this size, landscape or portrait, to be shown in large recommendation formats.",
+      "source": "https://support.google.com/googleplay/android-developer/answer/9866151",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-bundle-size",
+      "store": "play",
+      "kind": "size-limit",
+      "measure": "compressed download size",
+      "baseModuleMaxMB": 500,
+      "featureModuleMaxMB": 500,
+      "assetPackMaxGB": 1.5,
+      "installTimeTotalMaxGB": 4,
+      "onDemandTotalMaxGB": 30,
+      "appTotalMaxGB": 34,
+      "mobileDataWarningMB": 200,
+      "source": "https://support.google.com/googleplay/android-developer/answer/9859372",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-tablet-only-listing",
+      "store": "play",
+      "kind": "unconfirmed",
+      "question": "Can Play limit an app and its listing to tablets only? Not re-checked; the listing assets page does not answer it.",
+      "source": "https://support.google.com/googleplay/android-developer/answer/9866151",
+      "checkedOn": null
+    },
+    {
+      "id": "apple-ipad-only-bought-on-iphone",
+      "store": "apple",
+      "kind": "unconfirmed",
+      "question": "Can an iPad-only app be bought or downloaded from an iPhone? Not re-checked against a page that answers it.",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-information",
+      "checkedOn": null
+    },
+    {
+      "id": "apple-device-support-removal",
+      "store": "apple",
+      "kind": "unconfirmed",
+      "question": "Does Apple let a released app remove support for a device it supported before? Not re-checked against a page that answers it.",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-information",
+      "checkedOn": null
+    },
+    {
+      "id": "apple-foldable-iphone-sizes",
+      "store": "apple",
+      "kind": "unconfirmed",
+      "outerSize": "1398x2034",
+      "innerSize": "2007x2853",
+      "question": "Are the two foldable iPhone sizes due April 2027 settled, and should they be shot now? The page read on 2027-01-01 names them (iPhone Duo, required from April 2027 for apps built with the iOS 27.1 SDK or later); they are not yet slots here.",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+      "checkedOn": null
+    },
+    {
+      "id": "apple-store-cut",
+      "store": "apple",
+      "kind": "store-cut",
+      "reducedPercent": 15,
+      "reducedUpToUsd": 1000000,
+      "note": "App Store Small Business Program: 15% on paid apps and in-app purchases for developers up to US$1M in proceeds in the prior and the current calendar year. The standard rate is not stated on this page.",
+      "source": "https://developer.apple.com/app-store/small-business-program/",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-store-cut",
+      "store": "play",
+      "kind": "store-cut",
+      "reducedPercent": 15,
+      "reducedUpToUsd": 1000000,
+      "standardPercent": 30,
+      "note": "Markets not yet on Google's new fee structure: 15% on the first US$1M of revenue each year, 30% above it. The page also lists a new fee structure for some markets, with rates that depend on install type and transaction; which applies is settled per app when its markets are known.",
+      "source": "https://support.google.com/googleplay/android-developer/answer/112622",
+      "checkedOn": "2027-01-01"
+    }
   ]
 }
