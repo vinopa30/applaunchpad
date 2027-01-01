@@ -107,7 +107,10 @@ function readDecisions(paths, run) {
 function shotGroups({ appDir, profile, stores }) {
   const { listing, store } = appPaths(appDir);
   const { slots, notes } = orderedSlots(profile, slotsFor, stores);
-  const pictures = [...readAssets(appDir).pictures].sort((a, b) => (a.file < b.file ? -1 : 1));
+  // Play's icon is made from the picked icon, so the icon item stands for it
+  const pictures = readAssets(appDir).pictures
+    .filter((p) => p.slot !== 'play-icon')
+    .sort((a, b) => (a.file < b.file ? -1 : 1));
   const bySlot = Map.groupBy(pictures, (p) => p.slot);
   const labels = new Map(entries('screenshot-slot').map((e) => [e.id, e.label]));
   labels.set(FEATURE, 'Feature graphic');

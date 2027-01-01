@@ -272,6 +272,23 @@ test('an edit that fails the check is saved, shown with its problems, and cannot
   assert.match(refused.json.error, /for kids/);
 });
 
+test('the Play icon is part of the icon item: no picture of its own, and remaking it keeps the approval', async (t) => {
+  const dir = await app();
+  const file = 'play/en-US/images/icon.png';
+  const icon = path.join(dir, 'store/listing', file);
+  await makePng(icon, { w: 512, h: 512 });
+  change(path.join(dir, 'store/listing/assets.json'), (v) => v.pictures.push({ file, slot: 'play-icon' }));
+  const r = await serve(t, dir);
+  assert.deepEqual(items(await view(r)).map((i) => i.id), IDS);
+  assert.ok(!(await view(r)).sections.find((s) => s.id === 'shots').groups.some((g) => g.slot === 'play-icon'));
+  await markAll(r);
+  assert.equal((await post(r, '/api/approve', {})).status, 200);
+  await makePng(icon, { w: 512, h: 512, bg: '#c02020' });
+  const after = await view(r);
+  assert.ok(after.approvedAt);
+  assert.deepEqual(after.open, []);
+});
+
 test('a video request for a byte range returns exactly that range with 206', async (t) => {
   const dir = await app();
   const r = await serve(t, dir);

@@ -30,9 +30,9 @@ async function app({ icon = ICON } = {}) {
 }
 
 // A run whose shot list asks for `ids` as icon scenes and whose shoot made the ones in `made`.
-async function run({ ids = ['one', 'two', 'three'], made = ids, ...rest } = {}) {
+async function run({ ids = ['one', 'two', 'three'], made = ids, stores, ...rest } = {}) {
   const { dir, iconFile } = await app(rest);
-  const { id } = createRun(dir, { app: 'Sample App' });
+  const { id } = createRun(dir, { app: 'Sample App', answers: { stores } });
   const paths = runPaths(dir, id);
   const scenes = ids.map((name, order) => ({
     id: name, scene: 'hero', use: 'icon', interface: 'off', order, sizes: [{ size: '1024x1024', slot: 'icon' }],
@@ -63,6 +63,11 @@ function decide(paths, id, { choice, state = 'ok' }) {
 
 const notes = (paths) => (existsSync(paths.notes) ? readFileSync(paths.notes, 'utf8') : '');
 const playFile = (dir) => path.join(appPaths(dir).listing, 'play', 'en-US', 'images', 'icon.png');
+const PLAY_ASSET = { file: 'play/en-US/images/icon.png', slot: 'play-icon' };
+const colourOf = async (file) => {
+  const data = await sharp(file).raw().toBuffer();
+  return `#${data.subarray(0, 3).toString('hex')}`;
+};
 
 test('a good current icon passes', async () => {
   const { dir, iconFile } = await app();
@@ -119,6 +124,7 @@ test('the Play icon is 512x512 and passes the play-icon entry; the chosen one is
   const { dir, id, paths, iconFile } = await run();
   await makeOptions(dir, id);
   const old = readFileSync(iconFile);
+  assert.equal(await colourOf(playFile(dir)), '#606060');
   decide(paths, id, { choice: 'two' });
   const result = await applyChoice(dir, id);
   assert.equal(result.applied, true);
@@ -126,7 +132,8 @@ test('the Play icon is 512x512 and passes the play-icon entry; the chosen one is
   assert.deepEqual((await checkImage(playFile(dir), entry('play-icon'))).problems, []);
   assert.deepEqual(readFileSync(iconFile), readFileSync(path.join(paths.iconDir, 'two.png')));
   assert.deepEqual(readFileSync(path.join(dir, 'art', 'icon.previous.png')), old);
-  assert.deepEqual(readAssets(dir).pictures, [{ file: 'play/en-US/images/icon.png', slot: 'play-icon' }]);
+  assert.deepEqual(readAssets(dir).pictures, [PLAY_ASSET]);
+  assert.equal(await colourOf(playFile(dir)), COLOURS.two);
   assert.equal(notes(paths), `${NOTE}\n`);
 });
 
@@ -150,6 +157,7 @@ test('nothing is written without a decision, or with a choice whose icon item is
   const { dir, id, paths, iconFile } = await run();
   await makeOptions(dir, id);
   const old = readFileSync(iconFile);
+  const play = readFileSync(playFile(dir));
   const cases = [null, { state: null }, { choice: 'one', state: null }, { choice: 'one', state: 'change' },
     { choice: 'one', state: 'blocked' }, { choice: 'current', state: 'change' }, { choice: null }];
   for (const decision of cases) {
@@ -159,8 +167,7 @@ test('nothing is written without a decision, or with a choice whose icon item is
     assert.ok(result.reason);
     assert.deepEqual(readFileSync(iconFile), old);
     assert.ok(!existsSync(path.join(dir, 'art', 'icon.previous.png')));
-    assert.ok(!existsSync(playFile(dir)));
-    assert.deepEqual(readAssets(dir).pictures, []);
+    assert.deepEqual(readFileSync(playFile(dir)), play);
     assert.equal(notes(paths), '');
   }
 });
@@ -169,10 +176,11 @@ test('a choice that is not one of the options is refused', async () => {
   const { dir, id, paths, iconFile } = await run();
   await makeOptions(dir, id);
   const old = readFileSync(iconFile);
+  const play = readFileSync(playFile(dir));
   decide(paths, id, { choice: '../current' });
   await assert.rejects(applyChoice(dir, id), /no icon option/);
   assert.deepEqual(readFileSync(iconFile), old);
-  assert.ok(!existsSync(playFile(dir)));
+  assert.deepEqual(readFileSync(playFile(dir)), play);
 });
 
 test('a current choice leaves the icon path untouched and still makes the Play icon', async () => {
@@ -189,6 +197,35 @@ test('a current choice leaves the icon path untouched and still makes the Play i
   assert.ok(!existsSync(path.join(dir, 'art', 'icon.previous.png')));
   assert.deepEqual((await checkImage(playFile(dir), entry('play-icon'))).problems, []);
   assert.equal(notes(paths), '');
+});
+
+test('making the options puts the current icon in the Play listing before any choice', async () => {
+  const { dir, id } = await run();
+  await makeOptions(dir, id);
+  assert.deepEqual((await checkImage(playFile(dir), entry('play-icon'))).problems, []);
+  assert.equal(await colourOf(playFile(dir)), '#606060');
+  assert.deepEqual(readAssets(dir).pictures, [PLAY_ASSET]);
+});
+
+test('a current icon that fails the check is not put in the Play listing', async () => {
+  const { dir, id } = await run({ icon: { w: 1000, h: 1000 } });
+  await makeOptions(dir, id);
+  assert.ok(!existsSync(playFile(dir)));
+  assert.deepEqual(readAssets(dir).pictures, []);
+});
+
+test('a run without the Play store gets no Play icon, from options or from apply', async () => {
+  for (const choice of ['current', 'one']) {
+    const { dir, id, paths, iconFile } = await run({ stores: ['apple'] });
+    await makeOptions(dir, id);
+    decide(paths, id, { choice });
+    const result = await applyChoice(dir, id);
+    assert.equal(result.applied, true);
+    assert.equal(result.playIcon, null);
+    assert.ok(!existsSync(playFile(dir)));
+    assert.deepEqual(readAssets(dir).pictures, []);
+    if (choice === 'one') assert.deepEqual(readFileSync(iconFile), readFileSync(path.join(paths.iconDir, 'one.png')));
+  }
 });
 
 test('a picture too busy for the size limit is still brought under it', async () => {
