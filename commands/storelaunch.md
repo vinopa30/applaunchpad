@@ -338,8 +338,8 @@ remade batches once more. What still fails is carried to the review page with it
 **The page.** Set the phase back to `review` if it moved, and start `sl-review` in the background. It prints an address (port 5230
 unless `--port`) and runs until stopped; note its process id and stop only that one. Give the owner the address
 and say what to do: pick an icon, mark each item ok or change with a note, edit text in place, and approve. Say
-plainly whether a push will be real. The page's badge and button say "rehearsal" in this version even when the
-profile is live, so go by the profile.
+plainly whether a push will be real. The page's badge and its approve button say the same: they read the
+profile each time the page is shown.
 
 Marking, picking and approving are the owner's alone. Never do them for the owner, whether through the page, its
 addresses or `decisions.json`. Wait until they say they are done, then ask `sl-decide approved`. The server

@@ -8,6 +8,7 @@ import { pipeline } from 'node:stream';
 import { readAssets } from '../lib/assets.mjs';
 import { orderedSlots } from '../lib/devices.mjs';
 import { FIELDS, readListing, writeField } from '../lib/listing.mjs';
+import { modeFor } from '../lib/live-gate.mjs';
 import { appPaths, runPaths } from '../lib/paths.mjs';
 import { loadProfile } from '../lib/profile.mjs';
 import { blockedStores } from '../lib/readiness.mjs';
@@ -338,7 +339,8 @@ function build(appDir, runId) {
   const view = {
     app: profile.name,
     run: runId,
-    rehearsal: run.rehearsal,
+    // asked of the live gate each time: the run record only says what held when the run began
+    rehearsal: modeFor(profile, 'push') !== 'live',
     mainTarget: profile.devices.mainTarget,
     sections,
     open,

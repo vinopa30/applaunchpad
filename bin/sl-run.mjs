@@ -2,6 +2,8 @@
 // Start, move and show runs. Prints the run record as JSON.
 import path from 'node:path';
 import { parseArgs } from 'node:util';
+import { modeFor } from '../lib/live-gate.mjs';
+import { loadProfile } from '../lib/profile.mjs';
 import {
   createRun, latestRun, loadRun, setPcOk, setPhase,
 } from '../lib/run-record.mjs';
@@ -13,6 +15,15 @@ const USAGE = `usage:
   sl-run latest [--dir <app folder>]
   sl-run pc-ok <run id> [--dir <app folder>]
 "pc-ok" and "--pc-ok" record the owner's yes to using the PC, only after the owner has said so.`;
+
+// What the live gate says as the run begins; no profile yet means nothing can be live.
+function rehearsalNow(dir) {
+  try {
+    return modeFor(loadProfile(dir), 'push') !== 'live';
+  } catch {
+    return true;
+  }
+}
 
 function usage() {
   console.error(USAGE);
@@ -36,6 +47,7 @@ function main() {
   if (command === 'new' && args.length === 0) {
     return createRun(dir, {
       app: values.app ?? path.basename(path.resolve(dir)),
+      rehearsal: rehearsalNow(dir),
       answers: { stores: values.stores?.split(','), pcOk: values['pc-ok'], feature: values.feature },
     });
   }

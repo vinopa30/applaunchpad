@@ -94,6 +94,21 @@ const IDS = [
   'price',
 ];
 
+test('whether the page says rehearsal comes from the profile\'s live gate, not from the run record', async (t) => {
+  const dir = await app();
+  const file = path.join(dir, 'store/profile.json');
+  const profile = JSON.parse(readFileSync(file, 'utf8'));
+  // a real app whose owner switched the push on: the page must not call that a rehearsal
+  delete profile.sample;
+  profile.live = { ...profile.live, push: true };
+  writeFileSync(file, JSON.stringify(profile, null, 2));
+  const r = await serve(t, dir);
+  assert.equal((await view(r)).rehearsal, false);
+  // and a sample stays a rehearsal whatever its live block says
+  writeFileSync(file, JSON.stringify({ ...profile, sample: true }, null, 2));
+  assert.equal((await view(r)).rehearsal, true);
+});
+
 test('the run is served with every item in order, main target first', async (t) => {
   const r = await serve(t, await app());
   const v = await view(r);
