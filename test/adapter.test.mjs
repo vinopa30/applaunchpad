@@ -203,3 +203,18 @@ test('sl-shoot exits 1 when the adapter fails and 2 on bad usage', () => {
   assert.equal(spawnSync(process.execPath, [SHOOT, 'extra']).status, 2);
   assert.equal(spawnSync(process.execPath, [SHOOT, '--nope']).status, 2);
 });
+
+test('a blank still and a frame run that opens on a blank frame are failed', async () => {
+  const { dir, id } = setup();
+  breakAdapter(dir, `
+const blank = (w, h) => sharp({ create: { width: w, height: h, channels: 3, background: '#000000' } }).png();
+await blank(${W.split('x')[0]}, ${W.split('x')[1]}).toFile(at('stills/two@${W}.png'));
+await blank(${W.split('x')[0]}, ${W.split('x')[1]}).toFile(at('frames/clip@${W}/00001.png'));
+`);
+  const { made, failed } = await runShoot(dir, id);
+  const reasons = Object.fromEntries(failed.map((f) => [f.id, f.reason]));
+  assert.deepEqual(Object.keys(reasons).sort(), ['clip', 'two']);
+  assert.match(reasons.two, /one flat colour/);
+  assert.match(reasons.clip, /00001\.png is one flat colour/);
+  assert.ok(made.some((m) => m.id === 'one'));
+});

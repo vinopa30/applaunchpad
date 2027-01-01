@@ -164,6 +164,14 @@
             "outDir": {
               "type": "string",
               "minLength": 1
+            },
+            "host": {
+              "type": "string",
+              "minLength": 1
+            },
+            "player": {
+              "type": "string",
+              "minLength": 1
             }
           }
         }
