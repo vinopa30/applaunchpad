@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Labels.uss" />
+    <ui:VisualElement name="bar" picking-mode="Ignore">
+        <ui:Label name="title" text="Sample" />
+        <ui:Label name="clock" text="Time 0.00" />
+    </ui:VisualElement>
+</ui:UXML>

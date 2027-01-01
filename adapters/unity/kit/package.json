@@ -1,0 +1,13 @@
+{
+  "name": "com.storeshoot.kit",
+  "version": "0.1.0",
+  "displayName": "Store Shoot Kit",
+  "description": "Renders a shot list to exact-size pictures and frame runs, interface included.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.modules.ui": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0"
+  }
+}

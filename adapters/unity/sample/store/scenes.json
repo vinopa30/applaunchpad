@@ -1,0 +1,40 @@
+[
+  {
+    "name": "orbit",
+    "settings": {
+      "speed": 1,
+      "shapes": 9
+    },
+    "interface": [
+      "on",
+      "off"
+    ],
+    "kinds": [
+      "still",
+      "frames"
+    ],
+    "note": "Balls circling over a floor."
+  },
+  {
+    "name": "wave",
+    "interface": [
+      "on",
+      "off"
+    ],
+    "kinds": [
+      "still",
+      "frames"
+    ],
+    "note": "A row of cubes going up and down."
+  },
+  {
+    "name": "gem",
+    "interface": [
+      "off"
+    ],
+    "kinds": [
+      "still"
+    ],
+    "note": "One shape close up, for the icon."
+  }
+]

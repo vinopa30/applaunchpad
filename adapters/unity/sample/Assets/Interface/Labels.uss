@@ -1,0 +1,14 @@
+#bar {
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 20px;
+    padding: 12px 24px;
+    border-radius: 24px;
+    background-color: rgba(16, 24, 48, 0.7);
+}
+
+#bar > Label {
+    color: white;
+    font-size: 36px;
+    -unity-font-style: bold;
+}
