@@ -1,0 +1,834 @@
+{
+ "about": "Re-read a fact when it is older than 60 days. confirmed: false means it was not read on an official page. Which shapes are made (\"make\") is our choice.",
+ "platforms": {
+  "apple-ads": {
+   "name": "Apple Ads",
+   "code": "asa",
+   "creative": "store-assets",
+   "link": false,
+   "hosts": [
+    "ads.apple.com",
+    "developer.apple.com"
+   ],
+   "make": {
+    "videos": [],
+    "stills": []
+   },
+   "facts": {
+    "creative": {
+     "value": "Ads are made from the store page itself; nothing is uploaded. Another custom product page is optional for search results, and needed for the Today tab.",
+     "source": "https://ads.apple.com/app-store/help/ad-placements/0081-ad-placement-options",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "budget": {
+     "value": {
+      "campaignCents": 0,
+      "adSetCents": 0,
+      "currency": "USD",
+      "exclusive": false
+     },
+     "source": "https://developer.apple.com/videos/play/tech-talks/110358/",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "No minimum spend, said in an older video; the help pages read state no minimum. Pay per tap. The bid must be below the daily budget."
+    },
+    "overspend": {
+     "value": "A day can go over the daily budget; a month is held to the daily budget x 30.4. There is no total budget to set, so switch the campaign off on the last day.",
+     "source": "https://ads.apple.com/app-store/help/campaigns/0005-create-campaigns",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "age": {
+     "value": "No ads to accounts under 13, and no targeting under 18 (19 in Canada). An age setting leaves out people with personalised ads off.",
+     "source": "https://ads.apple.com/app-store/help/ad-groups/0021-modify-audience-settings",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "kids": {
+     "value": "No rule about apps in the Kids category was found.",
+     "source": "https://ads.apple.com/policies",
+     "checkedOn": "2027-01-01",
+     "confirmed": false
+    },
+    "paidApps": {
+     "value": "The app must be \"available for purchase or download\"; nothing says more about paid apps.",
+     "source": "https://ads.apple.com/app-store/help/get-started/0052-solve-setup-and-access-issues",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "No page that was read says so, for or against. The first test settles it."
+    }
+   }
+  },
+  "meta": {
+   "name": "Meta (Facebook, Instagram)",
+   "code": "meta",
+   "creative": "upload",
+   "link": true,
+   "hosts": [
+    "facebook.com",
+    "fb.com",
+    "meta.com"
+   ],
+   "make": {
+    "videos": [
+     "9:16",
+     "4:5"
+    ],
+    "stills": [
+     "4:5"
+    ]
+   },
+   "facts": {
+    "videoShapes": {
+     "value": {
+      "9:16": "500x888",
+      "4:5": "500x625"
+     },
+     "source": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels/app-installs",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "1440x2560 and 1440x1800 are recommended; at least 500 px wide from 30 seconds on. Facebook feed takes 4:5."
+    },
+    "videoSeconds": {
+     "value": {
+      "min": 1,
+      "max": 900
+     },
+     "source": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels/app-installs",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "15 minutes is the Instagram Reels limit; Facebook feed allows more."
+    },
+    "videoAdvised": {
+     "value": {
+      "min": 6,
+      "max": 15
+     },
+     "source": "https://www.facebook.com/business/ads",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "Under 15 seconds was seen only in a search extract; the ads guide advises no length."
+    },
+    "videoMaxMB": {
+     "value": 4000,
+     "source": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels/app-installs",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "videoTypes": {
+     "value": [
+      "mp4",
+      "mov"
+     ],
+     "source": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels/app-installs",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "imageShapes": {
+     "value": {
+      "4:5": "600x750"
+     },
+     "source": "https://www.facebook.com/business/ads-guide/update/image/facebook-feed/app-installs",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "1440x1800 is recommended. No page gives a 1:1 size."
+    },
+    "imageMaxMB": {
+     "value": 30,
+     "source": "https://www.facebook.com/business/ads-guide/update/image/facebook-feed/app-installs",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "safe": {
+     "value": {
+      "9:16": {
+       "top": 0.14,
+       "bottom": 0.35,
+       "left": 0.06,
+       "right": 0.06
+      }
+     },
+     "source": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels/app-installs",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "text": {
+     "value": {
+      "fields": [
+       {
+        "name": "primary",
+        "label": "primary text",
+        "max": null,
+        "advised": 125
+       },
+       {
+        "name": "headline",
+        "label": "headline",
+        "max": null,
+        "advised": 27
+       }
+      ],
+      "refused": ""
+     },
+     "source": "https://www.facebook.com/business/ads-guide/update/image/facebook-feed/app-installs",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "These are recommendations, and no hard limit was found, so the kit keeps to them. Reels shows about 40 to 44 characters of the primary text, so the point comes first."
+    },
+    "budget": {
+     "value": {
+      "campaignCents": 0,
+      "adSetCents": 100,
+      "currency": "USD",
+      "exclusive": false
+     },
+     "source": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "$1 a day for an ad set paid per impression, $5 per click, $40 when paid per install."
+    },
+    "overspend": {
+     "value": "A day can go 75% over the daily budget; a week is held to 7 times it. A lifetime budget is not exceeded.",
+     "source": "https://developers.facebook.com/docs/graph-api/changelog/version24.0/",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "75% is in the change log; a help page is said to still name 25%. That a lifetime budget is never exceeded was not read."
+    },
+    "age": {
+     "value": "The lowest age is set by the advertiser, 18 by default and 13 at least. Under-18s can be chosen only by age and place.",
+     "source": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/basic-targeting",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "kids": {
+     "value": "No rule on ads that appeal to children was found.",
+     "source": "https://transparency.meta.com/policies/ad-standards/",
+     "checkedOn": "2027-01-01",
+     "confirmed": false
+    },
+    "paidApps": {
+     "value": "The app ads pages do not say whether the app must be free.",
+     "source": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/mobile-app-ads",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "No page that was read says so, for or against. The first test settles it."
+    },
+    "link": {
+     "value": "The app is given by its app id and store address. Whether our tag in that address reaches the store was not found.",
+     "source": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/mobile-app-ads",
+     "checkedOn": "2027-01-01",
+     "confirmed": false
+    }
+   }
+  },
+  "google": {
+   "name": "Google App campaigns",
+   "code": "goog",
+   "creative": "upload",
+   "link": false,
+   "hosts": [
+    "support.google.com",
+    "ads.google.com",
+    "developers.google.com"
+   ],
+   "make": {
+    "videos": [
+     "9:16",
+     "16:9",
+     "1:1"
+    ],
+    "stills": [
+     "1.91:1",
+     "1:1",
+     "4:5"
+    ]
+   },
+   "facts": {
+    "videoShapes": {
+     "value": {
+      "16:9": "1280x720",
+      "9:16": "720x1280",
+      "1:1": "720x720"
+     },
+     "source": "https://support.google.com/google-ads/answer/17091671",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "The shapes are stated; the smallest pixel sizes here are ours. Videos must be on YouTube first. 20 at most."
+    },
+    "videoSeconds": {
+     "value": {
+      "min": 10,
+      "max": 60
+     },
+     "source": "https://support.google.com/google-ads/answer/17091671",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "videoAdvised": {
+     "value": {
+      "min": 10,
+      "max": 30
+     },
+     "source": "https://support.google.com/google-ads/answer/17091671",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "The upper value is ours."
+    },
+    "videoMaxMB": {
+     "value": null,
+     "source": "https://support.google.com/google-ads/answer/17091671",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "The file goes to YouTube; its limit is far above ours."
+    },
+    "videoTypes": {
+     "value": [
+      "mp4"
+     ],
+     "source": "https://support.google.com/google-ads/answer/17091671",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "Any file YouTube takes."
+    },
+    "imageShapes": {
+     "value": {
+      "1.91:1": "600x314",
+      "1:1": "200x200",
+      "4:5": "320x400"
+     },
+     "source": "https://support.google.com/google-ads/answer/17091671",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "1200x628, 1200x1200 and 1200x1500 are recommended. 20 at most."
+    },
+    "imageMaxMB": {
+     "value": 5,
+     "source": "https://support.google.com/google-ads/answer/17091671",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "safe": {
+     "value": {},
+     "source": "https://support.google.com/google-ads/answer/17091671",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "No safe zone was found."
+    },
+    "text": {
+     "value": {
+      "fields": [
+       {
+        "name": "headline",
+        "label": "headline",
+        "max": 30,
+        "advised": null
+       },
+       {
+        "name": "description",
+        "label": "description",
+        "max": 90,
+        "advised": null
+       }
+      ],
+      "refused": ""
+     },
+     "source": "https://support.google.com/google-ads/answer/17091671",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "1 to 5 of each, mixed by Google in any order, so each has to make sense alone. No emoji, no repeated punctuation, no gimmicky capitals (adspolicy/answer/14847994)."
+    },
+    "budget": {
+     "value": {
+      "campaignCents": 0,
+      "adSetCents": 0,
+      "currency": "USD",
+      "exclusive": false
+     },
+     "source": "https://support.google.com/google-ads/answer/6167162",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "No fixed minimum was found. Google advises a daily budget of at least 50 times the target cost per install."
+    },
+    "advisedDailyTimesTarget": {
+     "value": 50,
+     "source": "https://support.google.com/google-ads/answer/6167162",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "overspend": {
+     "value": "A day can spend twice the average daily budget (without a limit when paying per conversion); a month is held to 30.4 times it.",
+     "source": "https://support.google.com/google-ads/answer/10486637",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "age": {
+     "value": "Personalised ads are off for under-18s and sensitive categories are kept from them.",
+     "source": "https://support.google.com/adspolicy/answer/15416897",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "kids": {
+     "value": "Content made for kids gets no personalised ads, and an ad there must not urge children, or parents, to buy.",
+     "source": "https://support.google.com/adspolicy/answer/9683742",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "paidApps": {
+     "value": "The install campaign page does not say whether the app must be free.",
+     "source": "https://support.google.com/google-ads/answer/6247380",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "No page that was read says so, for or against. The first test settles it."
+    },
+    "link": {
+     "value": "The app is picked from a list, so no link of ours is used. Google counts its own installs; an iPhone or iPad app may need an analytics kit for that, which was not settled.",
+     "source": "https://support.google.com/google-ads/answer/12575501",
+     "checkedOn": "2027-01-01",
+     "confirmed": false
+    }
+   }
+  },
+  "reddit": {
+   "name": "Reddit",
+   "code": "reddit",
+   "creative": "upload",
+   "link": true,
+   "hosts": [
+    "reddithelp.com",
+    "redditinc.com",
+    "reddit.com"
+   ],
+   "make": {
+    "videos": [
+     "4:5",
+     "1:1",
+     "16:9"
+    ],
+    "stills": [
+     "4:5",
+     "1:1"
+    ]
+   },
+   "facts": {
+    "videoShapes": {
+     "value": {
+      "1:1": "220x220",
+      "4:5": "220x275",
+      "16:9": "294x165"
+     },
+     "source": "https://business.reddithelp.com/articles/Knowledge/video-ad-specifications",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "1200x1200, 1200x1500 and 1920x1080 are recommended; the smallest sizes are worked out from the image page (220x165). 9:16 is not listed."
+    },
+    "videoSeconds": {
+     "value": {
+      "min": 2,
+      "max": 900
+     },
+     "source": "https://business.reddithelp.com/articles/Knowledge/video-ad-specifications",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "videoAdvised": {
+     "value": {
+      "min": 5,
+      "max": 30
+     },
+     "source": "https://business.reddithelp.com/articles/Knowledge/video-ad-specifications",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "videoMaxMB": {
+     "value": 1000,
+     "source": "https://business.reddithelp.com/articles/Knowledge/video-ad-specifications",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "videoTypes": {
+     "value": [
+      "mp4",
+      "mov"
+     ],
+     "source": "https://business.reddithelp.com/articles/Knowledge/video-ad-specifications",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "imageShapes": {
+     "value": {
+      "1:1": "220x220",
+      "4:5": "220x275",
+      "16:9": "294x165"
+     },
+     "source": "https://business.reddithelp.com/articles/Knowledge/image-ad-specifications",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "imageMaxMB": {
+     "value": 20,
+     "source": "https://business.reddithelp.com/articles/Knowledge/image-ad-specifications",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "safe": {
+     "value": {},
+     "source": "https://business.reddithelp.com/articles/Knowledge/video-ad-specifications",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "No safe zone was found."
+    },
+    "text": {
+     "value": {
+      "fields": [
+       {
+        "name": "headline",
+        "label": "headline",
+        "max": 300,
+        "advised": 80
+       }
+      ],
+      "refused": ""
+     },
+     "source": "https://business.reddithelp.com/articles/Knowledge/video-ad-specifications",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "At most half of it in capitals; no clickbait."
+    },
+    "budget": {
+     "value": {
+      "campaignCents": 0,
+      "adSetCents": 500,
+      "currency": "USD",
+      "exclusive": false
+     },
+     "source": "https://business.reddithelp.com/en/categories/billing-payment/how-much-do-reddit-ads-cost",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "$5 a day was seen only in a search extract; the page itself asked for a sign-in."
+    },
+    "overspend": {
+     "value": "A day can go 20% over the daily budget.",
+     "source": "https://business.reddithelp.com/en/categories/billing-payment/how-much-do-reddit-ads-cost",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "Search extract only."
+    },
+    "age": {
+     "value": "People under 18 may not be targeted.",
+     "source": "https://business.reddithelp.com/articles/Knowledge/Reddit-Advertising-Policy-Targeting-Guidelines",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "kids": {
+     "value": "Pictures and video must suit a general audience; no other rule was found.",
+     "source": "https://business.reddithelp.com/articles/Knowledge/Reddit-Advertising-Policy-Editorial-Requirements",
+     "checkedOn": "2027-01-01",
+     "confirmed": false
+    },
+    "paidApps": {
+     "value": "The app promotion page does not mention paid apps. The gambling page exempts games that are \"free\", so ask Reddit when an ad is refused.",
+     "source": "https://business.reddithelp.com/articles/Knowledge/Ad-campaign-objectives",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "No page that was read says so, for or against. The first test settles it."
+    },
+    "link": {
+     "value": "The store link is typed in. Whether our tag in it reaches the store was not found; Reddit asks for a measurement partner to count installs.",
+     "source": "https://business.reddithelp.com/s/article/app-install-ads",
+     "checkedOn": "2027-01-01",
+     "confirmed": false
+    }
+   }
+  },
+  "tiktok": {
+   "name": "TikTok",
+   "code": "tiktok",
+   "creative": "upload",
+   "link": true,
+   "hosts": [
+    "tiktok.com"
+   ],
+   "make": {
+    "videos": [
+     "9:16"
+    ],
+    "stills": []
+   },
+   "facts": {
+    "videoShapes": {
+     "value": {
+      "9:16": "540x960",
+      "1:1": "640x640",
+      "16:9": "960x540"
+     },
+     "source": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "videoSeconds": {
+     "value": {
+      "min": 5,
+      "max": 60
+     },
+     "source": "https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-ad-format-and-functionality",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "The ad policy says 5 to 60 seconds; the format page says up to 10 minutes. The narrower one is used. Sound is required."
+    },
+    "videoAdvised": {
+     "value": {
+      "min": 9,
+      "max": 15
+     },
+     "source": "https://ads.tiktok.com/resources/help/article/tiktok-reservation-in-feed-ads-reach-frequency",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "Said for reserved ads, not for auction ads."
+    },
+    "videoMaxMB": {
+     "value": 500,
+     "source": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "videoTypes": {
+     "value": [
+      "mp4",
+      "mov"
+     ],
+     "source": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "safe": {
+     "value": {
+      "9:16": {
+       "top": 0.125,
+       "bottom": 0.35,
+       "left": 0.112,
+       "right": 0.112,
+       "lowerFrom": 0.4375,
+       "lowerRight": 0.278
+      }
+     },
+     "source": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "Read off the template picture the page links to: 160, 440, 80 and 80 px of 720x1280, and 200 px on the right in the lower 720 px."
+    },
+    "text": {
+     "value": {
+      "fields": [
+       {
+        "name": "text",
+        "label": "ad text",
+        "max": 100,
+        "advised": null
+       }
+      ],
+      "refused": "@#{}"
+     },
+     "source": "https://ads.tiktok.com/resources/help/article/tiktok-reservation-in-feed-ads-reach-frequency",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "100 characters is stated for reserved ads. No links, @ or #. Emoji are not settled, so they are left out."
+    },
+    "budget": {
+     "value": {
+      "campaignCents": 5000,
+      "adSetCents": 2000,
+      "currency": "USD",
+      "exclusive": true
+     },
+     "source": "https://ads.tiktok.com/resources/help/article/budget",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "The campaign must be above $50, an ad group above $20, a day."
+    },
+    "overspend": {
+     "value": "A day can go 25% over the daily budget; a lifetime budget is not exceeded.",
+     "source": "https://ads.tiktok.com/help/article/how-to-set-up-a-daily-budget-in-tiktok-ads-manager",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "age": {
+     "value": "Set 18 and over: required for anything that may appeal to under-13s.",
+     "source": "https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-youth-safety",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "kids": {
+     "value": "A product that may appeal to under-13s must be shown to 18 and over only, and the ad must not be particularly childish.",
+     "source": "https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-youth-safety",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "paidApps": {
+     "value": "The app promotion pages do not mention the price of the app.",
+     "source": "https://ads.tiktok.com/help/article/what-is-app-promotion-objective",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "No page that was read says so, for or against. The first test settles it."
+    },
+    "link": {
+     "value": "The store link is typed in and may carry parameters. Without a measurement partner TikTok counts only the visits to the store.",
+     "source": "https://ads.tiktok.com/help/article/set-up-app-attribution-tiktok-ads-manager",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "Whether the store then counts our tag was not stated."
+    }
+   }
+  },
+  "snapchat": {
+   "name": "Snapchat",
+   "code": "snap",
+   "creative": "upload",
+   "link": true,
+   "hosts": [
+    "snapchat.com",
+    "snap.com"
+   ],
+   "make": {
+    "videos": [
+     "9:16"
+    ],
+    "stills": [
+     "9:16"
+    ]
+   },
+   "facts": {
+    "videoShapes": {
+     "value": {
+      "9:16": "720x1280"
+     },
+     "source": "https://forbusiness.snapchat.com/advertising/ad-formats",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "videoSeconds": {
+     "value": {
+      "min": 3,
+      "max": 180
+     },
+     "source": "https://forbusiness.snapchat.com/advertising/ad-formats",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "videoAdvised": {
+     "value": {
+      "min": 3,
+      "max": 6
+     },
+     "source": "https://forbusiness.snapchat.com/advertising/industry/app",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "3 to 5 seconds is advised; our renderer starts at 5, so 6 is allowed here."
+    },
+    "videoMaxMB": {
+     "value": 1000,
+     "source": "https://developers.snap.com/marketing-api/Ads-API/media",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "32 MB in one piece, up to 1 GB in parts."
+    },
+    "videoTypes": {
+     "value": [
+      "mp4",
+      "mov"
+     ],
+     "source": "https://forbusiness.snapchat.com/advertising/ad-formats",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "imageShapes": {
+     "value": {
+      "9:16": "720x1280"
+     },
+     "source": "https://forbusiness.snapchat.com/advertising/ad-formats",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "imageMaxMB": {
+     "value": 5,
+     "source": "https://developers.snap.com/marketing-api/Ads-API/media",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "safe": {
+     "value": {
+      "9:16": {
+       "top": 0.079,
+       "bottom": 0.172,
+       "left": 0.05,
+       "right": 0.05
+      }
+     },
+     "source": "https://businesshelp.snapchat.com/s/article/snap-ads-practices",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "150 px at the top and 330 px at the bottom, seen only in a search extract. The sides are ours."
+    },
+    "text": {
+     "value": {
+      "fields": [
+       {
+        "name": "headline",
+        "label": "headline",
+        "max": 34,
+        "advised": null
+       }
+      ],
+      "refused": ""
+     },
+     "source": "https://forbusiness.snapchat.com/advertising/ad-formats",
+     "checkedOn": "2027-01-01",
+     "confirmed": true,
+     "note": "The brand name is a field of its own: 25 characters on one page, 32 on another."
+    },
+    "budget": {
+     "value": {
+      "campaignCents": 2000,
+      "adSetCents": 500,
+      "currency": "USD",
+      "exclusive": false
+     },
+     "source": "https://developers.snap.com/marketing-api/Ads-API/campaigns",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "overspend": {
+     "value": "Not stated on the pages read.",
+     "source": "https://developers.snap.com/marketing-api/Ads-API/ad-squads",
+     "checkedOn": "2027-01-01",
+     "confirmed": false
+    },
+    "age": {
+     "value": "Games must be aimed at the age they are made for. Set 18 and over.",
+     "source": "https://snap.com/en-US/ad-policies",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "kids": {
+     "value": "Ads addressed to, or meant to appeal to, children under 13 are rejected.",
+     "source": "https://snap.com/en-US/ad-policies",
+     "checkedOn": "2027-01-01",
+     "confirmed": true
+    },
+    "paidApps": {
+     "value": "Neither the ad policies nor the app page mentions the price of the app.",
+     "source": "https://snap.com/en-US/ad-policies",
+     "checkedOn": "2027-01-01",
+     "confirmed": false,
+     "note": "No page that was read says so, for or against. The first test settles it."
+    },
+    "link": {
+     "value": "An app install ad takes only the app's ids, not a link, so our tag cannot be used in one. A website ad takes a link; whether it may be a store page was not found.",
+     "source": "https://developers.snap.com/marketing-api/Ads-API/creatives",
+     "checkedOn": "2027-01-01",
+     "confirmed": false
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "about": "Whether a store price includes sales tax (https://developer.apple.com/help/glossary/price and https://support.google.com/googleplay/android-developer/answer/138000), and the standard rate. The stores take their cut after the tax.",
+ "countries": {
+  "US": {
+   "name": "United States",
+   "currency": "USD",
+   "inclusive": false,
+   "source": "https://developer.apple.com/help/glossary/price",
+   "checkedOn": "2027-01-01",
+   "confirmed": true,
+   "note": "Tax is added at the till. On Play that is our reading: the US is not on its tax-inclusive list."
+  },
+  "CA": {
+   "name": "Canada",
+   "currency": "CAD",
+   "inclusive": false,
+   "source": "https://developer.apple.com/help/glossary/price",
+   "checkedOn": "2027-01-01",
+   "confirmed": true,
+   "note": "Tax is added at the till. On Play that is our reading: Canada is not on its tax-inclusive list."
+  },
+  "GB": {
+   "name": "United Kingdom",
+   "currency": "GBP",
+   "inclusive": true,
+   "ratePercent": 20,
+   "source": "https://www.gov.uk/vat-rates",
+   "checkedOn": "2027-01-01",
+   "confirmed": true
+  },
+  "IE": {
+   "name": "Ireland",
+   "currency": "EUR",
+   "inclusive": true,
+   "ratePercent": 23,
+   "source": "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/current-vat-rates.aspx",
+   "checkedOn": "2027-01-01",
+   "confirmed": true
+  },
+  "AU": {
+   "name": "Australia",
+   "currency": "AUD",
+   "inclusive": true,
+   "ratePercent": 10,
+   "source": "https://support.google.com/googleplay/android-developer/answer/138000",
+   "checkedOn": "2027-01-01",
+   "confirmed": true,
+   "note": "The tax office's own page refused the reader."
+  },
+  "NZ": {
+   "name": "New Zealand",
+   "currency": "NZD",
+   "inclusive": true,
+   "ratePercent": 15,
+   "source": "https://www.ird.govt.nz/gst",
+   "checkedOn": "2027-01-01",
+   "confirmed": true
+  },
+  "DE": {
+   "name": "Germany",
+   "currency": "EUR",
+   "inclusive": true,
+   "ratePercent": 19,
+   "source": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+   "checkedOn": "2027-01-01",
+   "confirmed": true,
+   "note": "The page was last updated in July 2026."
+  },
+  "FR": {
+   "name": "France",
+   "currency": "EUR",
+   "inclusive": true,
+   "ratePercent": 20,
+   "source": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+   "checkedOn": "2027-01-01",
+   "confirmed": true,
+   "note": "The page was last updated in July 2026."
+  }
+ }
+}
