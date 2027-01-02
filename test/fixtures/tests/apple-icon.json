@@ -1,0 +1,115 @@
+[
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/apps",
+  "body": {
+   "data": [
+    {
+     "type": "apps",
+     "id": "1000000001"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/apps/1000000001/appStoreVersionExperimentsV2",
+  "body": {
+   "data": []
+  }
+ },
+ {
+  "method": "POST",
+  "url": "https://api.appstoreconnect.apple.com/v2/appStoreVersionExperiments",
+  "status": 201,
+  "body": {
+   "data": {
+    "type": "appStoreVersionExperiments",
+    "id": "exp-1"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "url": "https://api.appstoreconnect.apple.com/v1/appStoreVersionExperimentTreatments",
+  "status": 201,
+  "body": {
+   "data": {
+    "type": "appStoreVersionExperimentTreatments",
+    "id": "tr-1"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "url": "https://api.appstoreconnect.apple.com/v1/appStoreVersionExperimentTreatmentLocalizations",
+  "status": 201,
+  "body": {
+   "data": {
+    "type": "appStoreVersionExperimentTreatmentLocalizations",
+    "id": "loc-1"
+   }
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v2/appStoreVersionExperiments/exp-1",
+  "body": {
+   "data": {
+    "type": "appStoreVersionExperiments",
+    "id": "exp-1",
+    "attributes": {
+     "state": "IN_REVIEW",
+     "reviewRequired": true
+    }
+   }
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/apps/1000000001/reviewSubmissions",
+  "body": {
+   "data": []
+  }
+ },
+ {
+  "method": "POST",
+  "url": "https://api.appstoreconnect.apple.com/v1/reviewSubmissions",
+  "status": 201,
+  "body": {
+   "data": {
+    "type": "reviewSubmissions",
+    "id": "sub-1"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "url": "https://api.appstoreconnect.apple.com/v1/reviewSubmissionItems",
+  "status": 201,
+  "body": {
+   "data": {
+    "type": "reviewSubmissionItems",
+    "id": "item-1"
+   }
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/reviewSubmissions/sub-1/items",
+  "body": {
+   "data": [
+    {
+     "type": "reviewSubmissionItems",
+     "id": "item-1"
+    }
+   ]
+  }
+ },
+ {
+  "method": "PATCH",
+  "url": "https://api.appstoreconnect.apple.com/v1/reviewSubmissions/sub-1",
+  "status": 200,
+  "body": {
+   "data": {
+    "type": "reviewSubmissions",
+    "id": "sub-1"
+   }
+  }
+ }
+]

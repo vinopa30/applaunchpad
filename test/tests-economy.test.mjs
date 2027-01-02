@@ -11,7 +11,7 @@ import { binomial, random } from '../lib/tests/math.mjs';
 import { dailyCheck, takeNumbers } from '../lib/tests/check.mjs';
 import { askEconomy, askRollout, rollOut, sendHome, setSwitch, startEconomy } from '../lib/tests/economy.mjs';
 import { load } from '../lib/tests/book.mjs';
-import { readSettings } from '../lib/tests/settings.mjs';
+import { keepSettings, readSettings, withValues } from '../lib/tests/settings.mjs';
 import { appFolder } from './fixtures/tests/app.mjs';
 import { tmpDir } from './helpers.mjs';
 
@@ -108,6 +108,7 @@ test('refused: real prices, product ids, no analytics, a wrong "now", a goal nob
   assert.throws(() => ask(swap({ kind: 'price' })), /price experiments.*answer\/13343030/s);
   assert.throws(() => ask(swap({ from: 'starter', to: { more: 'starter-b' } })), /real prices/);
   assert.throws(() => ask(swap({ key: 'starter.productId', from: 'a', to: { more: 'b' } })), /real prices/);
+  assert.throws(() => ask(swap({ key: 'starter.price', kind: 'cost', from: 2.99, to: { more: 1.99 } })), /real prices/);
   assert.throws(() => ask(swap({ to: { more: 1000 } })), /same as the original/);
   assert.throws(() => ask({ goal: 'dancing' }), /counting plan/);
   assert.throws(() => ask({ metric: 'revenue' }), /per installed copy/);
@@ -234,4 +235,71 @@ test('a roll-out needs a winner', async () => {
   const { dir, id } = await started();
   assert.throws(() => askRollout(dir, id), /no winner/);
   assert.equal(askState(dir, `tests.rollout.${id}`), null);
+});
+
+test('live: a "no" to the winner sends everyone back', async () => {
+  const { dir, profile, id, h } = await started({ live: true, tests: LIVE });
+  takeNumbers(dir, id, numbers(1, 12, [0.1, 0.2]));
+  await dailyCheck(dir, profile, { today: addDays(TODAY, 13), net: h.net });
+  markAsk(dir, `tests.rollout.${id}`, { state: 'no' });
+  await dailyCheck(dir, profile, { today: addDays(TODAY, 14), net: h.net });
+  assert.deepEqual(h.served.tests, []);
+  assert.deepEqual(h.served.values, []);
+  assert.equal(load(dir, id).phase, 'done');
+});
+
+test('an OK does not hold for a start from values that players no longer have', async () => {
+  const dir = appFolder();
+  const profile = loadProfile(dir);
+  const { id } = askEconomy(dir, profile, IDEA, { today: TODAY, root });
+  markAsk(dir, `tests.start.${id}`, { state: 'ok' });
+  keepSettings(dir, withValues(readSettings(dir), [{ key: 'pack.starter.coins', value: '1200' }]));
+  await assert.rejects(startEconomy(dir, profile, id, { today: TODAY }), /plan it again.*1200 now/);
+  assert.equal(load(dir, id).phase, 'asked');
+});
+
+test('a "no" closes the question at the next check; planning it again replaces it', async () => {
+  const dir = appFolder();
+  const profile = loadProfile(dir);
+  const ask = () => askEconomy(dir, profile, IDEA, { today: TODAY, root }).id;
+  const first = ask();
+  const second = ask();
+  assert.equal(load(dir, first).data.ended.why, 'planned again');
+  markAsk(dir, `tests.start.${second}`, { state: 'no' });
+  await dailyCheck(dir, profile, { today: TODAY });
+  assert.equal(load(dir, second).data.ended.why, 'the owner said no');
+});
+
+test('numbers are only taken for a running test, and never from a day to come', async () => {
+  const dir = appFolder();
+  const profile = loadProfile(dir);
+  const { id } = askEconomy(dir, profile, IDEA, { today: TODAY, root });
+  assert.throws(() => takeNumbers(dir, id, numbers(1, 2, [0.1, 0.1])), /not running yet/);
+  const run = await started();
+  takeNumbers(run.dir, run.id, numbers(1, 12, [0.1, 0.2]));
+  const { tests: [said] } = await dailyCheck(run.dir, run.profile, { today: addDays(TODAY, 3) });
+  assert.match(said.say, /has not been yet/);
+  assert.equal(load(run.dir, run.id).data.result, undefined);
+});
+
+test('an OK for a rehearsed switch does not switch the real settings on', async () => {
+  const dir = appFolder({ live: true, tests: LIVE });
+  const profile = loadProfile(dir);
+  const h = host();
+  await setSwitch(dir, profile, true, { today: TODAY, net: h.net });
+  const { asked } = await setSwitch(dir, { ...profile, live: {} }, false, { today: TODAY, net: h.net });
+  markAsk(dir, asked, { state: 'ok' });
+  const again = await setSwitch(dir, profile, false, { today: TODAY, net: h.net });
+  assert.notEqual(again.asked, asked);
+  assert.equal(h.served.off, true);
+});
+
+test('live: no roll-out while the settings are switched off', async () => {
+  const { dir, profile, id, h } = await started({ live: true, tests: LIVE });
+  takeNumbers(dir, id, numbers(1, 12, [0.1, 0.2]));
+  await dailyCheck(dir, profile, { today: addDays(TODAY, 13), net: h.net });
+  markAsk(dir, `tests.rollout.${id}`, { state: 'ok' });
+  await setSwitch(dir, profile, true, { today: TODAY, net: h.net });
+  await assert.rejects(rollOut(dir, profile, id, { today: addDays(TODAY, 13), net: h.net }), /switched off/);
+  assert.equal(load(dir, id).phase, 'running');
 });

@@ -1,9 +1,10 @@
 // Store page tests: what may be tested, the owner's OK, and the calls to Apple, against a stand-in that
 // answers as its documentation says.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { copyFileSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { markAsk, readAsk } from '../lib/desk.mjs';
 import { list } from '../lib/learnings.mjs';
 import { add } from '../lib/library.mjs';
@@ -211,7 +212,7 @@ test('a winner is not applied by a script', async () => {
   const won = await storeResults(dir, profile, id, { through: day, groups: { original: { visitors: 2000, conversions: 400 }, harvest: { visitors: 2010, conversions: 620 } }, storeSays: '98% confidence' }, { today: day });
   assert.match(won.say, /owner's own press/);
   assert.equal(load(dir, id).phase, 'running');
-  byHand(dir, profile, id, 'applied', { on: day });
+  byHand(dir, profile, id, 'applied', { on: day, today: day });
   assert.equal(load(dir, id).data.ended.why, '"harvest" was made the store page');
 });
 
@@ -220,17 +221,72 @@ test('Play: the form is prepared, and the owner\'s hands start and stop it', asy
   await assert.rejects(askStore(dir, profile, idea(ids, { store: 'play' }), { today: TODAY, root }), /fits no screenshot size/);
   const text = { store: 'play', element: 'short-description', variants: [{ name: 'calm', text: 'Plant, water and harvest at your own pace.' }] };
   const { id } = await askStore(dir, profile, idea(ids, text), { today: TODAY, root });
-  assert.throws(() => byHand(dir, profile, id, 'started', { on: TODAY }), /asked/);
+  assert.throws(() => byHand(dir, profile, id, 'started', { on: TODAY, today: TODAY }), /asked/);
   markAsk(dir, `tests.start.${id}`, { state: 'ok' });
   const went = await startStore(dir, profile, id, { today: TODAY });
   const form = JSON.parse(readFileSync(went.form, 'utf8'));
   assert.equal(form.audiencePercent, 50);
   assert.equal(form.variants[0].text, text.variants[0].text);
   assert.equal(form.rehearsal, true);
-  byHand(dir, profile, id, 'started', { on: TODAY });
+  byHand(dir, profile, id, 'started', { on: TODAY, today: TODAY });
   await assert.rejects(stopStore(dir, profile, id, { why: 'x', today: TODAY }), /Play Console/);
   const [asks] = (await dailyCheck(dir, profile, { today: addDays(TODAY, 8) })).tests;
   assert.match(asks.say, /type over the numbers/);
-  byHand(dir, profile, id, 'stopped', { on: TODAY });
+  byHand(dir, profile, id, 'stopped', { on: TODAY, today: TODAY });
+  assert.equal(load(dir, id).phase, 'done');
+});
+
+test('a rehearsal can answer from recordings, and stops where Apple would make it wait', async () => {
+  const { dir, profile, id } = await approved({}, { element: 'icon', variants: [{ name: 'red', iconName: 'IconRed' }] });
+  copyFileSync(fileURLToPath(new URL('./fixtures/tests/apple-icon.json', import.meta.url)), path.join(dir, 'store/fixture-tests.json'));
+  const went = await startStore(dir, profile, id, { today: TODAY });
+  assert.equal(went.state, 'IN_REVIEW');
+  const { requests } = JSON.parse(readFileSync(went.wouldSend, 'utf8'));
+  assert.equal(requests.find((r) => r.url.endsWith('Treatments')).body.data.attributes.appIconName, 'IconRed');
+  assert.ok(!requests.some((r) => r.body.data.attributes?.started));
+  assert.equal(load(dir, id).phase, 'sending');
+});
+
+test('live: a read that fails leaves the step free', async () => {
+  const { dir, profile, id } = await approved({ live: true });
+  const a = apple();
+  const { get } = a.net.apple;
+  let failed = false;
+  a.net.apple.get = async (url) => {
+    if (!failed && url.includes('ExperimentsV2')) {
+      failed = true;
+      throw new RemoteError('failed (ETIMEDOUT)');
+    }
+    return get(url);
+  };
+  await assert.rejects(startStore(dir, profile, id, { today: TODAY, net: a.net }), /ETIMEDOUT/);
+  assert.equal((await startStore(dir, profile, id, { today: TODAY, net: a.net })).state, 'WAITING_FOR_REVIEW');
+});
+
+test('a day that has not been yet is not taken, and the same title on the other store is another test', async () => {
+  const { dir, ids, profile } = app();
+  const text = { element: 'short-description', title: 'Same name', variants: [{ name: 'calm', text: 'Plant, water and relax' }] };
+  const play = await askStore(dir, profile, { ...idea(ids), ...text, store: 'play' }, { today: TODAY, root });
+  const first = await askStore(dir, profile, idea(ids, { title: 'Same name' }), { today: TODAY, root });
+  assert.equal(load(dir, play.id).phase, 'asked');
+  markAsk(dir, `tests.start.${play.id}`, { state: 'ok' });
+  await startStore(dir, profile, play.id, { today: TODAY });
+  assert.throws(() => byHand(dir, profile, play.id, 'started', { on: addDays(TODAY, 1), today: TODAY }), /has not been yet/);
+  const second = await askStore(dir, profile, idea(ids, { title: 'Same name', risk: 'another risk' }), { today: TODAY, root });
+  assert.equal(load(dir, first.id).data.ended.why, 'planned again');
+  assert.equal(readAsk(dir, `tests.start.${first.id}`), null);
+  assert.equal(load(dir, second.id).phase, 'asked');
+});
+
+test('live: a test that Apple ended by itself is taken as ended, without another request', async () => {
+  const { dir, profile, id } = await approved({ live: true });
+  const a = apple();
+  await startStore(dir, profile, id, { today: TODAY, net: a.net });
+  a.state = 'ACCEPTED';
+  await startStore(dir, profile, id, { today: TODAY, net: a.net });
+  a.state = 'COMPLETED';
+  const before = a.sent.length;
+  assert.equal((await stopStore(dir, profile, id, { why: 'over', today: TODAY, net: a.net })).atApple, 'COMPLETED');
+  assert.equal(a.sent.length, before);
   assert.equal(load(dir, id).phase, 'done');
 });
