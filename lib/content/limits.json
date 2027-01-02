@@ -1,0 +1,87 @@
+{
+  "note": "What each platform takes. confirmed: false means no official page stated it when it was looked for, so a careful value of ours stands in. unit: characters as a person counts them, or utf16 units.",
+  "surfaces": {
+    "tiktok": {
+      "channel": "tiktok", "form": "short", "size": "1080x1920",
+      "text": {"max": 2200, "unit": "utf16", "confirmed": true}, "hashtags": {"max": 5, "confirmed": false},
+      "seconds": {"min": 3, "max": 180, "note": "longer only where the account allows it, up to 600; the lower end is ours"},
+      "minFps": 23, "maxFps": 60, "maxMB": 4000,
+      "sources": ["https://developers.tiktok.com/doc/content-posting-api-media-requirements", "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post"], "checkedOn": "2027-01-01"
+    },
+    "instagram-reel": {
+      "channel": "instagram", "form": "short", "size": "1080x1920",
+      "text": {"max": 2200, "unit": "utf16", "confirmed": true}, "hashtags": {"max": 30, "confirmed": true}, "mentions": {"max": 20, "confirmed": true},
+      "seconds": {"min": 3, "max": 900},
+      "minFps": 23, "maxFps": 60, "maxMB": 300,
+      "sources": ["https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media"], "checkedOn": "2027-01-01"
+    },
+    "facebook-reel": {
+      "channel": "facebook", "form": "short", "size": "1080x1920",
+      "text": {"max": 2200, "unit": "characters", "confirmed": false}, "hashtags": {"max": 30, "confirmed": false},
+      "seconds": {"min": 3, "max": 90},
+      "minFps": 24, "maxFps": 60, "maxMB": 300, "maxMBConfirmed": false,
+      "sources": ["https://developers.facebook.com/documentation/video-api/guides/reels-publishing"], "checkedOn": "2027-01-01"
+    },
+    "youtube-short": {
+      "channel": "youtube", "form": "short", "size": "1080x1920",
+      "title": {"min": 2, "max": 100, "confirmed": true}, "text": {"max": 5000, "unit": "characters", "confirmed": true}, "tagList": {"max": 500, "each": 100, "confirmed": true},
+      "seconds": {"min": 3, "max": 180, "note": "the lower end is ours"},
+      "maxFps": 60, "maxMB": 256000,
+      "sources": ["https://support.google.com/youtube/answer/15424877", "https://developers.google.com/youtube/v3/docs/videos", "https://docs.postiz.com/public-api/providers/youtube"], "checkedOn": "2027-01-01"
+    },
+    "youtube-long": {
+      "channel": "youtube", "form": "long", "size": "1920x1080",
+      "title": {"min": 2, "max": 100, "confirmed": true}, "text": {"max": 5000, "unit": "characters", "confirmed": true}, "tagList": {"max": 500, "each": 100, "confirmed": true},
+      "seconds": {"min": 3, "max": 43200, "unverifiedMax": 900, "note": "the lower end is ours"},
+      "maxFps": 60, "maxMB": 256000,
+      "sources": ["https://support.google.com/youtube/answer/71673", "https://developers.google.com/youtube/v3/docs/videos"], "checkedOn": "2027-01-01"
+    },
+    "facebook-picture": {
+      "channel": "facebook", "form": "picture",
+      "text": {"max": 2200, "unit": "characters", "confirmed": false}, "hashtags": {"max": 30, "confirmed": false},
+      "picture": {"maxSide": 2048, "minSide": 600, "maxMB": 10, "note": "only the 10 MB is the platform's"},
+      "sources": ["https://developers.facebook.com/docs/graph-api/reference/page/photos/"], "checkedOn": "2027-01-01"
+    },
+    "facebook-text": {
+      "channel": "facebook", "form": "text",
+      "text": {"max": 2200, "unit": "characters", "confirmed": false}, "hashtags": {"max": 30, "confirmed": false},
+      "sources": ["house value: no official page that states a limit was found"], "checkedOn": "2027-01-01"
+    }
+  },
+  "channels": {
+    "facebook": {
+      "name": "Facebook Page", "hosts": ["facebook.com", "www.facebook.com"],
+      "handle": {"min": 5, "max": 50, "pattern": "^[A-Za-z0-9.]+$", "say": "letters, digits and periods", "maxConfirmed": false},
+      "displayName": {"max": 75, "confirmed": false}, "bio": {"max": 101, "confirmed": false},
+      "picture": {"size": "800x800", "note": "at least 320x320 is asked for"},
+      "banner": {"size": "851x315", "maxKB": 100, "safe": "560x315", "note": "phones show a 16:9 middle part; keep what matters inside it"},
+      "comment": {"max": 1000, "confirmed": false},
+      "sources": ["https://www.facebook.com/help/125379114252045", "https://www.facebook.com/help/105399436216001"], "checkedOn": "2027-01-01"
+    },
+    "tiktok": {
+      "name": "TikTok", "hosts": ["tiktok.com", "www.tiktok.com"],
+      "handle": {"min": 2, "max": 24, "pattern": "^[A-Za-z0-9_.]*[A-Za-z0-9_]$", "say": "letters, digits, underscores and periods, no period at the end", "maxConfirmed": true},
+      "displayName": {"max": 30, "confirmed": false}, "bio": {"max": 80, "confirmed": false},
+      "picture": {"size": "800x800", "note": "the size is ours"},
+      "comment": {"max": 150, "confirmed": false},
+      "sources": ["https://www.tiktok.com/support/faq_detail?id=7581821550156962315"], "checkedOn": "2027-01-01"
+    },
+    "instagram": {
+      "name": "Instagram", "hosts": ["instagram.com", "www.instagram.com"],
+      "handle": {"min": 1, "max": 30, "pattern": "^[A-Za-z0-9_.]*[A-Za-z0-9_]$", "say": "letters, digits, underscores and periods, no period at the end", "maxConfirmed": false},
+      "displayName": {"max": 30, "confirmed": false}, "bio": {"max": 150, "confirmed": true},
+      "picture": {"size": "800x800", "note": "the size is ours"},
+      "comment": {"max": 1000, "confirmed": false},
+      "sources": ["https://help.instagram.com/728994388226960/"], "checkedOn": "2027-01-01"
+    },
+    "youtube": {
+      "name": "YouTube", "hosts": ["youtube.com", "www.youtube.com"],
+      "handle": {"min": 3, "max": 30, "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9_.-]*[A-Za-z0-9])?$", "say": "letters, digits, and underscores, hyphens or periods that are not at either end", "maxConfirmed": true},
+      "displayName": {"max": 50, "confirmed": false}, "bio": {"max": 1000, "confirmed": false},
+      "picture": {"size": "800x800", "note": "shown at 98x98; at most 15 MB"},
+      "banner": {"size": "2560x1440", "maxKB": 6000, "safe": "1544x423", "note": "phones and computers show only the middle; keep what matters inside it"},
+      "comment": {"max": 1000, "confirmed": false},
+      "sources": ["https://support.google.com/youtube/answer/11585688", "https://support.google.com/youtube/answer/10456525", "https://support.google.com/youtube/answer/12950272"], "checkedOn": "2027-01-01"
+    }
+  }
+}
