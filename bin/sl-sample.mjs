@@ -5,6 +5,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFi
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { IGNORED } from '../lib/init.mjs';
 import { appPaths } from '../lib/paths.mjs';
 import { saveProfile } from '../lib/profile.mjs';
 
@@ -46,7 +47,7 @@ function newSample(dir, kind) {
   }
   saveProfile(dir, profile);
 
-  writeFileSync(path.join(dir, '.gitignore'), 'store/runs/*/shoot/\nstore/runs/*/cuts/\nstore/library/*\n!store/library/library.json\n');
+  writeFileSync(path.join(dir, '.gitignore'), `${IGNORED.join('\n')}\n`);
   mkdirSync(appPaths(dir).runs, { recursive: true });
   for (const file of profile.audio.music) makeTone(path.join(dir, file));
 }

@@ -76,7 +76,8 @@ suggestion. Write what the owner said to a file and run `sl-content posting <fil
    The pictures are cut from the middle: open them yourself (`store/content/channels/`) before the owner does.
 4. The owner marks each channel on the desk, and may change the bio there.
 5. `sl-content channels brief <channel>` prints the approved values and the path of the brief:
-   `channel-facebook.md`, `channel-tiktok.md`, `channel-instagram.md` or `channel-youtube.md`. Follow it in a browser window
+   `briefs/content/channel-facebook.md`, `briefs/content/channel-tiktok.md`, `briefs/content/channel-instagram.md` or
+   `briefs/content/channel-youtube.md`. Follow it in a browser window
    the owner can see, with your own browser tools; `sl-browser` only knows the store forms. Start with Facebook, because
    Instagram is linked to the Page. **The owner signs up for TikTok and Instagram himself or herself.** Stop at every
    sign-up, sign-in, code, puzzle check and agreement.
@@ -158,7 +159,7 @@ with the owner and say plainly what passed and what did not.
    `review.json`. `failed` names bad files. `waiting` names posts without footage; `shotlist.json` lists the shots. To get
    them: put its `scenes` in the shot list of a new Store run (`sl-run new`, then `sl-shotlist`, `sl-shoot`), cut each as a
    master with `sl-cut`, which puts it in the library, and write its library id in `batch.json`. The other posts need not wait.
-6. Hand `review.json` to one reviewer agent with the brief `POST-REVIEWER.md` (in `briefs/content/`), the app's description
+6. Hand `review.json` to one reviewer agent with the brief `briefs/content/POST-REVIEWER.md`, the app's description
    and its main device. Mend every `fix`, make again, and have only the changed posts looked at again.
 7. `sl-content queue` puts one question on the desk for each post and channel. Tell the owner how many wait, and by when
    (`answerBy`). "Change" comes with a note: change `batch.json`, make, queue again. "No" pulls the post for good on that

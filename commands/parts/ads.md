@@ -17,7 +17,7 @@ can be done again; the steps after it then have to follow again.
    similar games (area 1 of `sl-research index`) must be there too.
 2. `sl-ads facts` lists platform rules older than 60 days. The round refuses to go on with those.
    `sl-ads facts --platform meta` shows one platform's rules with their sources.
-3. `sl-ads research` writes the work file. Give its content and the brief `RESEARCH.md` in the folder `briefs/ads` to
+3. `sl-ads research` writes the work file. Give its content and the brief `briefs/ads/RESEARCH.md` to
    one research agent that can read the web. Save its JSON answer to a file.
 4. If it returned re-read facts, record them first: `sl-ads facts --from <file>`.
 5. `sl-ads research --from <file>` takes the answer or refuses all of it with reasons. Have the agent correct its
@@ -81,7 +81,7 @@ video in a market's platform makes no ad there. Running it again leaves unchange
 ## 4. Made for adults
 
 `sl-ads adults` gives the batch: one line on the game, and each ad with its `print`, contact sheets and texts (paths are under `store/`). Give it and
-the brief `ADULT-REVIEWER.md` in `briefs/ads` to an agent that has not seen your reasons. Save its answer and record
+the brief `briefs/ads/ADULT-REVIEWER.md` to an agent that has not seen your reasons. Save its answer and record
 it unchanged: `sl-ads adults --from <file>`. Never write a verdict yourself. An ad that failed needs another
 text or cut and a new look; a changed ad has to be looked at again.
 

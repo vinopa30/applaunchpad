@@ -9,6 +9,7 @@ import { runDetect } from '../lib/adapter.mjs';
 import { mismatch } from '../lib/devices.mjs';
 import { loadProfile } from '../lib/profile.mjs';
 import { assertValid } from '../lib/schema.mjs';
+import { IGNORED } from '../lib/init.mjs';
 import { tmpDir } from './helpers.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -46,7 +47,7 @@ test('a new sample copy is a complete app and is not registered', () => {
       assert.ok(existsSync(path.join(dir, file)), file);
     }
     assert.deepEqual(readFileSync(path.join(dir, '.gitignore'), 'utf8').trim().split('\n'),
-      ['store/runs/*/shoot/', 'store/runs/*/cuts/', 'store/library/*', '!store/library/library.json']);
+      [...IGNORED]);
   }
   assert.equal(registry(), before);
 });

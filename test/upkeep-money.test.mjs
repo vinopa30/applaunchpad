@@ -52,7 +52,7 @@ test('a yearly cost adds up over its twelve months, and a shared one over its ap
 test('a month with one store missing is not closed: no profit, and never a 0', () => {
   const root = tmpDir();
   const { dir, profile } = makeApp({ upkeep: { fixedCosts: costs } });
-  putNumbers(KEY, '2027-01-05', [n('sales.proceeds', 25.4, usd('apple')), n('sales.proceeds', 5.08, usd('play'))], { root });
+  putNumbers(KEY, '2027-01-05', [n('sales.proceeds', 25.4, usd('apple')), { ...n('sales.proceeds', 5.08, usd('play')), estimated: true }], { root });
   putNumbers(KEY, '2027-01-31', [n('payout.final', 24.13, usd('apple'))], { root });
   const report = writeMonth(dir, profile, { month: '2027-01', today: TODAY, root });
   const [app] = report.apps;
@@ -94,6 +94,19 @@ test('every total is the sum of its rows, currencies are never mixed, and a diff
   // the printed page adds up too
   const printed = [...readFileSync(markdown, 'utf8').matchAll(/^\| [^|]+ \| \*{0,2}(-?)\$([\d.]+)\*{0,2} \|$/gm)].map((m) => (m[1] ? -1 : 1) * Math.round(Number(m[2]) * 100));
   assert.equal(sum(printed.slice(0, -1)), printed.at(-1));
+});
+
+test('the months as the stores close them: Apple\'s April can end in May, Google replaces its estimates', () => {
+  const root = tmpDir();
+  const { dir, profile } = makeApp();
+  const month = (m) => writeMonth(dir, profile, { month: m, today: '2027-07-20', root, noPayout: [] }).apps[0];
+  putNumbers(KEY, '2027-05-01', [n('payout.final', 40, usd('apple'))], { root });
+  putNumbers(KEY, '2027-05-29', [n('payout.final', 7, usd('apple'))], { root });
+  for (const m of ['2027-04', '2027-05']) putNumbers(KEY, `${m}-12`, [n('sales.proceeds', 3, usd('play'))], { root });
+  assert.deepEqual(['2027-04', '2027-05'].map((m) => month(m).profit[0].total), [4300, 1000]);
+  // one day still estimated, and Google's month is open
+  putNumbers(KEY, '2027-05-13', [{ ...n('sales.proceeds', 3, usd('play')), estimated: true }], { root });
+  assert.deepEqual(month('2027-05').open, ['Google Play: not closed yet']);
 });
 
 test('what nobody collected is said, and holds the result back where it must', () => {

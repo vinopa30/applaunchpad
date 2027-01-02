@@ -7,7 +7,7 @@ import {
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runDetect } from '../lib/adapter.mjs';
-import { detectCommands, initDetect, initWrite } from '../lib/init.mjs';
+import { IGNORED, detectCommands, initDetect, initWrite } from '../lib/init.mjs';
 import { appPaths } from '../lib/paths.mjs';
 import { findApp, loadRegistry } from '../lib/profile.mjs';
 import { validate } from '../lib/schema.mjs';
@@ -167,7 +167,7 @@ test('write creates a valid profile with honest empties and registers the app', 
   assert.ok(existsSync(registry));
   assert.deepEqual(JSON.parse(readFileSync(appPaths(dir).scenes, 'utf8')), []);
   assert.equal(readFileSync(path.join(dir, '.gitignore'), 'utf8'),
-    'store/runs/*/shoot/\nstore/runs/*/cuts/\nstore/library/*\n!store/library/library.json\n');
+    `${IGNORED.join('\n')}\n`);
   // art/icon.png is not there yet
   assert.ok(out.warnings.some((w) => /art\/icon\.png/.test(w)));
 });
@@ -251,7 +251,7 @@ test('overrides are kept, and an existing .gitignore and scene list are only add
   }));
   assert.equal(readFileSync(path.join(dir, '.gitignore'), 'utf8'),
     'node_modules/\nstore/runs/*/cuts/\n!store/library/library.json\n'
-    + 'store/runs/*/shoot/\nstore/library/*\n!store/library/library.json\n');
+    + `store/runs/*/shoot/\nstore/library/*\n!store/library/library.json\n${IGNORED.slice(4).join('\n')}\n`);
   assert.equal(readFileSync(appPaths(dir).scenes, 'utf8'), '[{"kept": true}]');
   const profile = profileOf(dir);
   assert.deepEqual(profile.locales, ['de-DE']);

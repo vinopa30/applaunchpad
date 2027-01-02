@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 // what the toolkit itself runs: not the code it puts into an app, a site or a page
 const code = ['lib', 'bin', 'desk', 'review'].flatMap((dir) => readdirSync(path.join(ROOT, dir), { recursive: true })
-  .filter((f) => f.endsWith('.mjs')).map((f) => `${dir}/${f}`)).sort();
+  .filter((f) => f.endsWith('.mjs')).map((f) => `${dir}/${f}`)).filter((f) => f !== 'lib/site/assets/count.mjs').sort();
 
 // without comments, so that a sentence about a thing is not taken for the thing
 const source = (file) => readFileSync(path.join(ROOT, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');

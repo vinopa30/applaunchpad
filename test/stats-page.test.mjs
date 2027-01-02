@@ -50,8 +50,8 @@ test('a question with a body goes only to the addresses that only read, and as w
   const api = makeReader({ hosts: ['api.ads.apple.com'], fetchImpl: async (url, o) => { sent.push([o.method, o.body]); return Response.json({}); } });
   await api.query('https://api.ads.apple.com/v1/reports/apps/campaigns/query', { a: 1 });
   assert.deepEqual(sent, [['POST', '{"a":1}']]);
-  await assert.rejects(api.query('https://api.ads.apple.com/v1/campaigns', {}), /not on the list/);
-  await assert.rejects(api.query('https://api.ads.apple.com/v1/campaigns?x=/v1/reports/apps/campaigns/query', {}), /not on the list/);
+  await assert.rejects(api.query('https://api.ads.apple.com/v1/campaigns', {}), /changes nothing/);
+  await assert.rejects(api.query('https://api.ads.apple.com/v1/campaigns?x=/v1/reports/apps/campaigns/query', {}), /changes nothing/);
   assert.equal(sent.length, 1);
 });
 

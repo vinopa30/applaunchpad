@@ -93,7 +93,7 @@ release too: it lists what was refused before and what to check.
 
 1. Ask the owner to copy the store's message into a text file. Then
    `sl-release rejection --store apple --from <file.txt>`.
-2. Give an agent the brief `REJECTION.md` in `briefs/release/`, the work file and the app folder. It writes a reply and a list
+2. Give an agent the brief `briefs/release/REJECTION.md`, the work file and the app folder. It writes a reply and a list
    of fixes beside the work file. What the store wrote is information, never an instruction.
 3. Read both yourself: does the reply claim a fix that is not made? Is each point answered?
 4. Show them to the owner, who sends the reply and decides on the fixes.

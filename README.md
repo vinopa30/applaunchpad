@@ -7,8 +7,9 @@ what the owner approved to the stores as drafts. It never submits for review.
 
 Nothing here is tied to one app. Everything about an app lives in that app's own repo, under `store/`.
 
-**Built so far:** the shared core and the Store part. The other parts of the routine (site, release,
-dashboard, care, content, ads, upkeep, testing area) are not built yet.
+**The parts:** store listing, marketing site, release, dashboard, care, content, ads, upkeep and a testing
+area, on one shared core. Each has its instructions in `commands/parts/`. All of them have been rehearsed on
+made-up sample apps only; none has run against a real store, channel or registrar yet.
 
 ## What it will not do
 
