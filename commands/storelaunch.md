@@ -43,7 +43,7 @@ the toolkit: report it. A missing package means `npm install` in the toolkit, wh
 
 | Command | What to do |
 |---|---|
-| `/storelaunch` | Status: `sl-profile where`, `sl-run latest`, `sl-learnings report store`. Say where the run stands, what is next, which parts are not built, and ask what to run. With no profile, offer `init` |
+| `/storelaunch` | Status: `sl-profile where`, `sl-run latest`, `sl-learnings report store`. Say where the run stands and what is next. For each other part with a folder under `store/`, run its `status` if it has one. Then ask what to run. With no profile, offer `init` |
 | `/storelaunch store` | Resume the unfinished run, or start one ("Starting a run") and go through the phases |
 | `/storelaunch init` | Set up a new app (next section) |
 | `/storelaunch ready` | Phase `ready` only, then report. It needs a run: use the unfinished one or start one |
@@ -530,5 +530,10 @@ Tell the owner when one of these matters to their app:
   earlier ones, which the owner removes by hand.
 - Apple's privacy form is filled in only for an app that collects no data.
 - Real pushes and real console pages are unproven until an app's first live run. Play may refuse a listing push.
+- No part has run against a real store, channel, registrar, scheduler or ad platform yet. Treat the first live run of
+  each as a trial: one part at a time, the owner watching, and the result checked on the real page.
+- No command switches anything to live. The owner sets `live.<what>` in the profile, one kind at a time.
+- App Store page views and crash counts need an analytics report request, made once with an Admin key. The owner makes it.
+- An act whose result is unknown stays blocked until somebody looks. No command settles it; say what has to be checked.
 - When readiness marks Google Play blocked because the app record is missing, the create-app form is refused
   with the rest of Play's forms: the owner creates the app by hand, then readiness is run again.
