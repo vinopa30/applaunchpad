@@ -48,7 +48,10 @@ function card({ ask, state, changed, choice, note, seen, media, unusable }) {
     const b = el('button', { textContent: label, data: { state: name }, 'aria-pressed': String(state === name) });
     b.addEventListener('click', () => {
       if (text && text.value !== ask.text) { $('status').textContent = 'Save your text first.'; return; }
-      act('/api/mark', { id: ask.id, state: state === name ? null : name, note: noteBox.value, choice: picked() ?? undefined, seen }, ask.id);
+      // from what was typed, not from the box: a redraw may have put a new box in its place
+      const typed = drafts.get(ask.id)?.note ?? note;
+      if (name === 'change' && state !== name && typed.trim() === '') { $('status').textContent = 'Say what should change first.'; noteBox.focus(); return; }
+      act('/api/mark', { id: ask.id, state: state === name ? null : name, note: typed, choice: picked() ?? undefined, seen }, ask.id);
     });
     return b;
   };
