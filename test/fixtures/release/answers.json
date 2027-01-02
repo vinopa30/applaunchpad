@@ -1,0 +1,16 @@
+[
+  {"url": "https://api.appstoreconnect.apple.com/v1/apps", "body": {"data": [{"type": "apps", "id": "9", "attributes": {"bundleId": "com.example.sample"}}]}},
+  {"url": "https://api.appstoreconnect.apple.com/v1/apps/9/appStoreVersions", "body": {"data": [{"type": "appStoreVersions", "id": "v1", "attributes": {"versionString": "1.2.0", "appVersionState": "READY_FOR_DISTRIBUTION"}, "relationships": {"build": {"data": {"type": "builds", "id": "b1"}}, "appStoreVersionPhasedRelease": {"data": {"type": "appStoreVersionPhasedReleases", "id": "p1"}}}}], "included": [{"type": "builds", "id": "b1", "attributes": {"version": "7"}}, {"type": "appStoreVersionPhasedReleases", "id": "p1", "attributes": {"phasedReleaseState": "ACTIVE", "currentDayNumber": 2}}]}},
+  {"url": "https://api.appstoreconnect.apple.com/v1/apps/9/betaFeedbackScreenshotSubmissions", "body": {"data": []}},
+  {"url": "https://api.appstoreconnect.apple.com/v1/apps/9/betaFeedbackCrashSubmissions", "body": {"data": []}},
+  {"method": "PATCH", "url": "https://api.appstoreconnect.apple.com/v1/appStoreVersionPhasedReleases/p1", "body": {}},
+  {"url": "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.example.sample/tracks/production/releases", "body": {"releases": [{"releaseName": "1.2.0", "track": "production", "activeArtifacts": [{"versionCode": 7}], "releaseLifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED"}]}},
+  {"url": "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.example.sample/tracks/beta/releases", "body": {"releases": []}},
+  {"url": "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.example.sample/tracks/alpha/releases", "body": {"releases": []}},
+  {"url": "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.example.sample/tracks/qa/releases", "body": {"releases": []}},
+  {"method": "POST", "url": "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.example.sample/edits", "body": {"id": "e1"}},
+  {"url": "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.example.sample/edits/e1/tracks/production", "body": {"track": "production", "releases": [{"name": "1.2.0", "versionCodes": ["7"], "status": "inProgress", "userFraction": 0.01}, {"name": "1.1.0", "versionCodes": ["6"], "status": "completed"}]}},
+  {"method": "PUT", "url": "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.example.sample/edits/e1/tracks/production", "body": {}},
+  {"method": "POST", "url": "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.example.sample/edits/e1:commit", "body": {}},
+  {"method": "DELETE", "url": "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.example.sample/edits/e1", "status": 204}
+]
