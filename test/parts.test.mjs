@@ -20,10 +20,10 @@ test('only the desk page marks for the owner', () => {
   assert.deepEqual(using(/deskPaths\([^)]*\)\.decisions/), ['lib/desk.mjs']);
 });
 
-test('only the shared connection and the Google sign-in reach the network', () => {
+test('only the shared connection and the sign-ins reach the network', () => {
   const network = /(?<![.\w])fetch\s*\(|globalThis\.fetch|from 'node:(https|net|tls)'|from 'undici'|\bhttp\.(request|get)\(/;
   assert.deepEqual(using(network).filter((f) => f !== 'lib/browser-window.mjs'), []);
-  assert.deepEqual(using(/fetchImpl = fetch/), ['lib/remote.mjs', 'lib/store-auth.mjs']);
+  assert.deepEqual(using(/fetchImpl = fetch/), ['lib/remote.mjs', 'lib/stats/collect-appleads.mjs', 'lib/store-auth.mjs']);
   // that one asks its own Chrome, on this machine
   assert.deepEqual(source('lib/browser-window.mjs').match(/fetch\(.[a-z]+:\/\/[\d.]+:/g), ['fetch(`http://127.0.0.1:']);
 });
