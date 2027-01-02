@@ -9,7 +9,7 @@ import { buildDir, buildSite, currentBuild, siteRound } from '../lib/site/build.
 import { checkSite } from '../lib/site/check.mjs';
 import { askDomain, buyDomain, domainOptions } from '../lib/site/domains.mjs';
 import { askId, askVersion, goLive, preview, versions } from '../lib/site/hosting.mjs';
-import { collect, propose, startSnapshot } from '../lib/site/numbers.mjs';
+import { collect, propose, startSnapshot, today as counterDay } from '../lib/site/numbers.mjs';
 import { serveBuild } from '../lib/site/serve.mjs';
 
 const USAGE = `usage:
@@ -70,7 +70,8 @@ await cli('site', USAGE, {
   show: { run: show },
   preview: { options: ['round'], run: ({ dir, options }) => preview(dir, { id: options.round }) },
   ask: { options: ['round', 'what', 'why'], run: ({ dir, options }) => askVersion(dir, { id: options.round, what: options.what, why: options.why }) },
-  live: { options: ['round'], run: ({ dir, options }) => goLive(dir, { id: options.round, today: localDate() }) },
+  // the counter's day, because before and after a version are compared in those days
+  live: { options: ['round'], run: ({ dir, options }) => goLive(dir, { id: options.round, today: counterDay() }) },
   domains: { args: [0, 20], run: ({ dir, args }) => domainOptions(dir, { names: args, today: localDate() }) },
   'domain-ask': { args: [1, 1], run: ({ dir, args }) => askDomain(dir, args[0], { today: localDate() }) },
   'domain-buy': { args: [1, 1], run: ({ dir, args }) => buyDomain(dir, args[0], { today: localDate() }) },

@@ -133,6 +133,16 @@ test('refused, with nothing bought: every reason', async () => {
   assert.equal(r.bought.length, 0);
 });
 
+test('recorded prices never stand for real ones when a purchase is live', async () => {
+  const dir = app();
+  const r = registrar();
+  await approved(dir, r);
+  writeFileSync(path.join(dir, 'store', 'fixture-site.json'), '[]');
+  await assert.rejects(buyDomain(dir, NAME, r.options), /remove the recordings/);
+  await assert.rejects(askDomain(dir, NAME, r.options), /remove the recordings/);
+  assert.equal(r.bought.length, 0);
+});
+
 test('a lost answer never buys twice, not even another name; a clear refusal may be tried again', async () => {
   const dir = app();
   const r = registrar({ buy: (json) => json({ code: 'expected_price_mismatch', message: 'for Pat Example' }, 400) });

@@ -216,8 +216,22 @@ test('the second version needs its change in words, and an older round cannot po
   markAsk(dir, ask.id, { state: 'ok' });
   await goLive(dir, v.options);
   assert.deepEqual(versions(dir).map((x) => x.what), ['The first version of the site', 'A new first line']);
-  await assert.rejects(goLive(dir, { ...v.options, id: first }), /a newer version has replaced it/);
+  await assert.rejects(goLive(dir, { ...v.options, id: first }), /a newer version than round .* is live/);
   assert.equal(askState(dir, ask.id).state, 'ok');
+});
+
+test('an older approved round that never went live cannot replace a newer live one', async () => {
+  const dir = await ready();
+  const old = siteRound(dir).id;
+  approve(dir);
+  await buildSite(dir, { today, fresh: true });
+  passCheck(dir);
+  assert.notEqual(siteRound(dir).id, old);
+  approve(dir);
+  const v = vercel();
+  await goLive(dir, v.options);
+  await assert.rejects(goLive(dir, { ...v.options, id: old }), /a newer version than round/);
+  assert.equal(v.made().length, 1);
 });
 
 test('going live needs the key name and the team', async () => {
