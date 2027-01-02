@@ -10,12 +10,16 @@ import { list } from '../lib/learnings.mjs';
 import { loadProfile } from '../lib/profile.mjs';
 import { addDays, putNumbers } from '../lib/stats.mjs';
 import { askBeforeAfter, changed, compare, readBeforeAfter } from '../lib/tests/before-after.mjs';
+import { checkPlan } from '../lib/tests/analytics.mjs';
 import { load } from '../lib/tests/book.mjs';
 import { dailyCheck } from '../lib/tests/check.mjs';
+import { askEconomy } from '../lib/tests/economy.mjs';
 import { gauss, random } from '../lib/tests/math.mjs';
 import { propose, runModel, saveModel } from '../lib/tests/model.mjs';
+import { readResult } from '../lib/tests/read.mjs';
 import { writeReport } from '../lib/tests/report.mjs';
 import { rates, simulate } from '../lib/tests/simulate.mjs';
+import { askStore } from '../lib/tests/store.mjs';
 import { appFolder } from './fixtures/tests/app.mjs';
 import { tmpDir } from './helpers.mjs';
 
@@ -227,4 +231,23 @@ test('an empty app gets a page and a panel, not a crash or a made-up number', as
   assert.match(readFileSync(page, 'utf8'), /No test is running/);
   assert.deepEqual((await dailyCheck(dir, loadProfile(dir), { today: TODAY })).tests, []);
   assert.throws(() => load(dir, '2027-01-01-a'), /no tests round/);
+});
+
+test('the examples in the instructions are ones the code takes', async () => {
+  const text = readFileSync(new URL('../commands/parts/tests.md', import.meta.url), 'utf8');
+  const [model, store, results, counting, economy, numbers, before] = [...text.matchAll(/```json\n([\s\S]*?)```/g)].map((m) => JSON.parse(m[1]));
+  const dir = appFolder();
+  const profile = loadProfile(dir);
+  const root = tmpDir();
+  const at = { today: TODAY, root };
+  assert.equal(runModel(profile, model, at).proposals.length, 1);
+  assert.deepEqual(checkPlan(counting), []);
+  // the example's picture is a placeholder, so everything up to it has to be right
+  await assert.rejects(askStore(dir, profile, store, at), /there is no picture/);
+  const { ok, plan } = askEconomy(dir, profile, economy, at);
+  assert.equal(ok, true);
+  assert.equal(readResult({ plan: { ...plan, start: '2027-01-05' } }, numbers).status, 'running');
+  assert.deepEqual(Object.keys(results.groups), ['original', store.variants[0].name]);
+  pages(root, { from: '2027-01-01', days: 31 });
+  assert.ok(askBeforeAfter(dir, profile, before, at).due);
 });
