@@ -45,6 +45,21 @@ test('real: a write needs the live gate at the moment of sending, a read-only co
   assert.equal(writeMode({ sample: true, live: { domain: true } }, 'domain'), 'recorded');
 });
 
+test('a question asked by POST needs no gate, and only the listed addresses count as one', async () => {
+  const calls = [];
+  const fetchImpl = async (u, o) => { calls.push([String(u), o.method]); return Response.json({ rows: [] }); };
+  const host = 'playdeveloperreporting.googleapis.com';
+  const asked = `https://${host}/v1beta1/apps/com.example.app/crashRateMetricSet:query`;
+  const r = makeRemote({ mode: 'real', hosts: [host, ...hosts], profile: {}, fetchImpl });
+  await r.query(asked, {});
+  assert.deepEqual(calls, [[asked, 'POST']]);
+  for (const bad of [url, `${asked}?x=1`, `https://${host}/v1beta1/apps/a/../b:delete`]) await assert.rejects(r.query(bad, {}), /changes nothing/);
+  await assert.rejects(r.send('POST', asked, {}, { query: true }), /may only read/);
+  assert.equal(calls.length, 1);
+  const rec = makeRemote({ mode: 'recorded', hosts: [host], recorded: [{ method: 'POST', url: asked, body: { rows: [1] } }] });
+  assert.deepEqual([(await rec.query(asked, {})).body.rows, rec.sent], [[1], []]);
+});
+
 test('an error carries neither the headers nor the query', async () => {
   const fetchImpl = async () => { throw new TypeError('secret-token in here', { cause: { code: 'ECONNRESET' } }); };
   const r = makeRemote({ mode: 'real', hosts, headers: { authorization: 'Bearer secret-token' }, fetchImpl });

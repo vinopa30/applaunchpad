@@ -8,7 +8,6 @@ import { collectCrashes } from '../lib/care/crashes.mjs';
 import { markFixed, ranked } from '../lib/care/feedback.mjs';
 import { carePaths, writeLines } from '../lib/care/files.mjs';
 import { measure, start } from '../lib/care/learnings.mjs';
-import { readByPost } from '../lib/care/open.mjs';
 import { collectReviews } from '../lib/care/reviews.mjs';
 import { intake } from '../lib/care/support.mjs';
 import { fileTasks, putTasks } from '../lib/care/tasks.mjs';
@@ -38,19 +37,6 @@ test('crashes: rates into the stats, no rate is left out, the newest Apple repor
   const later = await collectCrashes({ ...a, today: TODAY, root });
   assert.match(later.play.failed, /no recorded/);
   assert.equal(json(carePaths(a.dir).crashes).play.issues.length, 1);
-});
-
-test('the one read that is a POST goes to one address only, and its errors show nothing', async () => {
-  const good = 'https://playdeveloperreporting.googleapis.com/v1beta1/apps/com.x.y/crashRateMetricSet:query';
-  const calls = [];
-  const fetchImpl = async (u, o) => { calls.push(o); return Response.json({ rows: [] }); };
-  assert.deepEqual(await readByPost(good, { a: 1 }, 'Bearer secret', { fetchImpl }), { rows: [] });
-  assert.equal(calls[0].redirect, 'error');
-  for (const bad of [good.replace('https', 'http'), good.replace('googleapis.com', 'googleapis.com.evil.test'), good.replace('crashRateMetricSet:query', 'x:delete'), `${good}/../../y`]) {
-    await assert.rejects(readByPost(bad, {}, 'Bearer secret', { fetchImpl }), /may not/);
-  }
-  await assert.rejects(readByPost(good, {}, 'Bearer secret', { fetchImpl: async () => { throw new Error('Bearer secret'); } }), (e) => !/secret/.test(e.message));
-  assert.equal(calls.length, 1);
 });
 
 async function grouped(options) {

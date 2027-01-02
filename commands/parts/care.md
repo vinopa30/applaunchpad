@@ -38,7 +38,7 @@ Start with `sl-care status`: what has no answer, what is on the desk, what is op
    weekly, and tell the owner that older ones are in the Play Console.
 2. `sl-care work replies` writes a work file and prints where it is and where the filled copy goes. `left` is how many did
    not fit: run it again after this batch.
-3. Fill it in by `REPLIES.md` in `<toolkit>/briefs/care/`, yourself or with one agent given that brief, the work file and the
+3. Fill it in by `briefs/care/REPLIES.md`, yourself or with one agent given that brief, the work file and the
    name of the filled file.
 4. `sl-care take <filled.json>` checks each draft (length, banned words, promises, refunds, personal data, links, near copies)
    and puts the good ones on the desk. Exit 1 means some are under `problems`: rewrite those and take the file again. What is
@@ -56,7 +56,7 @@ The scripts read no mailbox and send no mail. Without a mail connector, the owne
 
 1. Write the new messages to a file as `[{"id", "from", "subject", "text", "date"}]` and run `sl-care support --from <messages.json>`.
    `id` is the mail's own id, so that you find it again. The address is not kept. Delete your file afterwards.
-2. `sl-care work support`, fill it in by `REPLIES.md`, `sl-care take <filled.json>`, desk: as above.
+2. `sl-care work support`, fill it in by `briefs/care/REPLIES.md`, `sl-care take <filled.json>`, desk: as above.
 3. `sl-care answers` prints the approved ones. If its `mode` is `rehearsal`, do not send them. If it is `live`, send each exactly as
    printed, as a reply to that message, and at once run `sl-care answered <ask id> --on <date>`. If you are not sure whether one went out, look in the
    sent mail before doing anything.
@@ -72,7 +72,7 @@ says so. Play shows no rate for an app with few users: that is "no data", not "n
 
 ### The feedback list
 
-1. `sl-care work feedback` gives what has no group yet, from reviews, comments, mail, testers and crash reports. Fill it in by `FEEDBACK.md`
+1. `sl-care work feedback` gives what has no group yet, from reviews, comments, mail, testers and crash reports. Fill it in by `briefs/care/FEEDBACK.md`
    in `<toolkit>/briefs/care/`, then `sl-care take <filled.json>`.
 2. `sl-care feedback` prints the list: people × severity × how recent, with the working of each score. Show the working. Crash reports count
    everyone it happened to, and the rest only those who wrote: say that when they are side by side.

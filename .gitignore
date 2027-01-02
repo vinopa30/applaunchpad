@@ -10,3 +10,4 @@ fastlane/vendor/
 fastlane/.bundle/
 fastlane/report.xml
 fastlane/README.md
+.claude/

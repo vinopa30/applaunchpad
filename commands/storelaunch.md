@@ -1,6 +1,6 @@
 ---
 description: Prepare an app's App Store and Google Play listing from its finished build, have the owner approve it on one page, and send it to the stores as drafts.
-argument-hint: "[store | init | ready | redo <stage> | push | browser | learnings]"
+argument-hint: "[store | init | ready | redo <stage> | push | browser | learnings | site | release | stats | care | content | ads | upkeep | test]"
 ---
 
 # /storelaunch
@@ -52,29 +52,37 @@ the toolkit: report it. A missing package means `npm install` in the toolkit, wh
 | `/storelaunch browser` | Phase `browser` for an approved run |
 | `/storelaunch learnings` | `sl-learnings report`, and print its text |
 
-These are planned and not built. Say "not built yet" with the phase, and do not improvise them:
+The other parts each have their own instructions. Read the part's file, whole, before running anything of it;
+what holds throughout (below) applies to all of them.
 
-| Command | Part | Phase |
+| Command | Part | Instructions |
 |---|---|---|
-| `/storelaunch site` | Marketing site and domain | Phase 2 |
-| `/storelaunch release` | Build, testers, rollout | Phase 3 |
-| `/storelaunch stats` | Dashboard | Phase 4 |
-| `/storelaunch care` | Reviews, support, crashes | Phase 5 |
-| `/storelaunch content` | Social channels and posts | Phase 6 |
-| `/storelaunch ads` | Ad research and ad kit | Phase 7 |
-| `/storelaunch upkeep` | Renewals and money report | Phase 8 |
-| `/storelaunch test` | Testing area (split tests) | Phase 9 |
+| `/storelaunch site` | Marketing site and domain | `commands/parts/site.md` |
+| `/storelaunch release` | Build, testers, review watch, rollout | `commands/parts/release.md` |
+| `/storelaunch stats` | Dashboard of app, ad and post numbers | `commands/parts/stats.md` |
+| `/storelaunch care` | Reviews, support, crashes, alerts, feedback | `commands/parts/care.md` |
+| `/storelaunch content` | Social channels and posts | `commands/parts/content.md` |
+| `/storelaunch ads` | Ad research and ad kit | `commands/parts/ads.md` |
+| `/storelaunch upkeep` | Renewals, key backups, money report | `commands/parts/upkeep.md` |
+| `/storelaunch test` | Testing area (split tests, analytics) | `commands/parts/tests.md` |
+
+Each asks the owner on one page, the desk: `commands/parts/desk.md`. Order for a new app: store, site, release, stats and
+care from launch day; content may start before launch; ads once a store page is live; upkeep monthly; tests when there
+is traffic.
 
 ## What holds throughout
 
-**Every write is a rehearsal** unless the app's profile says `live.push: true` or `live.browser: true`. Never set
+**Every write is a rehearsal** unless the app's profile says `live.<what>: true` for that kind of write (`push` and `browser`
+for a Store run; each part's file names its own). Never set
 these yourself, and do not offer to: going live is the owner's own edit of `store/profile.json`, after a
 rehearsal they have read. A profile marked `sample` can never be live. A rehearsed push reads no key and starts
 no upload tool; it writes what would be sent. Rehearsed browser work reaches stand-in pages on this machine
 only. Say "rehearsal" in every report of one.
 
-**Never, in any mode:** submit or send for review, publish, release or roll out, upload a build, change a track,
-accept an agreement, enter banking or tax details, spend money, start an ad campaign, make a video public,
+**Never, in a Store run:** publish, release or roll out, upload a build or change a track. The release part may do
+the named ones of these, after the owner's OK on the desk.
+
+**Never, in any part or mode:** submit or send for review, accept an agreement, enter banking or tax details, spend money (one exception: the exact domain at the exact price the owner approved on the desk), start an ad campaign, make a video public,
 delete anything in an account, sign up an account, sign in or type a code for the owner, solve a puzzle check,
 create or move a signing key, or put a store key in a file, a log or another machine. The browser driver
 refuses such buttons itself. That is a safety net, not a licence to try: do not reach a console by any other

@@ -47,7 +47,7 @@ test('Google is asked with a token for the crash numbers, ClickUp with the plain
   const a = app({ live: ['tasks'] });
   const rsa = generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs8', format: 'pem' });
   const g = recorder();
-  await openRemote({ ...a, host: VITALS }, (remote, { query }) => query(`https://${VITALS}/v1beta1/apps/com.x/crashRateMetricSet:query`, {}),
+  await openRemote({ ...a, host: VITALS }, (remote) => remote.query(`https://${VITALS}/v1beta1/apps/com.x/crashRateMetricSet:query`, {}),
     { securityBin: keychain(JSON.stringify({ client_email: 'a@example.com', private_key: rsa })), fetchImpl: g.fetchImpl });
   assert.deepEqual(g.calls.at(-1), { url: `https://${VITALS}/v1beta1/apps/com.x/crashRateMetricSet:query`, method: 'POST', auth: 'Bearer lent' });
   const c = recorder();

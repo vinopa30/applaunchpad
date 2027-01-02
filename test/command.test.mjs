@@ -14,6 +14,7 @@ const FILE = path.join(ROOT, 'commands', 'storelaunch.md');
 const PARTS = path.join(ROOT, 'commands', 'parts');
 // the routine, then the instructions of each later part, which the routine sends the session to
 const partFiles = readdirSync(PARTS).filter((f) => f.endsWith('.md')).sort();
+const routine = readFileSync(FILE, 'utf8');
 const text = [FILE, ...partFiles.map((f) => path.join(PARTS, f))].map((f) => readFileSync(f, 'utf8')).join('\n');
 
 const scripts = readdirSync(path.join(ROOT, 'bin')).filter((f) => /^sl-.*\.mjs$/.test(f)).map((f) => f.slice(0, -4)).sort();
@@ -70,13 +71,12 @@ test('every "decide" it gives is one sl-profile knows', () => {
 });
 
 test('every phase has its heading, in the order the run goes through them', () => {
-  const headings = text.match(/^### .*$/gm).flatMap((h) => [...h.matchAll(/`([a-z]+)`/g)].map((m) => m[1]));
+  const headings = routine.match(/^### .*$/gm).flatMap((h) => [...h.matchAll(/`([a-z]+)`/g)].map((m) => m[1]));
   assert.deepEqual(headings.filter((h) => PHASES.includes(h)), [...PHASES]);
 });
 
 test('every brief it names exists, and every brief is named', () => {
-  const there = ['briefs', 'briefs/forms'].flatMap((dir) => readdirSync(path.join(ROOT, dir))
-    .filter((f) => f.endsWith('.md')).map((f) => `${dir}/${f}`));
+  const there = readdirSync(path.join(ROOT, 'briefs'), { recursive: true }).filter((f) => f.endsWith('.md')).map((f) => `briefs/${f}`);
   assert.deepEqual(unique(text.match(/\bbriefs\/[\w/-]+\.md/g)), there.sort());
 });
 
@@ -86,11 +86,10 @@ test('the commands of Phase 1 are all there', () => {
   }
 });
 
-test('each part not built yet is named with its phase', () => {
-  const phases = { site: 2, release: 3, stats: 4, care: 5, content: 6, ads: 7, upkeep: 8, test: 9 };
-  for (const [name, phase] of Object.entries(phases)) {
-    assert.match(text, new RegExp(`^\\| \`/storelaunch ${name}\` \\|.*\\| Phase ${phase} \\|$`, 'm'), name);
-  }
+test('each part has its command, and its instructions are where the routine says', () => {
+  const named = [...routine.matchAll(/^\| `\/storelaunch [a-z]+` \|.*`commands\/parts\/([a-z]+\.md)` \|$/gm)].map((m) => m[1]);
+  assert.equal(named.length, 8);
+  assert.deepEqual([...named, 'desk.md'].sort(), partFiles);
 });
 
 test('it carries no path, host or address of one machine', () => {
