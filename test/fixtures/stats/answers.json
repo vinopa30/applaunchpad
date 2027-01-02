@@ -1,0 +1,612 @@
+[
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/apps",
+  "body": {
+   "data": [
+    {
+     "type": "apps",
+     "id": "1001",
+     "attributes": {
+      "name": "Paid One",
+      "bundleId": "com.example.paid",
+      "sku": "PAID"
+     }
+    },
+    {
+     "type": "apps",
+     "id": "1002",
+     "attributes": {
+      "name": "Free Two",
+      "bundleId": "com.example.free",
+      "sku": "FREE"
+     }
+    }
+   ],
+   "links": {}
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/salesReports?filter[reportDate]=2026-12-08",
+  "body": {
+   "$gzip": "Provider\tProvider Country\tSKU\tDeveloper\tTitle\tVersion\tProduct Type Identifier\tUnits\tDeveloper Proceeds\tBegin Date\tEnd Date\tCustomer Currency\tCountry Code\tCurrency of Proceeds\tApple Identifier\tCustomer Price\tPromo Code\tParent Identifier\tSubscription\tPeriod\tCategory\tCMB\tDevice\tSupported Platforms\tProceeds Reason\tPreserved Pricing\tClient\tOrder Type\nAPPLE\tUS\tPAID\tExample\tPaid One\t1.0\t1F\t3\t2.54\t12/08/2026\t12/08/2026\tUSD\tUS\tUSD\t1001\t2.99\t \t \t \t \t \t \t \t \t \t \t \t \nAPPLE\tUS\tPAID\tExample\tPaid One\t1.0\t1F\t1\t2.14\t12/08/2026\t12/08/2026\tEUR\tDE\tEUR\t1001\t2.99\t \t \t \t \t \t \t \t \t \t \t \t \nAPPLE\tUS\tPAID\tExample\tPaid One\t1.0\t1F\t-1\t2.54\t12/08/2026\t12/08/2026\tUSD\tUS\tUSD\t1001\t-2.99\t \t \t \t \t \t \t \t \t \t \t \t \nAPPLE\tUS\tPAID\tExample\tPaid One\t1.0\t1F\t1\t0\t12/08/2026\t12/08/2026\tUSD\tUS\tUSD\t1001\t0\t \t \t \t \t \t \t \t \t \t \t \t \nAPPLE\tUS\tPAID\tExample\tPaid One\t1.0\t3F\t5\t0\t12/08/2026\t12/08/2026\tUSD\tUS\tUSD\t1001\t0\t \t \t \t \t \t \t \t \t \t \t \t \nAPPLE\tUS\tPAID\tExample\tPaid One\t1.0\t7F\t9\t0\t12/08/2026\t12/08/2026\tUSD\tUS\tUSD\t1001\t0\t \t \t \t \t \t \t \t \t \t \t \t \nAPPLE\tUS\tFREE\tExample\tFree Two\t1.0\t1F\t10\t0\t12/08/2026\t12/08/2026\tUSD\tUS\tUSD\t1002\t0\t \t \t \t \t \t \t \t \t \t \t \t \nAPPLE\tUS\tcoins\tExample\tCoins\t1.0\tIA1\t2\t0.84\t12/08/2026\t12/08/2026\tUSD\tUS\tUSD\t5001\t0.99\t \tFREE\t \t \t \t \t \t \t \t \t \t \n"
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/salesReports?filter[reportDate]=2026-10-20",
+  "body": {
+   "$gzip": "Provider\tProvider Country\tSKU\tDeveloper\tTitle\tVersion\tProduct Type Identifier\tUnits\tDeveloper Proceeds\tBegin Date\tEnd Date\tCustomer Currency\tCountry Code\tCurrency of Proceeds\tApple Identifier\tCustomer Price\tPromo Code\tParent Identifier\tSubscription\tPeriod\tCategory\tCMB\tDevice\tSupported Platforms\tProceeds Reason\tPreserved Pricing\tClient\tOrder Type\nAPPLE\tUS\tPAID\tExample\tPaid One\t1.0\t1F\t2\t2.54\t10/20/2026\t10/20/2026\tUSD\tUS\tUSD\t1001\t2.99\t \t \t \t \t \t \t \t \t \t \t \t \n"
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/salesReports?filter[reportDate]=2026-12-07",
+  "status": 404,
+  "body": {
+   "errors": [
+    {
+     "status": "404",
+     "code": "NOT_FOUND",
+     "detail": "There were no sales for the date specified."
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/salesReports",
+  "status": 404,
+  "body": {
+   "errors": [
+    {
+     "status": "404",
+     "code": "NOT_FOUND",
+     "detail": "Report is not available yet."
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/financeReports?filter[reportDate]=2027-01",
+  "body": {
+   "$gzip": "Start Date\tEnd Date\tUPC\tISRC/ISBN\tVendor Identifier\tQuantity\tPartner Share\tExtended Partner Share\tPartner Share Currency\tSale or Return\tApple Identifier\tArtist/Show/Developer/Author\tTitle\n09/27/2026\t10/31/2026\t\t\tPAID\t2\t2.54\t5.08\tUSD\tS\t1001\tExample\tPaid One\n09/27/2026\t10/31/2026\t\t\tPAID\t-1\t2.54\t-2.54\tUSD\tR\t1001\tExample\tPaid One\n09/27/2026\t10/31/2026\t\t\tx\t1\t1\t1.00\tUSD\tS\t7777\tExample\tGone\nTotal_Rows\t3\nTotal_Amount\t3.54\n"
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/financeReports",
+  "status": 404,
+  "body": {
+   "errors": [
+    {
+     "status": "404",
+     "code": "NOT_FOUND",
+     "detail": "no report"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/apps/1001/analyticsReportRequests",
+  "body": {
+   "data": [
+    {
+     "id": "r1",
+     "attributes": {
+      "accessType": "ONGOING",
+      "stoppedDueToInactivity": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/apps/1002/analyticsReportRequests",
+  "body": {
+   "data": []
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/analyticsReportRequests/r1/reports",
+  "body": {
+   "data": [
+    {
+     "id": "rep-v",
+     "attributes": {
+      "name": "App Store Discovery and Engagement Standard"
+     }
+    },
+    {
+     "id": "rep-d",
+     "attributes": {
+      "name": "App Downloads Standard"
+     }
+    },
+    {
+     "id": "rep-x",
+     "attributes": {
+      "name": "App Sessions Standard"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/analyticsReports/rep-v/instances",
+  "body": {
+   "data": [
+    {
+     "id": "v2",
+     "attributes": {
+      "processingDate": "2026-12-09"
+     }
+    },
+    {
+     "id": "v1",
+     "attributes": {
+      "processingDate": "2026-12-08"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/analyticsReports/rep-d/instances",
+  "body": {
+   "data": [
+    {
+     "id": "d1",
+     "attributes": {
+      "processingDate": "2026-12-09"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/analyticsReportInstances/v1/segments",
+  "body": {
+   "data": [
+    {
+     "id": "v1",
+     "attributes": {
+      "url": "https://reports-example.s3.amazonaws.com/v1?signature=abc"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/analyticsReportInstances/v2/segments",
+  "body": {
+   "data": [
+    {
+     "id": "v2",
+     "attributes": {
+      "url": "https://reports-example.s3.amazonaws.com/v2?signature=abc"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/analyticsReportInstances/d1/segments",
+  "body": {
+   "data": [
+    {
+     "id": "d1",
+     "attributes": {
+      "url": "https://reports-example.s3.amazonaws.com/d1?signature=abc"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://reports-example.s3.amazonaws.com/v1",
+  "body": {
+   "$gzip": "Date\tApp Name\tApp Apple Identifier\tEvent\tPage Type\tSource Type\tEngagement Type\tDevice\tPlatform Version\tTerritory\tCounts\tUnique Counts\n2026-12-06\tPaid One\t1001\tPage view\tProduct page\tApp Store search\t\tiPhone\tiOS 26\tUS\t60\t50\n2026-12-07\tPaid One\t1001\tPage view\tProduct page\tApp Store search\t\tiPhone\tiOS 26\tUS\t10\t8"
+  }
+ },
+ {
+  "url": "https://reports-example.s3.amazonaws.com/v2",
+  "body": {
+   "$gzip": "Date\tApp Name\tApp Apple Identifier\tEvent\tPage Type\tSource Type\tEngagement Type\tDevice\tPlatform Version\tTerritory\tCounts\tUnique Counts\n2026-12-07\tPaid One\t1001\tPage view\tProduct page\tApp Store search\t\tiPhone\tiOS 26\tUS\t50\t40\n2026-12-07\tPaid One\t1001\tImpression\tNo page\tApp Store search\t\tiPhone\tiOS 26\tUS\t900\t800"
+  }
+ },
+ {
+  "url": "https://reports-example.s3.amazonaws.com/d1",
+  "body": {
+   "$gzip": "Date\tApp Name\tApp Apple Identifier\tDownload Type\tApp Version\tDevice\tPlatform Version\tSource Type\tPage Type\tPre-Order\tTerritory\tCounts\n2026-12-07\tPaid One\t1001\tFirst-time Download\t1.0\tiPhone\tiOS 26\tApp Store search\tProduct page\t\tUS\t4\n2026-12-07\tPaid One\t1001\tRedownload\t1.0\tiPhone\tiOS 26\tApp Store search\tProduct page\t\tUS\t3\n2026-12-07\tPaid One\t1001\tFirst-time Download\t1.0\tiPhone\tiOS 26\tApp Store search\tNo Page\t\tUS\t2"
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/apps/1001/customerReviews",
+  "body": {
+   "data": [
+    {
+     "id": "rev1",
+     "attributes": {
+      "rating": 5,
+      "title": "Good",
+      "body": "<b>Lovely</b>",
+      "reviewerNickname": "somebody",
+      "createdDate": "2026-12-05T10:00:00-08:00",
+      "territory": "USA"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://api.appstoreconnect.apple.com/v1/apps/1002/customerReviews",
+  "body": {
+   "data": []
+  }
+ },
+ {
+  "url": "https://itunes.apple.com/lookup",
+  "body": {
+   "resultCount": 2,
+   "results": [
+    {
+     "trackId": 1001,
+     "averageUserRating": 4.5,
+     "userRatingCount": 12
+    },
+    {
+     "trackId": 1002,
+     "averageUserRating": 0,
+     "userRatingCount": 0
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://playdeveloperreporting.googleapis.com/v1beta1/apps:search",
+  "body": {
+   "apps": [
+    {
+     "name": "apps/com.example.paid",
+     "packageName": "com.example.paid",
+     "displayName": "Paid One"
+    },
+    {
+     "name": "apps/com.example.freedroid",
+     "packageName": "com.example.freedroid",
+     "displayName": "Free Two"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o?prefix=sales/",
+  "body": {
+   "items": [
+    {
+     "name": "sales/salesreport_202611.zip",
+     "updated": "2026-12-01T03:00:00Z"
+    },
+    {
+     "name": "sales/salesreport_202612.zip",
+     "updated": "2026-12-09T03:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o?prefix=earnings/",
+  "body": {
+   "items": [
+    {
+     "name": "earnings/earnings_202611.zip",
+     "updated": "2026-12-05T03:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o?prefix=stats/installs/",
+  "body": {
+   "items": [
+    {
+     "name": "stats/installs/installs_com.example.freedroid_202612_overview.csv",
+     "updated": "2026-12-09T03:00:00Z"
+    },
+    {
+     "name": "stats/installs/installs_com.example.paid_202612_overview.csv",
+     "updated": "2026-12-09T03:00:00Z"
+    },
+    {
+     "name": "stats/installs/installs_com.example.only_202612_overview.csv",
+     "updated": "2026-12-09T03:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o?prefix=stats/ratings/",
+  "body": {
+   "items": [
+    {
+     "name": "stats/ratings/ratings_com.example.paid_202612_overview.csv",
+     "updated": "2026-12-09T03:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o?prefix=stats/crashes/",
+  "body": {
+   "items": [
+    {
+     "name": "stats/crashes/crashes_com.example.paid_202612_overview.csv",
+     "updated": "2026-12-09T03:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o?prefix=stats/store_performance/",
+  "body": {
+   "items": [
+    {
+     "name": "stats/store_performance/store_performance_com.example.paid_202612_country.csv",
+     "updated": "2026-12-09T03:00:00Z"
+    },
+    {
+     "name": "stats/store_performance/store_performance_com.example.paid_202612_traffic_source.csv",
+     "updated": "2026-12-09T03:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o?prefix=reviews/",
+  "body": {
+   "items": [
+    {
+     "name": "reviews/reviews_com.example.paid_202612.csv",
+     "updated": "2026-12-09T03:00:00Z"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o/sales%2Fsalesreport_202611.zip",
+  "body": {
+   "$zip": {
+    "salesreport_202611.csv": "Order Number,Order Charged Date,Order Charged Timestamp,Financial Status,Device Model,Product Title,Package ID,Product Type,SKU ID,Currency of Sale,Item Price,Taxes Collected,Charged Amount,City of Buyer,State of Buyer,Postcode of Buyer,Country of Buyer\nGPA.1,2026-11-28,0,Charged,x,Paid One,com.example.paid,paidapp,,EUR,2.50,0.20,2.50,,,,DE"
+   }
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o/sales%2Fsalesreport_202612.zip",
+  "body": {
+   "$zip": {
+    "salesreport_202612.csv": "Order Number,Order Charged Date,Order Charged Timestamp,Financial Status,Device Model,Product Title,Package ID,Product Type,SKU ID,Currency of Sale,Item Price,Taxes Collected,Charged Amount,City of Buyer,State of Buyer,Postcode of Buyer,Country of Buyer\nGPA.2,2026-12-02,0,Charged,x,Paid One,com.example.paid,paidapp,,USD,2.99,0.20,2.99,,,,US\nGPA.3,2026-12-02,0,Charged,x,Paid One,com.example.paid,paidapp,,USD,2.99,0.20,2.99,,,,US\nGPA.1,2026-11-28,0,Refund,x,Paid One,com.example.paid,paidapp,,EUR,2.50,0.20,2.50,,,,DE\nGPA.4,2026-12-03,0,Charged,x,Coins,com.example.freedroid,inapp,,USD,\"1,000.00\",0.20,\"1,000.00\",,,,US"
+   }
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o/earnings%2Fearnings_202611.zip",
+  "body": {
+   "$zip": {
+    "PlayApps_202611.csv": "Description,Transaction Date,Transaction Time,Tax Type,Transaction Type,Refund Type,Product Title,Package ID,Product Type,SKU ID,Hardware,Buyer Country,Buyer State,Buyer Postcode,Buyer Currency,Amount (Buyer Currency),Currency Conversion Rate,Merchant Currency,Amount (Merchant Currency)\n1,\"Nov 28, 2026\",1:00:00 PM PST,,Charge,,Paid One,com.example.paid,paidapp,,x,DE,,,EUR,2.50,1.16,USD,2.90\n1,\"Nov 28, 2026\",1:00:00 PM PST,,Google fee,,Paid One,com.example.paid,paidapp,,x,DE,,,EUR,2.50,1.16,USD,-0.43\n1,\"Nov 28, 2026\",1:00:00 PM PST,,Tax,,Paid One,com.example.paid,paidapp,,x,DE,,,EUR,2.50,1.16,USD,0.50"
+   }
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o/stats%2Finstalls%2Finstalls_com.example.freedroid_202612_overview.csv",
+  "body": {
+   "$utf16": "Date,Package Name,Daily Device Installs,Daily User Installs\n2026-12-01,com.example.freedroid,9,7\n2026-12-02,com.example.freedroid,3,0\n"
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o/stats%2Finstalls%2Finstalls_com.example.paid_202612_overview.csv",
+  "body": {
+   "$utf16": "Date,Package Name,Daily Device Installs,Daily User Installs\n2026-12-02,com.example.paid,2,2\n"
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o/stats%2Finstalls%2Finstalls_com.example.only_202612_overview.csv",
+  "body": {
+   "$utf16": "Date,Package Name,Daily Device Installs,Daily User Installs\n2026-12-01,com.example.only,1,1\n"
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o/stats%2Fratings%2Fratings_com.example.paid_202612_overview.csv",
+  "body": {
+   "$utf16": "Date,Package Name,Daily Average Rating,Total Average Rating\n2026-12-01,com.example.paid,0.00,4.25\n"
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o/stats%2Fcrashes%2Fcrashes_com.example.paid_202612_overview.csv",
+  "body": {
+   "$utf16": "Date,Package Name,Daily Crashes,Daily ANRs\n2026-12-01,com.example.paid,2,0\n"
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o/stats%2Fstore_performance%2Fstore_performance_com.example.paid_202612_country.csv",
+  "body": {
+   "$utf16": "Date,Package name,Country,Store listing acquisitions,Store listing visitors,Store listing conversion rate\n2026-12-01,com.example.paid,US,2,30,0.066\n2026-12-01,com.example.paid,DE,1,10,0.1\n"
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o/stats%2Fstore_performance%2Fstore_performance_com.example.paid_202612_traffic_source.csv",
+  "body": {
+   "$utf16": "Date,Package name,Traffic source,Search term,UTM source,UTM campaign,Store listing acquisitions,Store listing visitors,Store listing conversion rate\n2026-12-01,com.example.paid,Third-party referrals,,meta,winter-one,1,12,0.08\n2026-12-01,com.example.paid,Google Play search,,,,2,28,0.07\n"
+  }
+ },
+ {
+  "url": "https://storage.googleapis.com/storage/v1/b/pubsite_prod_rev_0001/o/reviews%2Freviews_com.example.paid_202612.csv",
+  "body": {
+   "$utf16": "Package Name,App Version Code,App Version Name,Reviewer Language,Device,Review Submit Date and Time,Review Submit Millis Since Epoch,Review Last Update Date and Time,Review Last Update Millis Since Epoch,Star Rating,Review Title,Review Text,Developer Reply Date and Time,Developer Reply Millis Since Epoch,Developer Reply Text,Review Link\ncom.example.paid,1,1.0,en,x,2026-12-04T09:00:00Z,1,2026-12-04T09:00:00Z,1,4,,\"Nice, \"\"really\"\"\",,,,https://example.com/r1\ncom.example.paid,1,1.0,en,x,2026-12-04T10:00:00Z,2,2026-12-04T10:00:00Z,2,1,,,,,,\n"
+  }
+ },
+ {
+  "url": "https://playdeveloperreporting.googleapis.com/v1beta1/apps/com.example.paid/crashRateMetricSet",
+  "body": {
+   "freshnessInfo": {
+    "freshnesses": [
+     {
+      "aggregationPeriod": "DAILY",
+      "latestEndTime": {
+       "year": 2026,
+       "month": 12,
+       "day": 8
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://playdeveloperreporting.googleapis.com/v1beta1/apps/com.example.paid/crashRateMetricSet:query",
+  "body": {
+   "rows": [
+    {
+     "startTime": {
+      "year": 2026,
+      "month": 12,
+      "day": 7
+     },
+     "metrics": [
+      {
+       "metric": "userPerceivedCrashRate",
+       "decimalValue": {
+        "value": "0.0042"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://playdeveloperreporting.googleapis.com/v1beta1/apps/com.example.freedroid/crashRateMetricSet",
+  "status": 403,
+  "body": {
+   "error": {
+    "code": 403
+   }
+  }
+ },
+ {
+  "url": "https://playdeveloperreporting.googleapis.com/v1beta1/apps/com.example.only/crashRateMetricSet",
+  "status": 403,
+  "body": {
+   "error": {
+    "code": 403
+   }
+  }
+ },
+ {
+  "url": "https://api.ads.apple.com/v1/reports/apps/campaigns/query",
+  "body": {
+   "result": {
+    "rows": [
+     {
+      "metadata": {
+       "id": 1,
+       "name": "Search",
+       "promotedObjectId": "1001"
+      },
+      "granularMetrics": [
+       {
+        "date": "2026-12-08",
+        "localSpend": {
+         "amount": "4.00",
+         "currency": "USD"
+        },
+        "impressions": 100,
+        "taps": 9,
+        "totalInstalls": 6,
+        "totalNewDownloads": 2
+       }
+      ]
+     },
+     {
+      "metadata": {
+       "id": 2,
+       "name": "Old thing",
+       "promotedObjectId": "9999"
+      },
+      "granularMetrics": [
+       {
+        "date": "2026-12-08",
+        "localSpend": {
+         "amount": "1.50",
+         "currency": "USD"
+        },
+        "impressions": 10,
+        "taps": 1,
+        "totalInstalls": 4,
+        "totalNewDownloads": 0
+       }
+      ]
+     }
+    ]
+   },
+   "pagination": {
+    "offset": 0,
+    "pageSize": 1000,
+    "totalCount": 2
+   }
+  }
+ },
+ {
+  "url": "https://graph.facebook.com/v27.0/act_77/adsets",
+  "body": {
+   "data": [
+    {
+     "id": "s1",
+     "promoted_object": {
+      "object_store_url": "https://play.google.com/store/apps/details?id=com.example.paid"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://graph.facebook.com/v27.0/act_77/insights?after=next1",
+  "body": {
+   "data": [
+    {
+     "ad_id": "winter-two",
+     "ad_name": "winter-two",
+     "adset_id": "s1",
+     "campaign_id": "c1",
+     "campaign_name": "Winter",
+     "spend": "2.00",
+     "impressions": "200",
+     "clicks": "20",
+     "inline_link_clicks": "11",
+     "account_currency": "USD",
+     "date_start": "2026-12-01",
+     "date_stop": "2026-12-01"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://graph.facebook.com/v27.0/act_77/insights",
+  "body": {
+   "data": [
+    {
+     "ad_id": "winter-one",
+     "ad_name": "winter-one",
+     "adset_id": "s1",
+     "campaign_id": "c1",
+     "campaign_name": "Winter",
+     "spend": "3.00",
+     "impressions": "200",
+     "clicks": "20",
+     "inline_link_clicks": "11",
+     "account_currency": "USD",
+     "date_start": "2026-12-01",
+     "date_stop": "2026-12-01"
+    }
+   ],
+   "paging": {
+    "next": "https://graph.facebook.com/v27.0/act_77/insights?after=next1&access_token=x"
+   }
+  }
+ }
+]
