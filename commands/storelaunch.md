@@ -121,9 +121,9 @@ outside the files that need them.
 
 ## `/storelaunch init`
 
-1. `sl-init detect --adapter unity`, with `--project <folder>` if the Unity project is not the app folder. For
-   another engine: `sl-init detect --adapter-detect '<command>'`. There is no Expo or React Native adapter yet.
-   It reads the build and writes `store/init-proposal.json`.
+1. `sl-init detect --adapter unity`, with `--project <folder>` if the Unity project is not the app folder. For an
+   Expo or React Native app: `sl-init detect --adapter expo`. For another engine:
+   `sl-init detect --adapter-detect '<command>'`. It reads the build and writes `store/init-proposal.json`.
 2. Show the owner what was found and why. First ask the two that shape everything: which devices on each store,
    and which is the main target. Then the proposal's other questions. Ask too for what the proposal leaves out:
    what data the app collects, a public support email, licences of fonts, sounds and models, music and
@@ -132,8 +132,8 @@ outside the files that need them.
    key may be given: `collects`, `licences`, `bannedWords`, `audio`, `links`, `designNotes`, `keychain`, and
    `contactEmail` for the support address. `genre` and the one-line `description` are required: agents are
    handed them. It refuses to overwrite a profile. Pass on its warnings.
-4. Shooting needs two things `init` cannot make: an adapter in the app (for Unity, see
-   `<toolkit>/adapters/unity/README.md`) and the scenes it can stage, in `store/scenes.json`. `init` leaves that
+4. Shooting needs two things `init` cannot make: an adapter in the app (see
+   `<toolkit>/adapters/unity/README.md` or `<toolkit>/adapters/expo/README.md`) and the scenes it can stage, in `store/scenes.json`. `init` leaves that
    list empty. Say so if they are missing: they are work in the app, not part of a run.
 
 To try the routine without an app, make a sample: `sl-sample new <empty folder> --profile phone|tablet`.

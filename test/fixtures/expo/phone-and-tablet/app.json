@@ -1,0 +1,8 @@
+{
+  "name": "Both Fixture",
+  "slug": "both-fixture",
+  "version": "1.0.0",
+  "orientation": "default",
+  "ios": { "bundleIdentifier": "com.example.bothfixture", "supportsTablet": true },
+  "android": { "package": "com.example.bothfixture" }
+}

@@ -1,0 +1,6 @@
+{
+  "build": {
+    "base": { "android": { "buildType": "apk" } },
+    "production": { "extends": "base" }
+  }
+}

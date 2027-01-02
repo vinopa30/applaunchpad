@@ -308,3 +308,21 @@ test('genre and the one-line description are asked for, required and written', (
   assert.equal(profileOf(dir).genre, 'puzzle');
   assert.equal(profileOf(dir).description, 'A small puzzle game.');
 });
+
+test('an Expo app is read with the expo adapter, and without its own block a warning says so', () => {
+  freshRegistry();
+  const dir = tmpDir();
+  copyFileSync(path.join(ROOT, 'test', 'fixtures', 'expo', 'phone-only', 'app.json'), path.join(dir, 'app.json'));
+  const out = initDetect(dir, detectCommands({ adapter: 'expo' }));
+  assert.deepEqual(out.proposal.devices, { apple: ['phone'], play: ['phone', 'tablet'] });
+  assert.equal(out.proposal.mainTarget, 'phone');
+  assert.match(out.adapter.shoot, /adapters\/expo\/shoot\.mjs'$/);
+  const devices = { apple: ['phone'], play: ['phone', 'tablet'] };
+  const { warnings } = initWrite(dir, confirmation({ devices }));
+  assert.ok(warnings.some((w) => /adapter\.expo block/.test(w)));
+  const other = tmpDir();
+  copyFileSync(path.join(dir, 'app.json'), path.join(other, 'app.json'));
+  initDetect(other, detectCommands({ adapter: 'expo' }));
+  const given = initWrite(other, confirmation({ devices, adapter: { expo: { scheme: 'x', ios: { app: 'x.app' } } } }));
+  assert.ok(!given.warnings.some((w) => /adapter\.expo/.test(w)));
+});
