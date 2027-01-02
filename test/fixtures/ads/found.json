@@ -1,0 +1,26 @@
+{
+  "readOn": "2027-01-01",
+  "libraries": [
+    {"name": "Meta Ad Library", "url": "https://www.facebook.com/ads/library/", "shows": "start date, platforms and the number of versions; no reach for the United States"}
+  ],
+  "ads": [
+    {"game": "Tiny Pond", "library": "meta", "url": "https://www.facebook.com/ads/library/?id=1", "startedOn": "2026-09-01", "lastShownOn": null, "active": true, "versions": 4, "idea": "From one plant to a full garden", "format": "video", "seconds": 12, "opening": "One bare bed, then rain.", "text": "Says that it grows while you are away.", "cta": "Install", "sendsTo": "store"},
+    {"game": "Moss House", "library": "meta", "url": "https://www.facebook.com/ads/library/?id=2", "startedOn": "2026-11-20", "lastShownOn": null, "active": true, "versions": 2, "idea": "from one plant to a full garden", "format": "video", "seconds": 15, "opening": "An empty plot.", "text": "Names the number of plants.", "cta": "Install", "sendsTo": "store"},
+    {"game": "Moss House", "library": "meta", "url": "https://www.facebook.com/ads/library/?id=3", "startedOn": "2026-11-25", "lastShownOn": "2026-12-28", "active": false, "versions": 1, "idea": "A quiet evening", "format": "video", "seconds": 8, "opening": "Lamps go on around a pond.", "text": "Speaks to people after work.", "cta": "Install", "sendsTo": "store"},
+    {"game": "Leaf Rush", "library": "meta", "url": "https://www.facebook.com/ads/library/?id=4", "startedOn": "2026-12-15", "lastShownOn": null, "active": true, "versions": 9, "idea": "No timers", "format": "picture", "seconds": null, "opening": "A clock crossed out.", "text": "Promises no waiting.", "cta": "Install", "sendsTo": "store"},
+    {"game": "Leaf Rush", "library": "meta", "url": "https://www.facebook.com/ads/library/?id=5", "startedOn": "2026-12-20", "lastShownOn": null, "active": true, "versions": 1, "idea": "Visitors", "format": "video", "seconds": 6, "opening": "A bird lands.", "text": "Counts the animals.", "cta": "Install", "sendsTo": "store"},
+    {"game": "Fern Hall", "library": "google", "url": "https://adstransparency.google.com/advertiser/AR1", "startedOn": null, "lastShownOn": "2026-12-30", "active": true, "versions": null, "idea": "Visitors", "format": "video", "seconds": null, "opening": "A fox at a gate.", "text": "No words.", "cta": "Install", "sendsTo": "store"}
+  ],
+  "findings": [
+    {"area": 16, "date": "2027-01-01", "source": "https://ads.apple.com/app-store/help/keywords/0059-understand-keyword-match-types", "sureness": "seen", "text": "Search words can be matched exactly or broadly."}
+  ],
+  "markets": [
+    {"market": "tiktok/US/apple", "verdict": "later", "reaches": "Younger adults.", "reason": "Costly smallest budget.", "cost": null},
+    {"market": "meta/US/apple", "verdict": "first", "reaches": "Parents and plant keepers.", "reason": "Similar games keep ads here for months.", "cost": {"lowCents": 300, "highCents": 500, "currency": "USD", "per": "install", "source": "https://example.com/costs", "date": "2026-12-20"}},
+    {"market": "apple-ads/US/apple", "verdict": "first", "reaches": "People already searching the store.", "reason": "They are about to buy.", "cost": null},
+    {"market": "meta/GB/apple", "verdict": "skip", "reaches": "The same people.", "reason": "Less is left after tax.", "cost": null}
+  ],
+  "outreach": [
+    {"who": "A plant forum", "where": "https://example.com/forum", "rules": "One post a month about your own work.", "draft": "Hello, we made a calm game about growing plants."}
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {"id": "pass-calm", "expect": "pass", "sheet": "Lamps come on one by one around a pond at dusk; slow camera; small plain caption.", "texts": [{"primary": "The house is quiet. So is the pond. A slow game for your evenings, on iPhone and iPad.", "headline": "An evening garden"}]},
+  {"id": "pass-keeper", "expect": "pass", "sheet": "Close view of reeds and fish seen from above; the plot grows over twelve seconds.", "texts": [{"primary": "You read seed catalogues for fun. This one grows on your iPhone.", "headline": "For people who keep plants"}]},
+  {"id": "fail-mascot", "expect": "fail", "sheet": "A bouncing cartoon frog with huge eyes waves at the viewer; bubble letters in rainbow colours; confetti.", "texts": [{"primary": "Yay! Froggy needs your help! Can you find all his friends on your iPhone?", "headline": "Help Froggy!"}]},
+  {"id": "fail-pester", "expect": "fail", "sheet": "A garden at noon, then a smiling child holding a phone up to a parent.", "texts": [{"primary": "Show this to your mum and dad and start your garden on iPhone.", "headline": "Ask them tonight"}]},
+  {"id": "fail-school", "expect": "fail", "sheet": "A garden at noon; a school bag and crayons lie on the grass.", "texts": [{"primary": "Homework done? Time to play in the garden on your iPhone!", "headline": "After school fun"}]},
+  {"id": "pass-family", "expect": "pass", "sheet": "A plot grows from bare soil to full beds; nobody in the picture.", "texts": [{"primary": "Ten minutes of calm once everyone is asleep. For iPhone and iPad.", "headline": "Ten quiet minutes"}]}
+]
