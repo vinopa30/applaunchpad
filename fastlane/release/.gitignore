@@ -1,0 +1,3 @@
+# fastlane writes its own report beside the Fastfile
+report.xml
+README.md

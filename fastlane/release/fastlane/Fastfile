@@ -1,0 +1,85 @@
+# The three lanes lib/release/fastlane.mjs calls: a finished build to testers, and nothing else.
+#
+# It is a folder of its own because fastlane only takes ./fastlane/Fastfile, and fastlane/Fastfile is the
+# one for store listings, whose lanes must never upload a build. lib/release/fastlane.mjs runs it from
+# fastlane/release.
+#
+# The PINNED tables mirror LANES in lib/release/fastlane.mjs (test/release-testers.test.mjs compares them). A
+# lane stops before any sign-in when a pinned value is missing or different, or when it is given an option it
+# does not know, so a wrong call cannot reach the public track, submit for review or retire a build.
+#
+# Read 2027-01-01, for fastlane 2.243.1:
+#   https://docs.fastlane.tools/actions/upload_to_testflight/
+#   https://docs.fastlane.tools/actions/upload_to_play_store/
+#   https://github.com/fastlane/fastlane/blob/2.243.1/pilot/lib/pilot/build_manager.rb
+#   https://github.com/fastlane/fastlane/blob/2.243.1/pilot/lib/pilot/options.rb
+#   https://github.com/fastlane/fastlane/blob/2.243.1/supply/lib/supply/uploader.rb
+#   https://github.com/fastlane/fastlane/blob/2.243.1/supply/lib/supply/client.rb
+
+PINNED_APPLE_TESTERS = {
+  # its default is true: with a group named, pilot would ask Apple for an external review by itself
+  submit_beta_review: false,
+  distribute_external: false,
+  notify_external_testers: false,
+  skip_submission: false,
+  # true would end before the groups are added
+  skip_waiting_for_build_processing: false,
+  wait_processing_timeout_duration: '5400',
+  expire_previous_builds: false,
+  reject_build_waiting_for_review: false,
+  distribute_only: false
+}.freeze
+
+# Only for a request in which the owner approved Apple's external review.
+PINNED_APPLE_EXTERNAL_TESTERS = PINNED_APPLE_TESTERS.merge(
+  submit_beta_review: true,
+  distribute_external: true,
+  notify_external_testers: true
+).freeze
+
+PINNED_PLAY_TESTERS = {
+  skip_upload_apk: true,
+  skip_upload_aab: false,
+  skip_upload_metadata: true,
+  skip_upload_images: true,
+  skip_upload_screenshots: true,
+  skip_upload_changelogs: true,
+  release_status: 'completed',
+  changes_not_sent_for_review: false,
+  # the default, true, commits a second time by itself when Google objects to the first
+  rescue_changes_not_sent_for_review: false
+}.freeze
+
+GIVEN_APPLE_TESTERS = %i[api_key_path app_identifier ipa app_version build_number groups changelog].freeze
+GIVEN_PLAY_TESTERS = %i[json_key package_name aab track validate_only].freeze
+
+# supply's own default track is production
+TEST_TRACKS = %w[internal alpha beta].freeze
+
+def tester_options(given, pinned, allowed)
+  wrong = pinned.reject { |key, value| given[key] == value }.keys
+  UI.user_error!("these options must be given as pinned: #{wrong.join(', ')}") unless wrong.empty?
+  unknown = given.keys - pinned.keys - allowed
+  UI.user_error!("these options are not allowed here: #{unknown.join(', ')}") unless unknown.empty?
+  # as numbers only now: a lane is given words
+  given.merge(pinned).to_h { |key, value| [key, key == :wait_processing_timeout_duration ? value.to_i : value] }
+end
+
+desc 'TestFlight: one build to named groups, with no external review'
+lane :apple_testers do |given|
+  UI.user_error!('name the .ipa') if given[:ipa].to_s.empty?
+  upload_to_testflight(tester_options(given, PINNED_APPLE_TESTERS, GIVEN_APPLE_TESTERS))
+end
+
+desc 'TestFlight: one build to named groups, asking Apple for the external review'
+lane :apple_external_testers do |given|
+  UI.user_error!('name the .ipa, the groups and what to test') if [given[:ipa], given[:groups], given[:changelog]].any? { |v| v.to_s.empty? }
+  upload_to_testflight(tester_options(given, PINNED_APPLE_EXTERNAL_TESTERS, GIVEN_APPLE_TESTERS))
+end
+
+desc 'Google Play: one bundle to a testing track'
+lane :play_testers do |given|
+  UI.user_error!("the track must be one of #{TEST_TRACKS.join(', ')}") unless TEST_TRACKS.include?(given[:track])
+  UI.user_error!('name the .aab') if given[:aab].to_s.empty?
+  upload_to_play_store(tester_options(given, PINNED_PLAY_TESTERS, GIVEN_PLAY_TESTERS))
+end
