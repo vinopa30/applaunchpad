@@ -1,0 +1,48 @@
+{
+  "checkedOn": "2027-01-01",
+  "pages": [
+    "https://developer.apple.com/news/upcoming-requirements/",
+    "https://developer.apple.com/app-store/submissions/",
+    "https://support.google.com/googleplay/android-developer/answer/11926878"
+  ],
+  "entries": [
+    {
+      "id": "apple-sdk-2027",
+      "store": "apple",
+      "title": "Apple: builds made with the iOS and iPadOS 27 SDK, targeting iOS 15 or later",
+      "on": "2027-04-01",
+      "given": "April 2027; the page gives no day, so the first of the month is used",
+      "breaks": "App Store Connect refuses uploads made with an older SDK. What is on sale stays on sale.",
+      "source": "https://developer.apple.com/app-store/submissions/"
+    },
+    {
+      "id": "apple-duo-screenshots-2027",
+      "store": "apple",
+      "device": "phone",
+      "title": "Apple: screenshots for the foldable iPhone, for apps built with the iOS 27.1 SDK or later",
+      "on": "2027-04-01",
+      "given": "April 2027; the page gives no day, so the first of the month is used",
+      "breaks": "The next version cannot be submitted without them, if it is built with that SDK.",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications"
+    },
+    {
+      "id": "play-target-2026",
+      "store": "play",
+      "title": "Google Play: new versions target Android 16 (API level 36) or higher",
+      "on": "2026-08-31",
+      "given": "31 August 2026; an extension could be asked for up to 1 November 2026",
+      "breaks": "Play refuses new versions below it. An app on sale that targets below Android 15 (API level 35) is hidden from new users on newer Android versions.",
+      "source": "https://support.google.com/googleplay/android-developer/answer/11926878"
+    },
+    {
+      "id": "play-target-2027",
+      "store": "play",
+      "expected": true,
+      "title": "Google Play: the next yearly target API level",
+      "on": "2027-08-31",
+      "given": "not announced when the page was read; the last two fell on 31 August",
+      "breaks": "Play refuses new versions below the new level.",
+      "source": "https://support.google.com/googleplay/android-developer/answer/11926878"
+    }
+  ]
+}
