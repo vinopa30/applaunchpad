@@ -1,0 +1,13 @@
+{
+  "name": "storeshoot-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stages an Expo or React Native app's scenes for the store pictures. Active only in a build made for shooting.",
+  "main": "src/index.tsx",
+  "types": "src/index.tsx",
+  "files": ["src", "app.plugin.js"],
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  }
+}

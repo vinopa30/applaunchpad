@@ -1,0 +1,20 @@
+{
+  "name": "storeshoot-sample",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "shoot-build:ios": "expo prebuild --platform ios --no-install && pod install --project-directory=ios && xcodebuild -workspace ios/StoreShootSample.xcworkspace -scheme StoreShootSample -configuration Release -sdk iphonesimulator -derivedDataPath ios/build -quiet ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build"
+  },
+  "dependencies": {
+    "expo": "~58.1.5",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "storeshoot-kit": "file:../kit"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  }
+}

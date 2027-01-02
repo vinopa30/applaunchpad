@@ -1,0 +1,10 @@
+{
+  "scenes": [
+    {"id": "opening", "scene": "orbit", "use": "screenshot", "interface": "on", "order": 1, "caption": "Round and round", "settings": {"balls": 7, "t": 0.5}},
+    {"id": "waves", "scene": "wave", "use": "screenshot", "interface": "on", "order": 2, "caption": "Up and down"},
+    {"id": "clip-a", "scene": "orbit", "use": "video", "interface": "on", "order": 3, "seconds": 15, "settings": {"presets": ["preview-phone", "preview-tablet"]}},
+    {"id": "clip-b", "scene": "wave", "use": "video", "interface": "on", "order": 4, "seconds": 15, "settings": {"presets": ["promo-wide"]}},
+    {"id": "clean", "scene": "wave", "use": "master", "interface": "off", "order": 5, "seconds": 0.2},
+    {"id": "icon-gem", "scene": "gem", "use": "icon", "interface": "off", "order": 6}
+  ]
+}
