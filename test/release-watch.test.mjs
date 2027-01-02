@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { addEntry, list } from '../lib/learnings.mjs';
@@ -9,7 +9,7 @@ import { closeRound, openRound, startRound, update } from '../lib/release/round.
 import { addReason, knownRejections, watchRound } from '../lib/release/watch.mjs';
 import { putNumbers } from '../lib/stats.mjs';
 import { readJsonl } from '../lib/run-record.mjs';
-import { makeApp, readProfile } from './fixtures/release/app.mjs';
+import { makeApp, readProfile, writeProfile } from './fixtures/release/app.mjs';
 import { LIVE, fakeFetch, tools } from './fixtures/release/live.mjs';
 import { tmpDir } from './helpers.mjs';
 
@@ -86,6 +86,17 @@ test('a rejection is written down once, with a work file and a readiness line', 
   assert.throws(() => addReason(dir, openRound(dir), { store: 'apple', reason: ' ' }), /empty/);
 });
 
+test('a rejection rehearsed first does not hide the real one', async () => {
+  const dir = release({ stores: 'play' });
+  await look(dir, play('NOT_APPROVED'));
+  assert.match(knownRejections(dir)[0].text, /^Rehearsal, not real/);
+  writeProfile(dir, LIVE);
+  const f = fakeFetch([{ match: '/production/releases', body: play('NOT_APPROVED')[0].body }]);
+  const real = await watchRound(dir, readProfile(dir), openRound(dir), { now: NOW, ...tools().bins, fetchImpl: f.fetchImpl });
+  assert.match(real.stores[0].work, /rejection-play-2/);
+  assert.match(knownRejections(dir)[1].text, /^Google Play rejected/);
+});
+
 test('a release is closed as live only when both stores were seen live', async () => {
   const dir = release();
   assert.throws(() => closeRound(dir, openRound(dir), { as: 'live' }), /did not show this build live on Apple and Google Play/);
@@ -119,7 +130,7 @@ test('tester feedback is kept once, without names or addresses', async () => {
   assert.equal((await readTestflight(dir, readProfile(dir), openRound(dir), { recorded })).added, 1);
   assert.deepEqual(readJsonl(path.join(dir, 'store/release/feedback.jsonl')).entries, [
     { source: 'mail', text: 'Crashes, write to [address]', date: '2027-01-03', version: '1.2.0' },
-    { source: 'testflight', text: 'Too dark', date: '2027-01-04', version: '1.2.0' },
+    { source: 'testflight-rehearsal', text: 'Too dark', date: '2027-01-04', version: '1.2.0' },
   ]);
   for (const bad of [{ ...item, text: ' ' }, { ...item, date: 'soon' }, { ...item, source: undefined }]) assert.throws(() => addFeedback(dir, [bad]), /feedback 1/);
 });
@@ -131,7 +142,7 @@ test('learnings come only from what was measured', async () => {
   assert.equal(startLearnings(dir, profile, { date: '2027-01-01', root }).numbers['crashRate.play'], 'no data yet');
   update(dir, openRound(dir), { phase: 'done', data: { outcome: 'live', version: '1.1.0', builds: { play: '6' } } });
   const { round } = startRound(dir, profile, { commit: 'HEAD', version: '1.2.0', stores: 'play' });
-  update(dir, round, { data: { builds: { play: '7' }, rejections: [{ store: 'play', version: '1.2.0', build: '7', reason: 'Policy', check: 'Look at it' }, { store: 'play', reason: null }] } });
+  update(dir, round, { data: { builds: { play: '7' }, rejections: [{ mode: 'rehearsal', store: 'play', version: '1.2.0', build: '7', reason: 'Made up' }, { mode: 'live', store: 'play', version: '1.2.0', build: '7', reason: 'Policy', check: 'Look at it' }, { mode: 'live', store: 'play', reason: null }] } });
   assert.equal(proposeLearnings(dir, profile, openRound(dir), { date: '2027-01-09', root }).proposals.length, 1, 'no crash numbers, no crash learning');
   const rate = (version, value) => ({ metric: 'crash.rate', value, dims: { store: 'play', version }, source: 'play', asOf: '2027-01-08T00:00:00Z' });
   putNumbers('sample-app', '2027-01-07', [rate('6', 0.01), rate('7', 0.004)], { root });
