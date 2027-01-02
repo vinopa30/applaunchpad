@@ -1,0 +1,9 @@
+{
+  "reply": {
+    "play": {"max": 350, "source": "https://developers.google.com/android-publisher/reply-to-reviews", "checkedOn": "2027-01-01"},
+    "apple": {"max": 1000, "source": "house value: Apple's help page and API reference name no limit", "checkedOn": "2027-01-01"},
+    "mail": {"max": 4000, "source": "house value"},
+    "faq": {"max": 1000, "source": "house value"}
+  },
+  "crashRate": {"line": 0.0109, "source": "https://developer.android.com/google/play/vitals/crash", "checkedOn": "2027-01-01"}
+}
