@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Tablet Fixture",
+    "slug": "tablet-fixture",
+    "version": "0.9.0",
+    "orientation": "landscape",
+    "platforms": ["ios"],
+    "ios": {
+      "bundleIdentifier": "com.example.tabletfixture",
+      "supportsTablet": true,
+      "isTabletOnly": true,
+      "requireFullScreen": true
+    }
+  }
+}

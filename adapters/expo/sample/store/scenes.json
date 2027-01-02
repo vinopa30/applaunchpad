@@ -1,0 +1,39 @@
+[
+  {
+    "name": "orbit",
+    "settings": {
+      "balls": 5
+    },
+    "interface": [
+      "on",
+      "off"
+    ],
+    "kinds": [
+      "still",
+      "frames"
+    ],
+    "note": "Balls circling the middle, once every four seconds."
+  },
+  {
+    "name": "wave",
+    "interface": [
+      "on",
+      "off"
+    ],
+    "kinds": [
+      "still",
+      "frames"
+    ],
+    "note": "A row of bars going up and down."
+  },
+  {
+    "name": "gem",
+    "interface": [
+      "off"
+    ],
+    "kinds": [
+      "still"
+    ],
+    "note": "One shape close up, for the icon."
+  }
+]

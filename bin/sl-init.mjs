@@ -11,6 +11,7 @@ import {
 const USAGE = `usage:
   sl-init detect [--dir <app folder>] --adapter sample
   sl-init detect [--dir <app folder>] --adapter unity [--project <Unity project>]
+  sl-init detect [--dir <app folder>] --adapter expo
   sl-init detect [--dir <app folder>] --adapter-detect '<command>' [--adapter <engine name>]
   sl-init write  [--dir <app folder>] --confirm <file.json>
 

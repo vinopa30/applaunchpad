@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "name": "Sample Expo App",
+  "genre": "moving shapes toy",
+  "storeNames": {
+    "apple": "Sample Expo App",
+    "play": "Sample Expo App"
+  },
+  "ids": {
+    "bundleId": "com.example.storeshootsample",
+    "packageName": "com.example.storeshootsample"
+  },
+  "devices": {
+    "apple": [
+      "phone",
+      "tablet"
+    ],
+    "play": [
+      "phone",
+      "tablet"
+    ],
+    "mainTarget": "phone",
+    "confirmedOn": "2027-01-01"
+  },
+  "orientation": "portrait",
+  "adapter": {
+    "name": "expo",
+    "detect": "node ../detect.mjs",
+    "shoot": "node ../shoot.mjs",
+    "expo": {
+      "scheme": "storeshootsample",
+      "ios": {
+        "app": "ios/build/Build/Products/Release-iphonesimulator/StoreShootSample.app",
+        "build": "npm run shoot-build:ios"
+      }
+    }
+  },
+  "price": {
+    "amount": null,
+    "currency": "USD",
+    "decidedOn": null,
+    "products": []
+  },
+  "audience": {
+    "appleKids": null,
+    "playTargetAges": null,
+    "decidedOn": null
+  },
+  "brand": {
+    "fonts": {
+      "caption": "/System/Library/Fonts/Supplemental/Arial.ttf"
+    },
+    "colours": {
+      "background": "#14382c",
+      "text": "#ffffff",
+      "accent": "#ffd54a"
+    }
+  },
+  "audio": {
+    "music": [],
+    "voice": []
+  },
+  "iconPath": "art/icon.png",
+  "links": {
+    "privacy": "https://example.invalid/privacy",
+    "support": "https://example.com/support",
+    "marketing": "https://example.com/"
+  },
+  "licences": [],
+  "bannedWords": [],
+  "locales": [
+    "en-US"
+  ],
+  "keychain": {
+    "appleKey": null,
+    "playServiceAccount": null
+  },
+  "spendCap": null,
+  "accounts": {
+    "paidAppsAgreement": null,
+    "banking": null,
+    "tax": null,
+    "euTrader": null,
+    "playAccountCreated": null
+  },
+  "collects": [],
+  "styleRules": [],
+  "live": {
+    "push": false,
+    "browser": false
+  },
+  "sample": true
+}

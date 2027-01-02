@@ -91,7 +91,7 @@ node bin/sl-sample.mjs new <empty folder> --profile phone     # or: tablet
 | `briefs/` | what reviewer, research and form-filling agents are handed |
 | `schemas/` | the shape of every file the scripts read and write (see `schemas/README.md`) |
 | `specs.json` | every store value (sizes, limits, encodings, fees), each with its source and the date it was checked |
-| `adapters/` | one per game engine; `adapters/unity/` so far (see its README) |
+| `adapters/` | one per engine: `adapters/unity/` and `adapters/expo/` (each has a README); `adapters/analytics/` is the counting kit of the testing area |
 | `sample/` | the stand-in app |
 | `fastlane/` | the pinned fastlane and its two lanes |
 | `test/` | tests and fixtures |

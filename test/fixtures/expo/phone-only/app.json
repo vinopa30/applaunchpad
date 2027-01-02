@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Phone Fixture",
+    "slug": "phone-fixture",
+    "version": "2.1.0",
+    "orientation": "portrait",
+    "ios": { "bundleIdentifier": "com.example.phonefixture", "buildNumber": "14" },
+    "android": { "package": "com.example.phonefixture", "versionCode": 14 }
+  }
+}

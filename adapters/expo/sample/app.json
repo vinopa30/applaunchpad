@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "StoreShootSample",
+    "slug": "storeshoot-sample",
+    "scheme": "storeshootsample",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": ["ios", "android"],
+    "ios": {
+      "bundleIdentifier": "com.example.storeshootsample",
+      "buildNumber": "1",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.example.storeshootsample",
+      "versionCode": 1
+    },
+    "plugins": ["storeshoot-kit"]
+  }
+}
