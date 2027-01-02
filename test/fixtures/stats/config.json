@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "appstore": {
+      "on": true,
+      "key": "store-key",
+      "vendor": "80000001"
+    },
+    "play": {
+      "on": true,
+      "key": "play-key",
+      "bucket": "pubsite_prod_rev_0001",
+      "cutPercent": 15
+    },
+    "appleads": {
+      "on": true,
+      "key": "ads-key",
+      "accounts": [
+        "55"
+      ]
+    },
+    "meta": {
+      "on": true,
+      "key": "meta-key",
+      "accounts": [
+        "77"
+      ]
+    }
+  }
+}
