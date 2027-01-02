@@ -54,7 +54,7 @@ test('the ask names version, build, hash, groups and what was not checked', () =
   const { dir, round } = app();
   const { ask } = askState(dir, askId(round, 'apple'));
   const text = JSON.stringify(ask.facts);
-  for (const part of ['1.2.0', '"7"', round.data.artifacts.apple.sha256, 'Team', 'rehearsal', 'External review']) assert.ok(text.includes(part), part);
+  for (const part of ['1.2.0', '"7"', round.data.artifacts.apple.sha256, 'Team', 'rehearsal']) assert.ok(text.includes(part), part);
   assert.equal(ask.text, 'Try the new level');
   assert.match(JSON.stringify(askState(dir, askId(round, 'play')).ask.facts), /testing track: internal/);
 });
@@ -147,19 +147,14 @@ test('a review that is going on, or a release that waits to be sent, is not dist
   }
 });
 
-test('an external or unknown TestFlight group stops the upload, unless the external review was approved', async () => {
-  for (const [groups, external, want] of [[['Public'], false, /external review, which was not asked for/], [['Nobody'], false, /no group called "Nobody"/], [['Team'], true, /none of the groups is external/]]) {
-    const { send } = app({ change: (p) => { LIVE(p); p.release.testers.appleGroups = groups; }, ask: { notes: 'Try it', external } });
+test('an external or unknown TestFlight group stops the upload', async () => {
+  for (const [groups, want] of [[['Public'], /the owner asks for in TestFlight/], [['Team', 'Public'], /the owner asks for in TestFlight/], [['Nobody'], /no group called "Nobody"/]]) {
+    const { send } = app({ change: (p) => { LIVE(p); p.release.testers.appleGroups = groups; }, ask: { notes: 'Try it' } });
     const t = tools();
     const result = await send({ ...t.bins, store: 'apple', fetchImpl: fakeFetch(QUIET).fetchImpl });
     assert.match(result.stores[0].why, want);
     assert.deepEqual(t.lanes(), []);
   }
-  const { send } = app({ change: (p) => { LIVE(p); p.release.testers.appleGroups = ['Public', 'Everyone']; }, ask: { notes: 'Try it', external: true } });
-  const t = tools();
-  assert.deepEqual(states(await send({ ...t.bins, store: 'apple', fetchImpl: fakeFetch(QUIET).fetchImpl })), [['apple', 'sent']]);
-  const [{ args }] = t.lanes();
-  assert.deepEqual([args[0], option(args, 'submit_beta_review'), option(args, 'groups')], ['apple_external_testers', 'true', 'Public']);
 });
 
 test('a file, a mode or a text that is not what was approved is not sent', async () => {
@@ -183,7 +178,6 @@ test('an unchecked, failed or unnamed release cannot be asked', () => {
   assert.throws(() => ask({ check: null }), /not built and checked/);
   assert.throws(() => ask({ check: { ...round.data.check, print: 'x' } }), /built again after the check/);
   assert.throws(() => ask({ check: { ...round.data.check, ok: false } }), /check failed/);
-  assert.throws(() => ask({}, { external: true }), /needs a text/);
   writeProfile(dir, (p) => { p.release.testers = {}; });
   assert.throws(() => ask({}), /has not named the TestFlight groups/);
 });
@@ -206,11 +200,10 @@ test('no lane takes the public track, a promotion, a submission or an option it 
 test('the Fastfile holds the same pinned options', () => {
   const text = readFileSync(FASTFILE, 'utf8');
   const table = (name) => {
-    const block = new RegExp(`${name} = (?:PINNED_APPLE_TESTERS\\.merge\\(|\\{)([\\s\\S]*?)[})]\\.freeze`).exec(text)[1];
+    const block = new RegExp(`${name} = \\{([\\s\\S]*?)[})]\\.freeze`).exec(text)[1];
     return Object.fromEntries([...block.matchAll(/^ {2}([a-z_]+): (true|false|'[^']+')/gm)].map(([, k, v]) => [k, v === 'true' ? true : v === 'false' ? false : v.slice(1, -1)]));
   };
   assert.deepEqual(table('PINNED_APPLE_TESTERS'), LANES.apple_testers.pinned);
-  assert.deepEqual({ ...table('PINNED_APPLE_TESTERS'), ...table('PINNED_APPLE_EXTERNAL_TESTERS') }, LANES.apple_external_testers.pinned);
   assert.deepEqual(table('PINNED_PLAY_TESTERS'), LANES.play_testers.pinned);
   for (const [name, lane] of [['GIVEN_APPLE_TESTERS', 'apple_testers'], ['GIVEN_PLAY_TESTERS', 'play_testers']]) {
     assert.deepEqual(new RegExp(`${name} = %i\\[(.*?)\\]`).exec(text)[1].split(' '), LANES[lane].given);
@@ -223,7 +216,6 @@ test('the lanes refuse a wrong call themselves', { skip: noRuby }, () => {
   const calls = {
     play_testers: laneArgs('play_testers', { json_key: 'k', package_name: 'p', aab: 'a.aab', track: 'internal', validate_only: false }),
     apple_testers: laneArgs('apple_testers', { api_key_path: 'k', ipa: 'a.ipa', groups: 'Team' }),
-    apple_external_testers: laneArgs('apple_external_testers', { api_key_path: 'k', ipa: 'a.ipa', groups: 'Public', changelog: 'Try it' }),
   };
   for (const [name, args] of Object.entries(calls)) {
     const ran = run(args);

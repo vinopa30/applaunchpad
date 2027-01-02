@@ -1,4 +1,4 @@
-# The three lanes lib/release/fastlane.mjs calls: a finished build to testers, and nothing else.
+# The two lanes lib/release/fastlane.mjs calls: a finished build to testers, and nothing else.
 #
 # It is a folder of its own because fastlane only takes ./fastlane/Fastfile, and fastlane/Fastfile is the
 # one for store listings, whose lanes must never upload a build. lib/release/fastlane.mjs runs it from
@@ -29,13 +29,6 @@ PINNED_APPLE_TESTERS = {
   reject_build_waiting_for_review: false,
   distribute_only: false
 }.freeze
-
-# Only for a request in which the owner approved Apple's external review.
-PINNED_APPLE_EXTERNAL_TESTERS = PINNED_APPLE_TESTERS.merge(
-  submit_beta_review: true,
-  distribute_external: true,
-  notify_external_testers: true
-).freeze
 
 PINNED_PLAY_TESTERS = {
   skip_upload_apk: true,
@@ -69,12 +62,6 @@ desc 'TestFlight: one build to named groups, with no external review'
 lane :apple_testers do |given|
   UI.user_error!('name the .ipa') if given[:ipa].to_s.empty?
   upload_to_testflight(tester_options(given, PINNED_APPLE_TESTERS, GIVEN_APPLE_TESTERS))
-end
-
-desc 'TestFlight: one build to named groups, asking Apple for the external review'
-lane :apple_external_testers do |given|
-  UI.user_error!('name the .ipa, the groups and what to test') if [given[:ipa], given[:groups], given[:changelog]].any? { |v| v.to_s.empty? }
-  upload_to_testflight(tester_options(given, PINNED_APPLE_EXTERNAL_TESTERS, GIVEN_APPLE_TESTERS))
 end
 
 desc 'Google Play: one bundle to a testing track'

@@ -20,7 +20,7 @@ const USAGE = `usage:
   sl-release version [--check] [--build <number>]
   sl-release build [--store apple|play] [--minutes <n>]
   sl-release check [--minutes <n>]
-  sl-release testers-ask [--notes <file.txt>] [--external]
+  sl-release testers-ask [--notes <file.txt>]
   sl-release testers-send [--store apple|play]
   sl-release watch
   sl-release rejection --store apple|play [--from <file.txt>] [--check <what to look at next time>]
@@ -100,9 +100,8 @@ await cli('release', USAGE, {
   },
   'testers-ask': {
     options: ['notes'],
-    flags: ['external'],
     run: ({ dir, profile, options }) => ({
-      asks: askTesters(dir, profile, openRound(dir), { external: options.external, ...(options.notes === undefined ? {} : { notes: readText(options.notes).trim() }) }),
+      asks: askTesters(dir, profile, openRound(dir), options.notes === undefined ? {} : { notes: readText(options.notes).trim() }),
     }),
   },
   'testers-send': {

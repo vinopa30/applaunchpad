@@ -84,9 +84,9 @@ larger just to get a date: a real gain smaller than that will then probably be m
 
 After the OK, `sl-tests store start <id>`.
 
-- **Apple:** it sends the pictures for review and starts the test once they are accepted. The daily check goes on by
-  itself. `sl-tests store status <id>` asks Apple. A refusal names its reason.
-- **Google Play:** no script can do it. Follow the brief `play-experiment.md` in the `briefs/tests` folder with the owner,
+- **Apple:** it prepares the whole test in App Store Connect and stops there. The owner sends it for review with Apple's own
+  button. The daily check starts the test once Apple has accepted the pictures. `sl-tests store status <id>` asks Apple. A refusal names its reason.
+- **Google Play:** no script can do it. Follow `briefs/tests/play-experiment.md` with the owner,
   then record what they did: `sl-tests store hand <id> started --on <date>`, later `stopped` or `applied`.
 
 Neither store gives the results to a script. When the check asks for them, the owner opens the results page and you

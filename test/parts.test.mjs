@@ -28,6 +28,11 @@ test('only the shared connection and the sign-ins reach the network', () => {
   assert.deepEqual(source('lib/browser-window.mjs').match(/fetch\(.[a-z]+:\/\/[\d.]+:/g), ['fetch(`http://127.0.0.1:']);
 });
 
+test('nothing sends anything for review: that button is the owner\'s', () => {
+  assert.deepEqual(using(/submitted['"]?\s*:\s*true|submit_beta_review['"]?\s*:\s*['"]?true|submit_for_review['"]?\s*:\s*['"]?true/), []);
+  for (const file of ['fastlane/Fastfile', 'fastlane/release/fastlane/Fastfile']) assert.doesNotMatch(readFileSync(path.join(ROOT, file), 'utf8'), /^[^#\n]*submit_[a-z_]*review: true/m, file);
+});
+
 test('nothing switches an app to live', () => {
   assert.deepEqual(using(/\blive(\.\w+|\[[^\]]+\])\s*=(?!=)/), []);
 });

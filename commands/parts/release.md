@@ -71,8 +71,8 @@ not known. To resume, go on at that phase. Every step can be run again safely.
    each one to the owner. When it says the store rules are old, read their source pages in `lib/release/facts.json`
    again and report what changed.
 5. **Testers.** Write what to test in a text file, plain words, no emoji. `sl-release testers-ask --notes <file.txt>`
-   puts one ask per store on the desk. Add `--external` only when the owner asked for outside testers: that
-   requests a review by Apple. Open the desk with `sl-desk open`, wait for the OK there, then `sl-release testers-send`
+   puts one ask per store on the desk. Only internal TestFlight groups: outside
+   testers need a review by Apple, which the owner asks for in TestFlight, with the build that is there by then. Open the desk with `sl-desk open`, wait for the OK there, then `sl-release testers-send`
    (or with `--store play`). A build number that was sent is used up: every later fix is a new commit and a new release.
 6. **Submit.** The owner's, in the stores' own pages. On Google Play the owner picks the first share of the
    rollout there, and on Apple "phased release", if the release is to go out in steps.

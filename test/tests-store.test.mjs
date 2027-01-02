@@ -33,7 +33,7 @@ const idea = (ids, more = {}) => ({
 });
 
 // Apple's answers, and what it was sent.
-function apple({ open = [], drafts = [], items = 1, failOn } = {}) {
+function apple({ open = [], drafts = [], failOn } = {}) {
   const a = { sent: [], state: 'PREPARE_FOR_SUBMISSION', n: 0, failOn, uploaded: new Set() };
   const body = (data) => ({ body: { data } });
   a.net = {
@@ -43,7 +43,6 @@ function apple({ open = [], drafts = [], items = 1, failOn } = {}) {
         if (pathname === '/v1/apps') return body([{ id: 'app' }]);
         if (pathname.endsWith('/appStoreVersionExperimentsV2')) return body(open);
         if (pathname.endsWith('/reviewSubmissions')) return body(drafts);
-        if (pathname.endsWith('/items')) return body(Array(items).fill({}));
         if (pathname.endsWith('/assetLibrary')) return body({ id: 'lib' });
         if (pathname === '/v1/appAssetLibraryRefData') {
           return body([{ attributes: {
@@ -66,7 +65,6 @@ function apple({ open = [], drafts = [], items = 1, failOn } = {}) {
         }
         a.sent.push({ method, pathname, body: given });
         if (pathname.includes('appAssetLibraryImages/')) a.uploaded.add(pathname.split('/').at(-1));
-        if (given.data.attributes?.submitted) a.state = 'WAITING_FOR_REVIEW';
         if (given.data.attributes?.started === false) a.state = 'STOPPED';
         a.n += 1;
         return body({ id: `id-${a.n}` });
@@ -99,13 +97,13 @@ test('what a store cannot split is sent to the before-and-after route', async ()
   await assert.rejects(ask({ variants: [{ name: 'x', pictures: [path.relative(path.join(dir, 'store'), small)] }] }), /100x200/);
 });
 
-test('the question shows the pictures, and that the OK covers Apple\'s review', async () => {
+test('the question shows the pictures, and that the review is the owner\'s to ask for', async () => {
   const { dir, ids, profile } = app();
   const { id } = await askStore(dir, profile, idea(ids), { today: TODAY, root });
   const ask = readAsk(dir, `tests.start.${id}`);
   assert.equal(ask.media.length, 2);
   const facts = Object.fromEntries(ask.facts.map((f) => [f.label, f.value]));
-  assert.match(facts['Your OK also covers'], /Apple for review/);
+  assert.match(facts['Your OK also covers'], /You send it for review there yourself/);
   assert.match(facts['Cannot be undone'], /again/);
   await assert.rejects(startStore(dir, profile, id, { today: TODAY }), /not approved/);
 });
@@ -134,11 +132,13 @@ test('a rehearsal without recordings writes every call, and sends none', async (
   assert.equal(load(dir, id).phase, 'running');
 });
 
-test('live: sent for review once, started only when Apple accepted it', async () => {
+test('live: prepared once, never sent for review, started only when Apple accepted it', async () => {
   const { dir, profile, id } = await approved({ live: true });
   const a = apple();
   const first = await startStore(dir, profile, id, { today: TODAY, net: a.net });
-  assert.equal(first.state, 'WAITING_FOR_REVIEW');
+  assert.equal(first.state, 'PREPARE_FOR_SUBMISSION');
+  assert.match(first.say, /owner.*presses Submit/);
+  assert.ok(!a.sent.some((s) => s.body?.data?.attributes?.submitted !== undefined));
   assert.equal(load(dir, id).phase, 'sending');
   const placed = a.sent.filter((s) => s.pathname.endsWith('Placements'));
   assert.deepEqual(placed.map((p) => p.body.data.attributes.placementGroup), ['BIG_PHONE', 'BIG_PHONE']);
@@ -146,8 +146,10 @@ test('live: sent for review once, started only when Apple accepted it', async ()
   assert.equal(sentUp.length, 2);
   assert.ok(!('authorization' in sentUp[0].headers), 'the sign-in does not go to the upload address');
   const before = a.sent.length;
+  assert.equal((await dailyCheck(dir, profile, { today: addDays(TODAY, 1), net: a.net })).tests[0].level, 'soon');
+  a.state = 'IN_REVIEW'; // the owner pressed the button
   await dailyCheck(dir, profile, { today: addDays(TODAY, 1), net: a.net });
-  assert.equal(a.sent.length, before, 'nothing is sent twice while Apple looks');
+  assert.equal(a.sent.length, before, 'nothing is sent twice while the owner or Apple looks');
   a.state = 'ACCEPTED';
   await dailyCheck(dir, profile, { today: addDays(TODAY, 2), net: a.net });
   assert.equal(a.sent.length, before + 1);
@@ -182,10 +184,6 @@ test('live: another test, or the owner\'s own unsent submission, stops it', asyn
   const b = apple({ drafts: [{ id: 'x' }] });
   await assert.rejects(startStore(two.dir, two.profile, two.id, { today: TODAY, net: b.net }), /other things/);
   assert.ok(!b.sent.some((s) => s.body?.data.attributes?.submitted));
-  const three = await approved({ live: true });
-  const c = apple({ items: 2 });
-  await assert.rejects(startStore(three.dir, three.profile, three.id, { today: TODAY, net: c.net }), /more than this test/);
-  assert.ok(!c.sent.some((s) => s.body?.data.attributes?.submitted));
 });
 
 test('results are typed over, and a harmful test is stopped at Apple', async () => {
@@ -260,7 +258,7 @@ test('live: a read that fails leaves the step free', async () => {
     return get(url);
   };
   await assert.rejects(startStore(dir, profile, id, { today: TODAY, net: a.net }), /ETIMEDOUT/);
-  assert.equal((await startStore(dir, profile, id, { today: TODAY, net: a.net })).state, 'WAITING_FOR_REVIEW');
+  assert.equal((await startStore(dir, profile, id, { today: TODAY, net: a.net })).state, 'PREPARE_FOR_SUBMISSION');
 });
 
 test('a day that has not been yet is not taken, and the same title on the other store is another test', async () => {
