@@ -11,7 +11,10 @@ import { tmpDir } from './helpers.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const FILE = path.join(ROOT, 'commands', 'storelaunch.md');
-const text = readFileSync(FILE, 'utf8');
+const PARTS = path.join(ROOT, 'commands', 'parts');
+// the routine, then the instructions of each later part, which the routine sends the session to
+const partFiles = readdirSync(PARTS).filter((f) => f.endsWith('.md')).sort();
+const text = [FILE, ...partFiles.map((f) => path.join(PARTS, f))].map((f) => readFileSync(f, 'utf8')).join('\n');
 
 const scripts = readdirSync(path.join(ROOT, 'bin')).filter((f) => /^sl-.*\.mjs$/.test(f)).map((f) => f.slice(0, -4)).sort();
 const unique = (list) => [...new Set(list)].sort();

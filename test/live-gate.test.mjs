@@ -4,8 +4,12 @@ import { WHATS, assertLive, modeFor } from '../lib/live-gate.mjs';
 
 const both = { push: true, browser: true };
 
-test('the gate knows push and browser only', () => {
-  assert.deepEqual([...WHATS], ['push', 'browser']);
+test('the gate knows its own kinds of write only, and each is a rehearsal until its own switch is on', () => {
+  assert.deepEqual([...WHATS], ['push', 'browser', 'site', 'domain', 'release', 'rollout', 'channels', 'schedule', 'replies', 'tests', 'tasks']);
+  for (const what of WHATS) {
+    assert.equal(modeFor({ live: both }, what), ['push', 'browser'].includes(what) ? 'live' : 'rehearsal');
+    assert.equal(modeFor({ sample: true, live: { [what]: true } }, what), 'rehearsal');
+  }
   assert.throws(() => modeFor({ live: both }, 'ads'), /"ads"/);
   assert.throws(() => assertLive({ live: both }, undefined), /"undefined"/);
 });
