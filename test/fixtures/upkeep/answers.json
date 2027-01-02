@@ -1,0 +1,21 @@
+[
+  { "url": "https://api.appstoreconnect.apple.com/v1/certificates?cursor=2", "body": { "data": [
+    { "id": "c3", "attributes": { "certificateType": "IOS_DEVELOPMENT", "expirationDate": "2026-12-20T10:00:00.000+0000" } }
+  ] } },
+  { "url": "https://api.appstoreconnect.apple.com/v1/certificates?limit=200", "body": { "data": [
+    { "id": "c1", "attributes": { "certificateType": "DISTRIBUTION", "expirationDate": "2026-12-01T10:00:00.000+0000" } },
+    { "id": "c2", "attributes": { "certificateType": "DISTRIBUTION", "expirationDate": "2027-11-30T10:00:00.000+0000" } }
+  ], "links": { "next": "https://api.appstoreconnect.apple.com/v1/certificates?cursor=2&limit=200" } } },
+  { "url": "https://api.appstoreconnect.apple.com/v1/profiles?include=bundleId", "body": { "data": [
+    { "id": "p1", "attributes": { "profileType": "IOS_APP_STORE", "profileState": "ACTIVE", "expirationDate": "2027-01-20T10:00:00.000+0000" }, "relationships": { "bundleId": { "data": { "type": "bundleIds", "id": "b1" } } } },
+    { "id": "p2", "attributes": { "profileType": "IOS_APP_STORE", "profileState": "INVALID", "expirationDate": "2027-09-09T10:00:00.000+0000" }, "relationships": { "bundleId": { "data": { "type": "bundleIds", "id": "b1" } } } },
+    { "id": "p3", "attributes": { "profileType": "IOS_APP_ADHOC", "profileState": "INVALID", "expirationDate": "2027-09-09T10:00:00.000+0000" }, "relationships": { "bundleId": { "data": { "type": "bundleIds", "id": "b1" } } } },
+    { "id": "p4", "attributes": { "profileType": "IOS_APP_STORE", "profileState": "ACTIVE", "expirationDate": "2026-01-01T10:00:00.000+0000" }, "relationships": { "bundleId": { "data": { "type": "bundleIds", "id": "b2" } } } }
+  ], "included": [
+    { "type": "bundleIds", "id": "b1", "attributes": { "identifier": "com.example.sampleapp" } },
+    { "type": "bundleIds", "id": "b2", "attributes": { "identifier": "com.example.sampleapptwo" } }
+  ] } },
+  { "url": "https://data.iana.org/rdap/dns.json", "body": { "services": [[["test"], ["https://rdap.registry.test/v1/"]], [["example"], ["http://plain.example/"]]] } },
+  { "url": "https://rdap.registry.test/v1/domain/play.sample.test", "status": 404, "body": {} },
+  { "url": "https://rdap.registry.test/v1/domain/sample.test", "body": { "status": ["active"], "events": [{ "eventAction": "registration", "eventDate": "2026-01-05T00:00:00Z" }, { "eventAction": "expiration", "eventDate": "2027-01-05T00:00:00Z" }] } }
+]

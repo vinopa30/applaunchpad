@@ -1,0 +1,47 @@
+{
+  "checkedOn": "2027-01-01",
+  "apple": {
+    "name": "App Store Small Business Program",
+    "reducedPercent": 15,
+    "standard": [{ "where": "most countries", "percent": 30 }],
+    "thresholdUsd": 1000000,
+    "conditions": [
+      "At most US$1,000,000 in proceeds (after Apple's commission) in the last calendar year and in this one, over all apps and all Associated Developer Accounts.",
+      "Only the Account Holder can enrol, after accepting the latest Paid Apps agreement and listing every Associated Developer Account.",
+      "The lower rate starts 15 days after the end of the fiscal month in which the enrolment is approved.",
+      "Over the limit, the standard rate applies to later sales; it can be asked for again the year after a year under the limit."
+    ],
+    "notes": ["Rates and fees may differ in Brazil, the European Union, Japan, the Netherlands, Russia and South Korea."],
+    "open": "https://developer.apple.com/app-store/small-business-program/enroll/",
+    "sources": [
+      "https://developer.apple.com/app-store/small-business-program/",
+      "https://developer.apple.com/programs/whats-included/"
+    ]
+  },
+  "play": {
+    "name": "Google Play 15% service fee tier (first US$1M a year)",
+    "reducedPercent": 15,
+    "standard": [
+      { "where": "markets on the new fees, people who installed after the change there (20% + 5% billing)", "percent": 25 },
+      { "where": "markets on the new fees, people who installed before it (25% + 5% billing)", "percent": 30 },
+      { "where": "all other markets", "percent": 30 }
+    ],
+    "thresholdUsd": 1000000,
+    "conditions": [
+      "The first US$1,000,000 of earnings in a calendar year, over every account in the Account Group; above it the standard rate applies.",
+      "Needs a payments profile, an Account Group that lists every Associated Developer Account (or says there is none), and the terms of the 15% tier accepted.",
+      "The lower rate starts on the day the enrolment is complete and shows in the next monthly payment."
+    ],
+    "notes": [
+      "New fees since 30 June 2026 in the US, UK and EEA; 30 September 2026 in Australia and Japan; 31 December 2026 in South Korea, Turkey and South Africa; the rest of the world on 30 September 2027. Enrolled: 10% + 5% billing, so 15% as before.",
+      "The 5% billing fee is confirmed for the markets launched first; Google had not published it for the later ones."
+    ],
+    "open": "https://play.google.com/console/",
+    "openNote": "In Play Console: the Associated developer accounts page, then \"Review and enroll\".",
+    "sources": [
+      "https://support.google.com/googleplay/android-developer/answer/10632485",
+      "https://support.google.com/googleplay/android-developer/answer/16954621",
+      "https://support.google.com/googleplay/android-developer/answer/112622"
+    ]
+  }
+}
