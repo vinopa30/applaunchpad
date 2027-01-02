@@ -1,0 +1,46 @@
+{
+  "note": "Store facts only this part needs. specs.json is the home of store facts and was closed to this part; move these there when it opens. Read the sources again when checkedOn is more than 60 days old.",
+  "entries": [
+    {
+      "id": "apple-build-size",
+      "store": "apple",
+      "maxUncompressedGB": 4,
+      "maxExecutableTextMB": 500,
+      "note": "iOS 9 and iPadOS 9 or later. The executable limit is the total of all __TEXT sections, so a whole executable file under it is within it.",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-uploads/maximum-build-file-sizes",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "apple-what-to-test",
+      "store": "apple",
+      "maxBytes": 4000,
+      "note": "fastlane cuts a longer text, and takes out emoji and the less-than sign, without asking.",
+      "source": "https://github.com/fastlane/fastlane/blob/2.243.1/pilot/lib/pilot/build_manager.rb",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-target-level",
+      "store": "play",
+      "minTargetSdk": 36,
+      "since": "2026-08-31",
+      "note": "Phone and tablet apps, new apps and updates. Wear OS, TV, Automotive and XR have lower levels.",
+      "source": "https://developer.android.com/google/play/requirements/target-sdk",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-version-code",
+      "store": "play",
+      "max": 2100000000,
+      "source": "https://developer.android.com/studio/publish/versioning",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "play-crash-line",
+      "store": "play",
+      "maxCrashPercent": 1.09,
+      "note": "Overall bad behaviour threshold, user-perceived crash rate.",
+      "source": "https://developer.android.com/topic/performance/vitals",
+      "checkedOn": "2027-01-01"
+    }
+  ]
+}
