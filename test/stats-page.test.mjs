@@ -179,9 +179,9 @@ test('panels of other parts: no file is no panel, a broken one is said', () => {
   const file = path.join(dir, 'p.json');
   writeFileSync(file, '{');
   assert.match(readPanel(file).problem, /cannot be read/);
-  writeFileSync(file, JSON.stringify([{ title: 'a', level: 'ok' }, { title: 'b', value: 3, level: 'late' }, { nothing: 1 }, { title: 'c', level: 'x' }]));
+  writeFileSync(file, JSON.stringify([{ title: 'a', level: 'ok' }, { title: 'b', value: 3, level: 'late' }, { nothing: 1 }, { title: 'c', level: 'x' }, { title: 'd', value: 'not known', level: 'soon', known: false }]));
   const panel = readPanel(file);
-  assert.deepEqual(panel.rows.map((r) => [r.title, r.value, r.level]), [['b', '3', 'late'], ['a', '', 'ok'], ['c', '', null]]);
+  assert.deepEqual(panel.rows.map((r) => [r.title, r.value, r.level]), [['b', '3', 'late'], ['c', '', null], ['d', 'not known', null], ['a', '', 'ok']]);
   assert.match(panel.problem, /1 entries/);
 });
 
