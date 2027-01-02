@@ -66,9 +66,9 @@ suggestion. Write what the owner said to a file and run `sl-content posting <fil
 3. `sl-content channels propose <file.json>`:
 
 ```json
-{"handle": "sampleapp", "displayName": "Sample App", "link": "https://example.com/",
+{"handle": "exampleapp", "displayName": "Example App", "link": "https://example.com/",
  "banner": {"library": "still+night@1200x900+off"},
- "channels": {"tiktok": {"bio": "A calm gardening game for your phone.", "seen": "not-found"},
+ "channels": {"tiktok": {"bio": "A calm game for your phone.", "seen": "not-found"},
               "youtube": {"bio": "...", "seen": "not-found"}}}
 ```
 
